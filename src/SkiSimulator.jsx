@@ -107,7 +107,7 @@ const inOpenRun = (x, z, pad = 0) => OPEN_RUNS.some((o) => Math.hypot(x - o.x, z
 const TRAILS0_N = 5; // the five full-length groomers run all the way to the village; the branches below are shorter
 Object.assign(TRAILS[0], { name: "Silver Creek Boulevard", diff: "blue", lift: "Eagle Express" });
 Object.assign(TRAILS[1], { name: "Big Emma", diff: "blue", lift: "Cirque & Ridge Express", park: true });
-Object.assign(TRAILS[2], { name: "Home Run Catwalk", diff: "green", lift: "AlpenGlow Gondola" });
+Object.assign(TRAILS[2], { name: "Home Run Catwalk", diff: "green", lift: "Snowli Valley Gondola" });
 Object.assign(TRAILS[3], { name: "Sunridge Cruiser", diff: "blue", lift: "Cirque & Ridge Express" });
 Object.assign(TRAILS[4], { name: "Regulator Johnson", diff: "blue", lift: "West Peak Express" });
 // a groomed branch from a lift top (x0,z0) down to (x1,z1), measured along z with a gentle S-curve
@@ -117,9 +117,9 @@ const branch = (name, diff, lift, from, to, hw, wob, ph) => {
 };
 TRAILS.push(
   branch("Chip's Run", "blue", "Eagle Express", [-188, -536], [-150, -48], 26, 42, 0.6),
-  branch("Lower Silver Creek", "green", "AlpenGlow Gondola", [-72, 44], [-116, 930], 22, 30, 1.9),
-  branch("Collins Face", "blue", "AlpenGlow Gondola", [-72, 44], [96, 932], 26, 36, 0.3),
-  branch("Sunnyside Traverse", "blue", "AlpenGlow Gondola", [-72, 44], [300, 420], 22, 22, 2.6),
+  branch("Lower Silver Creek", "green", "Snowli Valley Gondola", [-72, 44], [-116, 930], 22, 30, 1.9),
+  branch("Collins Face", "blue", "Snowli Valley Gondola", [-72, 44], [96, 932], 26, 36, 0.3),
+  branch("Sunnyside Traverse", "blue", "Snowli Valley Gondola", [-72, 44], [300, 420], 22, 22, 2.6),
   branch("Lower Primrose", "blue", "Canyon Connector", [-135, 55], [110, 925], 24, -42, 1.1),
   branch("Creekside Return", "green", "Canyon Connector", [-135, 55], [10, 925], 20, -28, 4.0),
   branch("Canyon Connector", "blue", "Canyon Connector", [-135, 55], [-516, 290], 22, 18, 0.9),
@@ -320,7 +320,7 @@ const LODGES = [
 ];
 // ---- lift network (Doppelmayr/Leitner-style detachables): bottom bullwheel a → top bullwheel b ----
 const LIFTS = [
-  { name: "AlpenGlow Gondola", kind: "gondola", a: [88, 942], b: [-72, 44], g: 3.0, hb: 5.6, v: 6, vs: 0.5, gap: 11, hang: 3.65, H0: 8, clear: 5.2, grade: 0.42 },
+  { name: "Snowli Valley Gondola", kind: "gondola", a: [88, 942], b: [-72, 44], g: 3.0, hb: 5.6, v: 6, vs: 0.5, gap: 11, hang: 3.65, H0: 8, clear: 5.2, grade: 0.42 },
   { name: "Eagle Express", kind: "quad", a: [-152, -26], b: [-188, -536], g: 2.7, hb: 5.0, v: 5, vs: 1.0, gap: 7.5, hang: 2.75, H0: 7, clear: 4.6, grade: 0.42 },
   { name: "Summit Express", kind: "quad", a: [-180, -588], b: [-74, -1080], g: 2.7, hb: 5.0, v: 5, vs: 1.0, gap: 7.5, hang: 2.75, H0: 7, clear: 4.6, grade: 0.42 },
   // ---- the four network additions: each distinct in direction, pitch, hardware and station colours ----
@@ -773,7 +773,7 @@ function genTrailMap() {
   g.font = "bold 10px Helvetica, Arial, sans-serif";
   for (const L of LIFTS) label(L.name, mx(L.b[0]), my(L.b[1]) - 9, "#b3202a");
   g.fillStyle = "rgba(20,30,50,0.92)"; g.fillRect(0, 0, W, 40);
-  g.fillStyle = "#ffffff"; g.textAlign = "left"; g.font = "bold 24px Helvetica, Arial, sans-serif"; g.fillText("ALPINE DESCENT · TRAIL MAP", 16, 28);
+  g.fillStyle = "#ffffff"; g.textAlign = "left"; g.font = "bold 24px Helvetica, Arial, sans-serif"; g.fillText("SNOWLI VALLEY · TRAIL MAP", 16, 28);
   g.font = "13px Helvetica, Arial, sans-serif"; g.textAlign = "right"; g.fillText(RUNS.length + " marked runs · " + LIFTS.length + " lifts · solid = groomed corduroy · dashed = natural / ungroomed", W - 16, 26);
   // legend + you-are-here
   g.textAlign = "left"; g.font = "bold 12px Helvetica, Arial, sans-serif";
@@ -787,7 +787,7 @@ function genTrailMap() {
   return c;
 }
 const LABELS = ["Soup & Chili", "Wood-Fired Pizza", "Grill · Burgers", "Grab & Go", "Cashier", "Condiments · Napkins · Utensils", "Hot Cocoa · Coffee · Espresso", "Gear Cubbies", "Ski & Board", "Bäckerei", "Café", "Fondue Stube", "Gallery", "Outfitters", "Chocolatier", "Rentals", "Apotheke", "Books", "Wine Bar", "Fudge Co.", "Pharmacy", "Boutique", "Pizzeria", "Gelato", "Tavern", "Kitchen", "Jeweler", "Toy Shop", "Coffee", "Spa", "Deli", "Optics",
-  "Village Plaza", "Grand Hotel", "Parking", "Lifts", "Creekside Walk", "Bridge Street", "Gore Creek Dr", "Clock Tower", "Shuttle Stop", "Trail Map", "Reception", "Ski Valet", "Après Bar", "Lounge", "Dining", "Boot Room", "The Grand Hotel", "Mountain Lodge", "Ski Beach", "Umbrella Bar", "AlpenGlow Lodge", "AlpenGlow Base Plaza", "201", "202", "301", "302", "Matterhorn Fondue & Alpine Steakhouse", "Wasatch Powder Works", "Tuning Lab", "Boot Fitting", "Fireside Lounge", "Ski & Boot", "AlpenGlow Gondola", "Eagle Express", "Summit Express", "Load Here", "Unload Here", "Lift Ops", "11,500 FT", "Ski Patrol", "Summit Hut", "Servery", "Restrooms", "Soup & Chili", "Avalanche Danger", "Area Boundary", "Hot Cocoa", "Espresso", "203", "204", "205", "206", "303", "304", "Penthouse 400", "Skyview Lounge", "Finnish Sauna", "Steam Room", "Swim-Through Pool", "Wine Cellar"];
+  "Village Plaza", "Grand Hotel", "Parking", "Lifts", "Creekside Walk", "Bridge Street", "Gore Creek Dr", "Clock Tower", "Shuttle Stop", "Trail Map", "Reception", "Ski Valet", "Après Bar", "Lounge", "Dining", "Boot Room", "The Grand Hotel", "Mountain Lodge", "Ski Beach", "Umbrella Bar", "Snowli Valley Lodge", "Snowli Valley Base Plaza", "201", "202", "301", "302", "Matterhorn Fondue & Alpine Steakhouse", "Wasatch Powder Works", "Tuning Lab", "Boot Fitting", "Fireside Lounge", "Ski & Boot", "Snowli Valley Gondola", "Eagle Express", "Summit Express", "Load Here", "Unload Here", "Lift Ops", "11,500 FT", "Ski Patrol", "Summit Hut", "Servery", "Restrooms", "Soup & Chili", "Avalanche Danger", "Area Boundary", "Hot Cocoa", "Espresso", "203", "204", "205", "206", "303", "304", "Penthouse 400", "Skyview Lounge", "Finnish Sauna", "Steam Room", "Swim-Through Pool", "Wine Cellar"];
 function genLabelAtlas() {
   const rowH = 48, c = makeCanvas(512, rowH * LABELS.length), g = c.getContext("2d");
   LABELS.forEach((t, i) => {
@@ -847,8 +847,8 @@ function genPoster(i) { // vintage-style ski posters (original art)
   g.beginPath(); g.ellipse(0, -30, 9, 18, 0.3, 0, 7); g.fill(); g.beginPath(); g.arc(6, -54, 8, 0, 7); g.fill();
   g.fillRect(-14, -14, 8, 30); g.fillRect(4, -14, 8, 30); g.fillRect(-46, 16, 92, 4); g.restore();
   g.fillStyle = pal[2]; g.fillRect(0, 290, 256, 70);
-  g.fillStyle = pal[1]; g.font = "bold 34px Georgia, serif"; g.textAlign = "center"; g.fillText(["ALPENGLOW", "POWDER DAYS", "SKI THE PEAKS", "WINTER 1938", "HIGH COUNTRY", "SNOW & SUN"][i % 6], 128, 330);
-  g.font = "13px Georgia, serif"; g.fillText("ALPINE DESCENT RESORT", 128, 350);
+  g.fillStyle = pal[1]; g.font = "bold 28px Georgia, serif"; g.textAlign = "center"; g.fillText(["SNOWLI VALLEY", "POWDER DAYS", "SKI THE PEAKS", "WINTER 1938", "HIGH COUNTRY", "SNOW & SUN"][i % 6], 128, 330);
+  g.font = "13px Georgia, serif"; g.fillText("SNOWLI VALLEY SKI RESORT", 128, 350);
   return c;
 }
 function genViewTex() { // daylight view through the windows
@@ -1058,7 +1058,7 @@ function TrailMapOverlay({ api, onClose }) {
       g.lineWidth = 3.4; g.strokeStyle = "rgba(255,255,255,0.95)"; g.strokeText(lab, tx, z + 3.5); g.fillStyle = "#1a2230"; g.fillText(lab, tx, z + 3.5);
     }
     g.fillStyle = "rgba(14,22,40,0.92)"; g.beginPath(); g.roundRect(20, 16, 250, 56, 4); g.fill(); g.strokeStyle = GOLD; g.lineWidth = 1.4; g.stroke();
-    g.fillStyle = "#f4e6bd"; g.textAlign = "left"; g.font = "700 25px Georgia, serif"; g.fillText("ALPINE DESCENT", 32, 45);
+    g.fillStyle = "#f4e6bd"; g.textAlign = "left"; g.font = "700 25px Georgia, serif"; g.fillText("SNOWLI VALLEY", 32, 45);
     g.fillStyle = GOLD; g.font = "italic 600 11px Georgia, serif"; g.fillText("Ski Area Trail Map  ·  Wasatch Backcountry Edition", 32, 62);
     g.save(); g.translate(MAP_W - 54, 46); g.fillStyle = "rgba(14,22,40,0.88)"; g.beginPath(); g.arc(0, 0, 24, 0, 7); g.fill(); g.strokeStyle = GOLD; g.lineWidth = 1.2; g.stroke(); g.fillStyle = "#f4e6bd"; g.beginPath(); g.moveTo(0, -18); g.lineTo(5, 3); g.lineTo(0, 0); g.lineTo(-5, 3); g.closePath(); g.fill(); g.font = "700 10px Georgia, serif"; g.textAlign = "center"; g.fillText("N", 0, 17); g.restore();
     g.strokeStyle = "#101828"; g.lineWidth = FR; g.strokeRect(FR / 2, FR / 2, MAP_W - FR, MAP_H - FR); g.strokeStyle = GOLD; g.lineWidth = 1; g.strokeRect(FR + 1.5, FR + 1.5, MAP_W - FR * 2 - 3, MAP_H - FR * 2 - 3);
@@ -4675,7 +4675,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
       return pianoRig;
     };
 
-    /* =================== THE ALPENGLOW LODGE (front of the base area, facing the bottom of the runs) =================== */
+    /* =================== THE SNOWLI VALLEY LODGE (front of the base area, facing the bottom of the runs) =================== */
     const ML = { x: -30, z: 973, rot: Math.PI, W: 46, D: 22 };
     const buildMainLodge = () => {
       const { W, D } = ML, hw = W / 2, hd = D / 2, DECK = 6.5, SIDE = 4;
@@ -4767,7 +4767,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
       for (const px of [-14.6, -5.4]) f.box(darkWoodMat, 0.5, 0.55, 6.0, px, 6.25, 14.38);
       roofGable(f.sub(-10, 0, 14.4, Math.PI / 2), 6.6, 11.2, 6.5, 0.75, 0.55, timberMat, true, undefined, extTimber);
       f.box(timberMat, 5.8, 0.95, 0.12, -10, 7.75, 17.7, 0, 0, 0, 0x4a3020);
-      label(f, "AlpenGlow Lodge", -10, 7.75, 17.77, 0, 5.4, 0.82, false, 0);
+      label(f, "Snowli Valley Lodge", -10, 7.75, 17.77, 0, 5.4, 0.82, false, 0);
       // ---- deck railings, stairs, back porch ----
       const dz1 = hd + DECK - 0.12, ex = hw + SIDE - 0.12;
       railRun(f, -ex, dz1, -13.2, dz1); railRun(f, -6.8, dz1, 11.2, dz1); railRun(f, 14.8, dz1, ex, dz1);
@@ -5220,7 +5220,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
     }
 
 
-    /* =================== AlpenGlow Base Plaza: runs-to-village transition (Deer Valley / Front de Neige style) =================== */
+    /* =================== Snowli Valley Base Plaza: runs-to-village transition (Deer Valley / Front de Neige style) =================== */
     {
       const SB = { x0: -64, x1: 106, z0: 938, z1: 990 };
       groundPatch(cordMat, SB.x0, SB.x1, SB.z0, SB.z1, () => true, 2, 0.05); // wide, flat, freshly groomed terrace
@@ -5377,7 +5377,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
         f.box(timberMat, 16, 0.5, 0.5, 0, 5.0, 0, 0, 0, 0, 0x8a6a50);
         f.ibox(roofSnowMat, 15.8, 0.12, 0.55, 0, 5.3, 0);
         f.box(timberMat, 5.2, 0.9, 0.12, 0, 4.2, 0, 0, 0, 0, 0x5a4030);
-        label(f, "AlpenGlow Base Plaza", 0, 4.2, 0, 0, 5.0, 0.7, true, 0.12);
+        label(f, "Snowli Valley Base Plaza", 0, 4.2, 0, 0, 5.0, 0.7, true, 0.12);
         for (const sx of [-1, 1]) { f.collider(sx * 7.5, 0, 0.3, 0.3, -1, 5.3); for (let t = 0; t < 1; t += 0.05) addInst("bulb", bulbGeo, bulbMat, f.L(-7.5 + t * 15, 4.7 - Math.sin(t * Math.PI) * 0.4, 0.28, 0, 0, 0, 0.05, 0.05, 0.05), undefined, false); } }
       for (const [x, z, c] of [[-62, 940, 0xb0262c], [-62, 987, 0x1d3a6b], [104, 940, 0xb0262c], [104, 985, 0x2d5a3a]].filter(([x, z]) => !inCorral(x, z, 3))) {
         const f = at(x, z, 0);
@@ -5391,7 +5391,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
       for (const [x, z] of [[-60, 953], [24, 984], [52, 986], [102, 978], [-1, 986]].filter(([x, z]) => !inCorral(x, z, 3))) victorianLamp(x, z);
       kiosk(52, 940, 0);
 
-      // ---- the AlpenGlow Lodge itself + its sun deck life ----
+      // ---- the Snowli Valley Lodge itself + its sun deck life ----
       const MLB = buildMainLodge(), mf = MLB.f;
       for (const [tx, tz] of [[0, 14.6], [5, 14.6], [17.5, 14.6], [22, 14.6], [25, -6], [25, 3]]) {
         mf.iget("cyl", cylGeo, metalMat, tx, 0.38, tz, 0, 0, 0, 0.05, 0.75, 0.05); mf.iget("cyl", cylGeo, woodMat, tx, 0.77, tz, 0, 0, 0, 0.55, 0.05, 0.55);
@@ -6620,7 +6620,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
           // ---------- enclosed station hull: a glazed Doppelmayr-style house on concrete piers, one design per lift, in the resort's colours ----------
           {
             const ST = [
-              { kind: "arch", fas: 0x2d353d, str: 0xb01c2c, glass: 0x182733, roof: 0x2d353d, txt: "#f3efe6" },   // AlpenGlow Gondola: charcoal + resort red, arched glass
+              { kind: "arch", fas: 0x2d353d, str: 0xb01c2c, glass: 0x182733, roof: 0x2d353d, txt: "#f3efe6" },   // Snowli Valley Gondola: charcoal + resort red, arched glass
               { kind: "facet", fas: 0xeef1f3, str: 0x1d3a6b, glass: 0x12243d, roof: 0x1d3a6b, txt: "#1d3a6b" }, // Eagle Express: white skirt + navy, faceted
               { kind: "pitch", fas: 0x7a1e22, str: 0xe9e1cf, glass: 0x1c2626, roof: 0x3b3a3d, txt: "#f1e9d8" }, // Summit Express: burgundy + cream, gabled
               { kind: "pitch", fas: 0x2f5a46, str: 0xf0d9a0, glass: 0x1c2a26, roof: 0x2a2a2c, txt: "#f6efd8" },   // Bunny Hill Triple: forest green + straw, low gable
@@ -8484,7 +8484,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
       if (P.inside) exitInterior(true);
       reset();
       if (where === "hotel" || where === "piano") {
-        if (where === "hotel") { // the Grand Lobby of the AlpenGlow Lodge: fireplace, reception, key wall
+        if (where === "hotel") { // the Grand Lobby of the Snowli Valley Lodge: fireplace, reception, key wall
           P.pos.set(ML.x + 7, ML.floorY, ML.z - 1); P.onFoot = true; P.yaw = -Math.PI / 2; P.camPitch = P.lookPitch = -0.05; P.vel.set(0, 0, 0);
           return;
         }
@@ -9550,7 +9550,7 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
         const depth = Math.round(88 + (el - 6500) / 1000 * 14), fresh = Math.round(wx * 9 + 2);
         const hr = 9 + (ENV.tod || 0) * 11.5, hh = Math.floor(hr), mm = Math.floor((hr - hh) * 60), ampm = hh >= 12 ? "PM" : "AM", h12 = ((hh + 11) % 12) + 1;
         g.fillStyle = "#050607"; g.fillRect(0, 0, W, H);
-        g.fillStyle = "#f4c542"; g.font = "700 40px ui-monospace, Menlo, Consolas, monospace"; g.textBaseline = "top"; g.fillText("ALPINE DESCENT · " + b.title, 32, 22);
+        g.fillStyle = "#f4c542"; g.font = "700 40px ui-monospace, Menlo, Consolas, monospace"; g.textBaseline = "top"; g.fillText("SNOWLI VALLEY · " + b.title, 32, 22);
         g.fillStyle = "#ffb24a"; g.textAlign = "right"; g.fillText(h12 + ":" + String(mm).padStart(2, "0") + " " + ampm, W - 32, 22); g.textAlign = "left";
         g.fillStyle = "#1c2a1c"; g.fillRect(32, 80, W - 64, 3);
         const stat = (x, label, val, unit, colr) => { g.fillStyle = "#7fa3c0"; g.font = "600 26px ui-monospace, Menlo, Consolas, monospace"; g.fillText(label, x, 100); g.fillStyle = colr; g.font = "800 72px ui-monospace, Menlo, Consolas, monospace"; g.fillText(String(val), x, 132); const w2 = g.measureText(String(val)).width; g.font = "700 30px ui-monospace, Menlo, Consolas, monospace"; g.fillText(unit, x + w2 + 8, 168); };
@@ -11039,7 +11039,7 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
       {/* collapsible sidebar */}
       <div style={{ position: "absolute", top: 0, left: 0, bottom: 0, width: 318, zIndex: 20, transform: sideOpen ? "translateX(0)" : "translateX(-330px)", transition: "transform .28s cubic-bezier(.2,.8,.2,1)", ...glass, borderRadius: "0 18px 18px 0", borderLeft: "none", fontFamily: hudFont, overflowY: "auto", padding: "16px 14px 20px" }} onMouseDown={(e) => e.stopPropagation()}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
-          <div style={{ fontSize: 17, fontWeight: 800, letterSpacing: 2, color: GOLD }}>ALPINE DESCENT</div>
+          <div style={{ fontSize: 17, fontWeight: 800, letterSpacing: 2, color: GOLD }}>SNOWLI VALLEY</div>
           <button onClick={(e) => { setSideOpen(false); e.currentTarget.blur(); }} style={{ background: "none", border: "none", color: "#f4efe4", fontSize: 20, cursor: "pointer" }}>✕</button>
         </div>
         <SecTitle>QUICK-TRAVEL</SecTitle>
@@ -11107,7 +11107,7 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
         <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(8,22,40,0.45)", backdropFilter: "blur(3px)" }}>
           <div style={{ color: "#fff", textAlign: "center", maxWidth: 420, padding: 28 }}>
             <div style={{ fontSize: 13, letterSpacing: 4, opacity: 0.8 }}>FIRST-PERSON SKI SIMULATOR</div>
-            <div style={{ fontSize: 44, fontWeight: 800, margin: "6px 0 18px", letterSpacing: 1 }}>Alpine Descent</div>
+            <div style={{ fontSize: 44, fontWeight: 800, margin: "6px 0 18px", letterSpacing: 1 }}>Snowli Valley Ski Resort</div>
             <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "6px 16px", textAlign: "left", fontSize: 14, margin: "0 auto 24px", width: "fit-content", opacity: 0.95 }}>
               <b>A / D</b><span>Carve left / right</span>
               <b>W</b><span>Slow: skate forward with poles · fast: aero tuck</span>
@@ -11116,7 +11116,7 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
               <b>SHIFT + A/D</b><span>Sharp turn (big powder spray)</span>
               <b>S + SHIFT + A/D</b><span>Hockey stop (skis swing across and skid to a halt)</span>
               <b>F / T</b><span>Unclip and walk / click back in</span>
-              <b>WALK</b><span>Straight through the open doors of the AlpenGlow Lodge, the Ski &amp; Boot café and the mid-mountain lodge</span>
+              <b>WALK</b><span>Straight through the open doors of the Snowli Valley Lodge, the Ski &amp; Boot café and the mid-mountain lodge</span>
               <b style={{ gridColumn: "1 / -1", marginTop: 8, opacity: 0.8, letterSpacing: 2, fontSize: 12 }}>IN THE AIR</b>
               <b>S / W</b><span>Backflip / frontflip (let go to spot the landing)</span>
               <b>A / D</b><span>Spin: 180s, 360s, corks with a flip</span>
