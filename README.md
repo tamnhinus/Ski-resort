@@ -1,4 +1,4 @@
-# Alpine Descent
+# Snowli Valley Ski Resort
 
 First-person 3D ski resort simulator (React + Three.js) with room-code multiplayer (PeerJS).
 
