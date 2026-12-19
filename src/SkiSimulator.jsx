@@ -1312,6 +1312,7 @@ function MainMenu({ api, started, ready, tab, setTab, onDrop, onResume, tod, wea
         <div style={{ flex: 1 }} />
         <span className="mm-chip">{todName}</span>
         {mpState.code && <span className="mm-chip" style={{ color: "#ffe9a8", borderColor: "rgba(232,192,106,.6)" }}>ROOM {mpState.code} · {mpState.n}</span>}
+        <button className="mm-btn" onClick={() => M.exportGodot && M.exportGodot()} title="Download the terrain heightmap and world layout for Godot 4" style={{ fontSize: 11, padding: "6px 10px", letterSpacing: ".1em" }}>EXPORT TO GODOT</button>
         {started && <button className="mm-btn" onClick={onResume} style={{ fontWeight: 800, letterSpacing: ".12em" }}>RESUME  [ESC]</button>}
       </div>
       <div className="mm-ticker mm-glass"><i>SR-210 OPEN // 14" OVERNIGHT WASATCH BLOWER // SUMMIT: 19°F // ALL LIFTS SPINNING // SR-210 OPEN // 14" OVERNIGHT WASATCH BLOWER // SUMMIT: 19°F // ALL LIFTS SPINNING</i></div>
@@ -12337,7 +12338,100 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
       if (LOOK.wax > 0 && running && !MENU.on) { LOOK.wax = Math.max(0, LOOK.wax - dt); TOUCH.lastSave += dt; if (TOUCH.lastSave > 5 || LOOK.wax === 0) { TOUCH.lastSave = 0; lookSave(); } }
       if (LOCKR && !MENU.on && LOCKR.disp) LOCKR.disp.root.rotation.y = (LOCKR.rotBase ?? (LOCKR.rotBase = LOCKR.disp.root.rotation.y)) + MENU.spin + elapsed * 0.4 * (LOCKR.near ? 1 : 0) * 0;
     };
+    /* ======================= Export to Godot 4: raw terrain heightmap + the world layout as JSON ======================= */
+    const exportGodotData = () => {
+      const r2 = (v) => Math.round(v * 100) / 100, r3 = (v) => Math.round(v * 1000) / 1000;
+      const v3 = (x, y, z) => [r2(x), r2(y), r2(z)];
+      // ---- heightmap: exactly the Float32Array the terrain mesh was built from (row j = z, column i = x, row-major) ----
+      let minY = Infinity, maxY = -Infinity;
+      for (let k = 0; k < H.length; k++) { const y = H[k]; if (y < minY) minY = y; if (y > maxY) maxY = y; }
+      const meta = {
+        format: "float32-le, row-major, row j = world z index (north to south as z increases), column i = world x index", file: "snowli_valley_heightmap.bin",
+        width: N1, depth: N1, cells: SEG, cellSize: CELL, worldSizeX: SIZE, worldSizeZ: SIZE, originX: -HALF, originZ: -HALF,
+        minY: r3(minY), maxY: r3(maxY), byteLength: H.length * 4,
+        sample: "x = originX + i*cellSize, z = originZ + j*cellSize, y = data[j*width + i] (metres)",
+        godot: "Terrain3D / HeightMap: width = depth = 513 samples spaced cellSize m apart; read with FileAccess.get_buffer + decode_float(4*k)",
+      };
+      const bytes = new Uint8Array(H.buffer.slice(H.byteOffset, H.byteOffset + H.byteLength));
+      // ---- runs: control points (Catmull-Rom through them) draped on the exact terrain ----
+      const runs = RUNS.map((r) => ({
+        name: r.name, difficulty: r.diff, kind: r.kind, groomed: !!r.groomed, lift: r.lift || null, halfWidth: r2(r.hw), spline: "catmull-rom",
+        points: r.pts.map(([x, z], i) => { const a = r.pts[Math.max(0, i - 1)], b = r.pts[Math.min(r.pts.length - 1, i + 1)]; return { pos: v3(x, sampleHeight(x, z), z), yaw: r3(Math.atan2(b[0] - a[0], b[1] - a[1])) }; }),
+      }));
+      // ---- lifts and the gondola: terminals, towers, rope line ----
+      const lifts = liftSys.lifts.map((l) => {
+        const D = l.D, terminal = (A, s0, y, yaw, kind) => ({ kind, bullwheel: v3(A.x, y, A.z), groundY: r2(A.y), yaw: r3(yaw), length: l.TL, width: r2(2 * (l.g + 3)), center: v3(A.x + l.u.x * s0, A.y, A.z + l.u.z * s0) });
+        const rope = []; for (let s = 0; s <= l.L + 0.01; s += 20) { const sc = Math.min(s, l.L); rope.push(v3(l.A.x + l.u.x * sc + l.lat.x * l.g, l.ropeY(sc), l.A.z + l.u.z * sc + l.lat.z * l.g)); }
+        return {
+          name: D.name, kind: D.kind, bubble: D.bubble ?? null, lengthM: r2(l.L), yaw: r3(l.yawUp), lineHalfGauge: l.g, ropeHeightAboveTerminalGround: l.hb,
+          bottomTerminal: terminal(l.A, l.TL / 2, l.yA, l.yawUp, "bottom"), topTerminal: terminal(l.B, -l.TL / 2, l.yB, l.yawUp, "top"),
+          towers: l.towers.map((t, i) => ({ n: i + 1, pos: v3(l.A.x + l.u.x * t.s, t.gy, l.A.z + l.u.z * t.s), yaw: r3(l.yawUp), height: r2(t.h), ropeY: r2(l.ropeY(t.s)), stationS: r2(t.s) })),
+          ropeUpSide: rope, ropeUpSideNote: "points on the up-line cable; the down-line is mirrored across the centre line (lateral = -lat*g)", lateral: [r3(l.lat.x), r3(l.lat.z)],
+          carriers: { count: l.carriers.length, spacingM: D.gap, speed: D.v, seatsPerCarrier: D.kind === "gondola" ? 8 : D.kind === "triple" ? 3 : 4 },
+        };
+      });
+      // ---- lodges ----
+      const lodges = LODGES.map((o) => ({ name: o.name === "mid" ? "Mid-Mountain Lodge" : "Summit Lodge", id: o.name, pos: v3(o.x, o.y ?? sampleHeight(o.x, o.z), o.z), yaw: r3(o.rot), size: { width: o.w, depth: o.d, height: 7.4, deckHeight: 1.2, deckMargin: 7 }, padRadius: o.r, padBlend: o.blend }));
+      // ---- multi-wing Grand Hotel: main block + porte-cochere + two compound wings (hotel-local metres turned into world coordinates by its frame) ----
+      const hf = H1, W3 = (lx, lz, ly = 0) => { const w = hf.world(lx, ly, lz); return v3(w.x, w.y, w.z); };
+      const wing = (name, s, kind) => ({ name, kind, floors: 4, height: 4 * HFH, localBox: { x0: s > 0 ? 12.6 : -27.75, x1: s > 0 ? 27.75 : -12.6, z0: -40, z1: -12 }, center: W3(s * 20.175, -26), size: { width: 15.15, depth: 28, height: 4 * HFH }, corners: [[s * 12.6, -40], [s * 27.75, -40], [s * 27.75, -12], [s * 12.6, -12]].map(([x, z]) => W3(x, z)) });
+      const hotel = {
+        name: "The Grand Hotel", frameOrigin: v3(hf.x, hf.y, hf.z), yaw: r3(hf.rot), localAxes: "local +x = right of the frame, local -z = arrival (forecourt) side; world = origin + x*(cos yaw, 0, -sin yaw) + z*(sin yaw, 0, cos yaw)",
+        main: { center: v3(hf.x, hf.y, hf.z), size: { width: HW, depth: HD, height: 3 * HFH }, floors: 3, floorHeight: HFH, corners: [[-HW / 2, -HD / 2], [HW / 2, -HD / 2], [HW / 2, HD / 2], [-HW / 2, HD / 2]].map(([x, z]) => W3(x, z)) },
+        wings: [wing("Skyview Wing", 1, "sky"), wing("Spa Wing", -1, "spa")],
+        porteCochere: { center: W3(0, -17.8), size: { width: 16.8, depth: 11.6, height: 6.4 } },
+        footprintPads: PADS.filter((p) => p.rect && p.z === 1070).map((p) => ({ center: v3(p.x, sampleHeight(p.x, p.z), p.z), axis: [p.rect.ux, p.rect.uz], halfLength: p.rect.hl, halfWidth: p.rect.hw, berm: p.rect.bl })),
+      };
+      // ---- base village: every lot (houses, shops, restaurant, locker room) ----
+      const lotName = (o) => (o === SHOPLOT ? "Wasatch Powder Works" : o === RESTLOT ? "Matterhorn Fondue & Alpine Steakhouse" : o === LOCKLOT ? "Ski Locker & Tuning Room" : o === HERO ? "Village hero building" : null);
+      const built = new Map(houses.map((h) => [h.o, h]));
+      const buildings = lots.map((o, i) => { const h = built.get(o); return { id: "lot" + i, name: lotName(o), role: lotName(o) ? "hero" : o.hotel ? "hotel" : "house", pos: v3(o.cx, h ? h.f.y : sampleHeight(o.cx, o.cz), o.cz), yaw: r3(o.rot), size: { width: r2(o.hx * 2), depth: r2(o.hz * 2), height: h ? r2(h.H) : null }, floors: h ? Math.round(h.H / 3.05) : null, street: o.street ? o.street.name : null }; });
+      const village = { bounds: VILLAGE, buildings, streets: STREETS.map((s) => ({ name: s.name, width: s.w, points: s.pts.map(([x, z]) => v3(x, sampleHeight(x, z), z)) })), paved: PAVED, summitHut: { pos: v3(SUMMIT_HUT.x, sampleHeight(SUMMIT_HUT.x, SUMMIT_HUT.z), SUMMIT_HUT.z), yaw: SUMMIT_HUT.rot }, patrolHuts: PATROL_SPOTS.map((p) => ({ pos: v3(p.x, sampleHeight(p.x, p.z), p.z), yaw: p.rot })), hotelBuilding: "see hotel" };
+      // ---- forest elevation zones: elevation bands (ft and world metres) + every tree instance ----
+      const yFt = (ft) => (ft <= 9200 ? ELEV0[0][0] + (ft - 7850) / 1350 * (ELEV0[1][0] - ELEV0[0][0]) : ELEV0[1][0] + (ft - 9200) / 2300 * (ELEV0[2][0] - ELEV0[1][0]));
+      const bands = [["valley_mixed", 7850, 8000], ["montane_conifer", 8000, 9300], ["subalpine_fir_spruce", 9300, 10000], ["treeline_transition", 10000, 10850], ["alpine_above_treeline", 10850, 11500]];
+      const SPN = ["fir_tall", "spruce_narrow", "pine", "aspen", "krummholz", "whitebark_pine", "mat_krummholz"];
+      const forestZones = bands.map(([name, f0, f1]) => { const ts = treeAll.filter((t) => t.ft >= f0 && t.ft < f1); const bb = ts.reduce((a, t) => ({ x0: Math.min(a.x0, t.x), x1: Math.max(a.x1, t.x), z0: Math.min(a.z0, t.z), z1: Math.max(a.z1, t.z) }), { x0: 1e9, x1: -1e9, z0: 1e9, z1: -1e9 }); return { name, elevationFt: [f0, f1], elevationY: [r2(yFt(f0)), r2(yFt(f1))], treeCount: ts.length, bounds: ts.length ? bb : null }; });
+      const treeFields = ["x", "y", "z", "species", "scaleXZ", "scaleY", "yaw"];
+      const trees = { fields: treeFields, speciesNames: SPN, count: treeAll.length, data: treeAll.flatMap((t) => [r2(t.x), r2(t.y), r2(t.z), t.sp, r2(t.s), r2(t.sy), r3(t.rot)]) };
+      const world = {
+        game: "Snowli Valley Ski Resort", exported: new Date().toISOString(), units: "metres", handedness: "right-handed, +Y up (same as Godot 4); yaw is rotation about +Y, positive turns +Z toward +X (Basis(Vector3.UP, yaw))",
+        terrain: { file: "snowli_valley_heightmap.bin", ...meta, spawn: v3(SPAWN.x, sampleHeight(SPAWN.x, SPAWN.z), SPAWN.z), summitY: r2(SUMMIT_Y), treelineFt: TREELINE_FT },
+        runs, lifts, lodges, hotel, village, forest: { zones: forestZones, trees }, counts: { runs: runs.length, lifts: lifts.length, towers: lifts.reduce((a, l) => a + l.towers.length, 0), lodges: lodges.length, villageBuildings: buildings.length, trees: treeAll.length },
+      };
+      return { meta, bytes, world };
+    };
+    const makeZip = (entries) => { // minimal "stored" (uncompressed) zip writer so the three files can leave the artifact viewer, which only saves allow-listed types
+      const T = makeZip.T || (makeZip.T = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; }));
+      const crc = (b) => { let c = 0xffffffff; for (let k = 0; k < b.length; k++) c = T[(c ^ b[k]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+      const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
+      for (const [name, data] of entries) {
+        const nb = enc.encode(name), c = crc(data), lh = new DataView(new ArrayBuffer(30));
+        lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint32(14, c, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true); lh.setUint16(26, nb.length, true);
+        parts.push(new Uint8Array(lh.buffer), nb, data);
+        const ch = new DataView(new ArrayBuffer(46));
+        ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint32(16, c, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true); ch.setUint16(28, nb.length, true); ch.setUint32(42, off, true);
+        cen.push(new Uint8Array(ch.buffer), nb); off += 30 + nb.length + data.length;
+      }
+      const csz = cen.reduce((a, b) => a + b.length, 0), end = new DataView(new ArrayBuffer(22));
+      end.setUint32(0, 0x06054b50, true); end.setUint16(8, entries.length, true); end.setUint16(10, entries.length, true); end.setUint32(12, csz, true); end.setUint32(16, off, true);
+      return new Blob([...parts, ...cen, new Uint8Array(end.buffer)], { type: "application/zip" });
+    };
+    const downloadGodot = async () => {
+      const { meta, bytes, world } = exportGodotData(), enc = new TextEncoder();
+      const entries = [["snowli_valley_heightmap.bin", bytes], ["snowli_valley_heightmap_meta.json", enc.encode(JSON.stringify(meta, null, 2))], ["snowli_valley_world.json", enc.encode(JSON.stringify(world))]];
+      let dl = null; try { dl = window.claude && window.claude.use ? await window.claude.use("downloads") : null; } catch (e) { dl = null; }
+      if (dl) { // inside the artifact viewer: one zip holding the three files under their exact names (.bin is not an allowed save type there)
+        try { await dl.save({ filename: "snowli_valley_godot_export.zip", data: makeZip(entries) }); popup("Export to Godot", "Saved snowli_valley_godot_export.zip (3 files inside)", "#7fd1ff"); }
+        catch (e) { popup("Export to Godot", e && e.code === "declined" ? "Save cancelled" : "Save unavailable: " + ((e && e.message) || "error"), "#ffb27a"); }
+      } else { // standalone build (Netlify / GitHub Pages / file): three plain downloads
+        entries.forEach(([name, data], i) => setTimeout(() => { const a = document.createElement("a"), url = URL.createObjectURL(new Blob([data], { type: "application/octet-stream" })); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 15000); }, i * 450));
+        popup("Export to Godot", "3 files: heightmap .bin + meta + world .json", "#7fd1ff");
+      }
+      return world.counts;
+    };
     const menuApi = {
+      exportGodot: downloadGodot, exportGodotData,
       open: menuOpen, close: menuClose, tab: enterTab, cfg: applyCfg, getCfg: () => CFG, defCfg: CFG_DEF,
       zoom: (z) => { MENU.zoom = z; }, tod: () => { MENU.todTouched = true; },
       look: () => LOOK, setLook: (patch) => { Object.assign(LOOK.cur, patch); lookApplyAll(); }, loadPreset: (i) => { LOOK.slot = i; LOOK.cur = { ...LOOK.presets[i], gogOn: LOOK.cur.gogOn }; lookApplyAll(); }, savePreset: (i) => { LOOK.presets[i] = { ...LOOK.cur, name: LOOK.presets[i].name }; lookSave(); },
