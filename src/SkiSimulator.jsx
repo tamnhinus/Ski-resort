@@ -4,6 +4,7 @@ import { Sky } from "three/examples/jsm/objects/Sky.js";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
+import { FXAAShader } from "three/examples/jsm/shaders/FXAAShader.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { SMAAPass } from "three/examples/jsm/postprocessing/SMAAPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
@@ -7390,7 +7391,7 @@ if (rkG > 0.02) { float fadeB = smoothstep(700.0, 120.0, length(vViewPosition));
           if (!lMode) {
             const zFrom = zA + 0.8;
             [0, 1, 2, 3].forEach((j) => fenceRun(xe(j), zFrom, xe(j), zTo, j === 0 || j === 3));
-            for (const sx of [-1, 1]) fenceRun(XL + sx * W4, zFrom, XL + sx * (W4 + 5.5), zFrom - 12, true); // flared funnel wings: mouth opens to ~24 m facing the incoming run, no cross fence
+            for (const sx of [-1, 1]) fenceRun(XL + sx * W4, zFrom, XL + sx * (W4 + 9), zFrom - 11, true); // flared funnel wings swung wide: the mouth opens to ~31 m facing the incoming run, nothing crosses the archways
             [0, 1, 2].forEach((k) => kitAdd(snowTrackMat, ribbonGeo([[laneX(k), zFrom - 2], [laneX(k), zG + 1.4]], 3.0 * ks, 0.05, 3.2), f.L(0, 0, 0)));
           } else {
             const zBack = zA - 2 * W4 - 0.6, xc = XL - es * W4, xo = XL + es * W4, chute = 10; // closed side (cliff / bank), open entry side
@@ -8850,6 +8851,9 @@ if (rkG > 0.02) { float fadeB = smoothstep(700.0, 120.0, length(vViewPosition));
     const selfAv = person({ net: true, self: true, x: 0, z: 0, y: -500, yaw: 0, pose: "stand", jacket: 0xf4c542, pants: 0x1d2430, hat: 0x111111, hatKind: "helmet", scale: 1, hipH: 0.93 }); // you, as others see you (shown in photo mode)
     const crowd = (() => {
       const JACKETS = [0xb0262c, 0x1d3a6b, 0x111214, 0xf2f2f2, 0xe86a1a, 0x2d5a3a, 0x6a2a6a, 0xd8b048, 0x3a7ab8, 0x8a1a2a, 0xc8c0b0, 0x14a0a0];
+      // Wasatch rider colorways: [jacket, yoke / colorblock panel]
+      const COLORWAYS = [[0x1d4f8a, 0x8fc6ea], [0x2a6a4a, 0xbfe0c8], [0x123a5a, 0x2a8ac8], [0x5a6a3a, 0xa08a5a], [0x7a4a22, 0xd8c8a0], [0x3a3a30, 0xb85a2a], [0x6a3ab0, 0x1ab0a8], [0xd0287a, 0x1d2a8a], [0x14a0a0, 0xe8e030], [0xf2f2f2, 0xd0287a], [0x111214, 0xe86a1a], [0xd8b048, 0x111214]];
+      const LENS = [0xff6a1a, 0x2a7af0, 0xe0a030, 0x111418, 0xc8d4e0, 0x9a2ae0];
       const PANTS = [0x15171a, 0x1d2430, 0x2a2a2a, 0x3a3a40, 0xf2f2f2, 0x4a3a2a, 0x1d3a2a];
       const HATS = [0xb0262c, 0xf2f2f2, 0x1d3a6b, 0xe8b84a, 0x2d5a3a, 0x111111, 0xd85a8a, 0x8a6a4a];
       const HAIR = [0x2a1a10, 0x4a2a14, 0x8a6a3a, 0xd8b878, 0x111111, 0x6a3a1a];
@@ -8858,6 +8862,8 @@ if (rkG > 0.02) { float fadeB = smoothstep(700.0, 120.0, length(vViewPosition));
       const N = people.length;
       for (const p of people) {
         p.jacket ??= rp(JACKETS); p.pants ??= rp(PANTS); p.boot ??= rp([0x111111, 0xf2f2f2, 0x1f6fd1, 0xd02a2a, 0x2a2a2a]);
+        const riderK = p.pose === "ski" || p.pose === "board" || p.pose === "glide" || p.trail !== undefined;
+        if (riderK && !p.net && p.jacket2 === undefined) { const cw = rp(COLORWAYS); if (rr() < 0.06) { p.patrol = true; p.jacket = 0xc0161e; p.jacket2 = 0x111214; } else if (rr() < 0.7) { p.jacket ??= cw[0]; p.jacket2 = cw[1]; } if (p.hatKind === undefined && rr() < 0.82) p.hatKind = "helmet"; p.lens = rp(LENS); p.gog = true; }
         p.skin ??= rp(SKINS); p.hatKind ??= rr() < 0.75 ? "beanie" : "hair"; p.hat ??= p.hatKind === "hair" ? rp(HAIR) : p.hatKind === "helmet" ? rp([0x111111, 0xf2f2f2, 0xd02a2a, 0x1f6fd1]) : rp(HATS);
         p.scale ??= 0.92 + rr() * 0.16; p.phase = rr() * 100; p.hipH ??= 0.93; p.yaw ??= 0;
         if (p.y === undefined && !p.path && p.trail === undefined) p.y = sampleHeight(p.x, p.z) + 0.04;
@@ -8877,7 +8883,20 @@ if (rkG > 0.02) { float fadeB = smoothstep(700.0, 120.0, length(vViewPosition));
       const hipG = new THREE.CapsuleGeometry(0.15, 0.08, 4, 10); hipG.scale(1.05, 1, 0.8);
       const headG = new THREE.SphereGeometry(0.105, 14, 10); headG.scale(1, 1.13, 1.04);
       const beanieG = new THREE.SphereGeometry(0.117, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.55);
-      const helmetG = new THREE.SphereGeometry(0.135, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.58);
+      const helmetG = new THREE.SphereGeometry(0.135, 20, 10, 0, Math.PI * 2, 0, Math.PI * 0.58);
+      { // vented alpine helmet: four raised ribs with dark vent slots between them along the crown
+        const hp = helmetG.attributes.position, hc = new Float32Array(hp.count * 3);
+        for (let k = 0; k < hp.count; k++) { const x = hp.getX(k), y = hp.getY(k), z = hp.getZ(k), crown = smoothstep(0.06, 0.12, y), slot = Math.abs(Math.sin(x * 38)) < 0.28 && z > -0.02 ? crown : 0;
+          const rib = 1 + 0.045 * crown * (1 - slot); hp.setXYZ(k, x * rib, y * (1 + 0.03 * crown), z * rib); const v = slot ? 0.28 : 1; hc[k * 3] = hc[k * 3 + 1] = hc[k * 3 + 2] = v; }
+        helmetG.setAttribute("color", new THREE.BufferAttribute(hc, 3)); helmetG.computeVertexNormals(); }
+      // mirrored frameless cylindrical goggles + strap, a colorblock yoke over the shoulders, an RFID pass pocket, the Ski Patrol cross
+      const gogG = new THREE.CylinderGeometry(0.146, 0.138, 0.062, 20, 1, false, -1.0, 2.0); // spherical-cylindrical lens arc centred on +z (the face), just outside the helmet shell
+      const strapG = new THREE.TorusGeometry(0.143, 0.011, 4, 28);
+      const yokeG = new THREE.SphereGeometry(0.2, 16, 8, 0, Math.PI * 2, 0, Math.PI * 0.4); yokeG.scale(1.04, 0.9, 0.79);
+      const passG = new THREE.BoxGeometry(0.065, 0.045, 0.012);
+      const crossG = mergeGeometries([new THREE.BoxGeometry(0.15, 0.045, 0.01), new THREE.BoxGeometry(0.045, 0.15, 0.01)]);
+      const basketG = new THREE.CylinderGeometry(0.048, 0.048, 0.008, 10), gripG = new THREE.CylinderGeometry(0.016, 0.013, 0.13, 8);
+      const lensM = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 1, roughness: 0.07, envMapIntensity: 1.8 }), helmM = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.32, metalness: 0.1, vertexColors: true });
       const pomG = new THREE.SphereGeometry(0.045, 8, 6);
       const scarfG = new THREE.TorusGeometry(0.085, 0.04, 6, 14).rotateX(Math.PI / 2);
       const uArmG = new THREE.CapsuleGeometry(0.06, 0.2, 3, 8).translate(0, -0.15, 0);
@@ -8887,11 +8906,11 @@ if (rkG > 0.02) { float fadeB = smoothstep(700.0, 120.0, length(vViewPosition));
       const shinG = new THREE.CapsuleGeometry(0.066, 0.28, 3, 8).translate(0, -0.21, 0);
       const bootG = new THREE.BoxGeometry(0.12, 0.15, 0.28).translate(0, -0.045, 0.045);
       mk("torso", torsoG, puffMat, N); mk("hip", hipG, clothM, N); mk("head", headG, skinMat, N);
-      mk("hat", beanieG, knitMat, N); mk("helm", helmetG, bootM, N); mk("pom", pomG, knitMat, N); mk("scarf", scarfG, knitMat, N);
+      mk("hat", beanieG, knitMat, N); mk("helm", helmetG, helmM, N); mk("gog", gogG, lensM, N); mk("gstrap", strapG, knitMat, N); mk("yoke", yokeG, puffMat, N); mk("pass", passG, skinMat, N); mk("cross", crossG, skinMat, N); mk("basket", basketG, bootM, N * 2); mk("grip", gripG, clothM, N * 2); mk("pom", pomG, knitMat, N); mk("scarf", scarfG, knitMat, N);
       mk("uArm", uArmG, puffMat, N * 2); mk("fArm", fArmG, puffMat, N * 2); mk("hand", handG, skinMat, N * 2);
       mk("thigh", thighG, clothM, N * 2); mk("shin", shinG, clothM, N * 2); mk("boot", bootG, bootM, N * 2);
       const mugG = new THREE.CylinderGeometry(0.034, 0.029, 0.085, 10).translate(0, 0.012, 0.012); mk("mug", mugG, plain(0xffffff, 0.35, 0.02), N); parts.mug.castShadow = false; // hot drinks held by lodge patrons and baristas
-      const skiG = new THREE.BoxGeometry(0.09, 0.025, 1.7); { const pa = skiG.attributes.position; for (let k = 0; k < pa.count; k++) { const zz = pa.getZ(k); if (zz > 0.7) pa.setY(k, pa.getY(k) + (zz - 0.7) * 0.12); } skiG.computeVertexNormals(); }
+      const skiG = new THREE.BoxGeometry(0.09, 0.025, 1.7, 1, 1, 8); { const pa = skiG.attributes.position; for (let k = 0; k < pa.count; k++) { const zz = pa.getZ(k), az = Math.abs(zz); if (az > 0.62) pa.setY(k, pa.getY(k) + (az - 0.62) * (zz > 0 ? 0.16 : 0.11)); } skiG.computeVertexNormals(); } // twin-tip: tip and tail both rise
       const boardG = new THREE.BoxGeometry(1.5, 0.03, 0.27); { const pa = boardG.attributes.position; for (let k = 0; k < pa.count; k++) { const xx = Math.abs(pa.getX(k)); if (xx > 0.62) pa.setY(k, pa.getY(k) + (xx - 0.62) * 0.18); } boardG.computeVertexNormals(); }
       const poleG = new THREE.CylinderGeometry(0.009, 0.009, 1.15, 5).translate(0, -0.575, 0);
       mk("ski", skiG, bootM, N * 2); mk("board", boardG, bootM, N); mk("pole", poleG, puffMat, N * 2);
@@ -8903,6 +8922,8 @@ if (rkG > 0.02) { float fadeB = smoothstep(700.0, 120.0, length(vViewPosition));
         const set = (n, k, hex) => parts[n].setColorAt(k, col.set(hex));
         set("torso", i, p.jacket); set("hip", i, p.pants); set("head", i, p.skin); set("hat", i, p.hat); set("helm", i, p.hat); set("pom", i, rp([0xffffff, 0xf2f2f2, 0xd02a2a, 0x111111]));
         parts.scarf.setColorAt(i, SC[i % SC.length]);
+        set("gog", i, p.lens || 0x2a7af0); set("gstrap", i, p.jacket2 || 0x111214); set("yoke", i, p.jacket2 || p.jacket); set("pass", i, 0xf4f6f8); set("cross", i, 0xffffff);
+        for (const s of [0, 1]) { set("basket", i * 2 + s, 0x15171a); set("grip", i * 2 + s, 0x9a7a52); } // cork-colored grips, black powder baskets
         for (const s of [0, 1]) { set("uArm", i * 2 + s, p.jacket); set("fArm", i * 2 + s, p.jacket); set("hand", i * 2 + s, rr() < 0.5 ? p.skin : rp([0x111111, 0x2a2a2a, 0x7a2a1a])); set("thigh", i * 2 + s, p.pants); set("shin", i * 2 + s, p.pants); set("boot", i * 2 + s, p.boot); }
       });
       people.forEach((p, i) => {
@@ -8911,11 +8932,13 @@ if (rkG > 0.02) { float fadeB = smoothstep(700.0, 120.0, length(vViewPosition));
         if (p.pose !== "board") parts.board.setMatrixAt(i, zero);
         parts.mug.setMatrixAt(i, zero); parts.mug.setColorAt(i, col.set([0xf4efe6, 0xb0262c, 0x1d3a6b, 0x2d5a3a, 0x3a2a1c][i % 5]));
       });
+      for (const k of ["gog", "gstrap", "yoke", "pass", "cross", "basket", "grip"]) for (let q = 0; q < parts[k].count; q++) parts[k].setMatrixAt(q, zero); // new gear starts hidden until its wearer is posed
       for (const k in parts) parts[k].instanceColor.needsUpdate = true;
       const R0 = new THREE.Matrix4(), P0 = new THREE.Matrix4(), S0 = new THREE.Matrix4(), A = new THREE.Matrix4(), B = new THREE.Matrix4(), t = new THREE.Matrix4();
       const tr = (m, x, y, z) => m.multiply(t.makeTranslation(x, y, z));
       const rx = (m, a) => m.multiply(t.makeRotationX(a)), ry2 = (m, a) => m.multiply(t.makeRotationY(a)), rz = (m, a) => m.multiply(t.makeRotationZ(a));
       let acc = 0, tickN = 0, crowdCast = true;
+      const SKH = new Map(), _frus = new THREE.Frustum(), _frusM = new THREE.Matrix4(), _fs = new THREE.Sphere(new THREE.Vector3(), 2.2); // rider hash + camera frustum for the simulation tiers
       const e1c = new THREE.Euler(), qc = new THREE.Quaternion(), vtmp = new THREE.Vector3();
       /* ---- base-plaza routine for finishing skiers: glide to a rack, unclip, hang the skis, then wander / warm up at a firepit / pop into the lodge, and come back for the skis ---- */
       const PL = { door: null, deck: null };
@@ -8975,6 +8998,8 @@ if (rkG > 0.02) { float fadeB = smoothstep(700.0, 120.0, length(vViewPosition));
           let nearC = false; for (let i = 0; i < people.length; i++) { const q0 = people[i]; if (q0.y > -100 && Math.abs(q0.x - P.pos.x) < 90 && Math.abs(q0.z - P.pos.z) < 90) { nearC = true; break; } }
           if (nearC !== crowdCast) { crowdCast = nearC; for (const k in parts) parts[k].castShadow = nearC; SH.force = true; }
         }
+        SKH.clear(); for (let q = 0; q < people.length; q++) { const o = people[q]; if (o.trail === undefined || o.mode || o.y < -100) continue; const k = Math.floor(o.x / 15) * 8192 + Math.floor(o.z / 15); let l = SKH.get(k); if (!l) SKH.set(k, (l = [])); l.push(o); }
+        _frus.setFromProjectionMatrix(_frusM.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
         people.forEach((p, i) => {
           const T = now + p.phase;
           if (p.net) { // another player (multiplayer): position / pose are driven by the net layer; chair riders are pinned to the local copy of their chair
@@ -9038,14 +9063,25 @@ if (rkG > 0.02) { float fadeB = smoothstep(700.0, 120.0, length(vViewPosition));
               p.mode = "toRack"; p.mt = 0; p.pose0 = p.pose; p.rx = rk.x + (Math.random() - 0.5) * (rk.len - 1.4); p.rz = rk.z; p.rside = p.z > rk.z ? 1 : -1; p.racked = false;
             } else if (p.zz > 880) { p.zz = t.z0 + 60 + Math.random() * 120; p.trail = Math.floor(Math.random() * TRAILS0_N); p.lane = (Math.random() - 0.5) * TRAILS[p.trail].hw * 1.1; }
             const tt = TRAILS[p.trail]; if (!fallen) p.ph += (p.speed * step) / p.wave;
-            const nx = tt.x(p.zz) + p.lane + Math.sin(p.ph) * p.amp, dxv = nx - p.x, dzv = p.zz - p.z;
+            { // smart line choice: steer around riders, you and obstacles (trees, rocks, lift towers) inside a 15 m look-ahead (15 m spatial hash)
+              let push = 0; const ax = p.x, az = p.z;
+              for (let a2 = -1; a2 <= 1; a2++) for (let b2 = -1; b2 <= 1; b2++) { const arr = SKH.get((Math.floor(ax / 15) + a2) * 8192 + Math.floor(az / 15) + b2); if (!arr) continue;
+                for (const o of arr) { if (o === p) continue; const dz2 = o.z - az, dx2 = o.x - ax; if (dz2 > 0.5 && dz2 < 15 && Math.abs(dx2) < 3) push -= Math.sign(dx2 || 1) * (1 - dz2 / 15) * (3 - Math.abs(dx2)); } }
+              { const dz2 = P.pos.z - az, dx2 = P.pos.x - ax; if (dz2 > -2 && dz2 < 15 && Math.abs(dx2) < 4) push -= Math.sign(dx2 || 1) * (1 - Math.max(0, dz2) / 15) * (4 - Math.abs(dx2)) * 1.5; }
+              const ok2 = (Math.floor(ax / OBS_CELL) + 1000) * 4096 + (Math.floor((az + 8) / OBS_CELL) + 1000), ol = obsGrid.get(ok2);
+              if (ol) for (const o of ol) { const dz2 = o.z - az, dx2 = o.x - ax; if (dz2 > 0.5 && dz2 < 15 && Math.abs(dx2) < (o.r || 0.5) + 1.6) push -= Math.sign(dx2 || 1) * (1 - dz2 / 15) * 2.5; }
+              p.avoid = clamp(damp(p.avoid || 0, (p.avoid || 0) + push, 2.5, step), -tt.hw * 0.6, tt.hw * 0.6); if (!push) p.avoid = damp(p.avoid, 0, 0.5, step);
+            }
+            const nx = tt.x(p.zz) + p.lane + (p.avoid || 0) + Math.sin(p.ph) * p.amp, dxv = nx - p.x, dzv = p.zz - p.z;
             if (Math.abs(dzv) < 50 && (dxv || dzv)) p.yaw = Math.atan2(dxv, dzv);
-            p.x = nx; p.z = p.zz; p.y = sampleHeight(p.x, p.z) + 0.03;
+            p.x = nx; p.z = p.zz; { const g0 = sampleHeight(p.x, p.z), g1 = sampleHeight(p.x, p.z + 2.5), conv = (sampleHeight(p.x, p.z - 2.5) + g1) / 2 - g0; // small pop off convex rollers at speed
+              if (!fallen && conv < -0.12 && p.speed > 7 && !(p.popT > 0)) p.popT = 0.45; p.popT = Math.max(0, (p.popT || 0) - step); p.y = g0 + 0.03 + Math.sin(Math.PI * (p.popT || 0) / 0.45) * 0.28; }
             p.lean = fallen ? 1.45 : -Math.cos(p.ph) * (p.pose === "board" ? 0.5 : 0.38);
             if (Math.abs(Math.cos(p.ph)) > 0.92 && Math.random() < step * 18) { const d2 = Math.hypot(p.x - P.pos.x, p.z - P.pos.z); if (d2 < 140) for (let k = 0; k < 3; k++) emit(p.x, p.y + 0.15, p.z, (Math.random() - 0.5) * 2 - Math.sin(p.yaw + Math.PI / 2 * Math.sign(p.lean)) * 2, 0.8 + Math.random(), (Math.random() - 0.5) * 2, 0.35 + Math.random() * 0.3, 0.9, 0.6, 0.6); }
           }
-          const far = Math.hypot(p.x - P.pos.x, p.z - P.pos.z) > 260;
+          const dCam = Math.hypot(p.x - P.pos.x, p.z - P.pos.z), far = dCam > 260;
           if (far && p.drawn && !p.rider && !p.mode) return;
+          if (p.drawn && !p.net && dCam > 25) { _fs.center.set(p.x, p.y + 0.9, p.z); const off = !_frus.intersectsSphere(_fs), tier = off ? 4 : p.rider ? 1 : dCam > 350 ? 4 : dCam > 120 ? 2 : 1; if (tier > 1 && (tickN + i) % tier) return; } // simulation LOD: skeletal pose rebuilds throttle with distance and off-screen
           p.drawn = true;
           let hip = p.hipH, lean = 0.04, tilt = 0, thL = 0, thR = 0, knL = 0.05, knR = 0.05, arL = 0.08, arR = 0.08, abL = 0.12, abR = 0.12, elL = 0.25, elR = 0.25, headY = 0, headP = 0, sway = 0;
           let br = Math.sin(T * 1.7 + p.phase) * 0.019; // breathing: visible chest rise, every frame
@@ -9096,8 +9132,9 @@ if (rkG > 0.02) { float fadeB = smoothstep(700.0, 120.0, length(vViewPosition));
           R0.makeTranslation(p.x, p.y, p.z); ry2(R0, p.yaw + (p.pose === "board" ? Math.PI / 2 : 0)); if (p.lean) rz(R0, p.pose === "board" ? 0 : p.lean); if (p.lean && p.pose === "board") rx(R0, -p.lean); R0.multiply(t.makeScale(sc, sc, sc));
           if (p.pose === "ski" || p.pose === "glide" || p.pose === "standup") {
             const su = p.pose === "standup", ek = su ? (p.suK || 0) : 1;
-            for (const sd of [0, 1]) { const sg = sd ? 1 : -1; A.copy(R0); tr(A, sg * 0.13, 0.025, 0.05); if (su) rx(A, 0.35 * (1 - ek) + 0.14 * Math.sin(Math.PI * ek)); parts.ski.setMatrixAt(i * 2 + sd, A); B.copy(R0); tr(B, sg * 0.36, 0.95, 0.28); rx(B, 0.55 + (su ? 0.8 * (1 - ek) : 0)); rz(B, sg * 0.12); parts.pole.setMatrixAt(i * 2 + sd, B); }
+            for (const sd of [0, 1]) { const sg = sd ? 1 : -1; A.copy(R0); tr(A, sg * 0.13, 0.025, 0.05); if (su) rx(A, 0.35 * (1 - ek) + 0.14 * Math.sin(Math.PI * ek)); parts.ski.setMatrixAt(i * 2 + sd, A); B.copy(R0); tr(B, sg * 0.36, 0.95, 0.28); rx(B, 0.55 + (su ? 0.8 * (1 - ek) : 0)); rz(B, sg * 0.12); parts.pole.setMatrixAt(i * 2 + sd, B); parts.grip.setMatrixAt(i * 2 + sd, A.copy(B).multiply(t.makeTranslation(0, -0.05, 0))); parts.basket.setMatrixAt(i * 2 + sd, A.copy(B).multiply(t.makeTranslation(0, -1.07, 0))); }
           } else if (p.pose === "board") { A.copy(R0); tr(A, 0, 0.03, 0); parts.board.setMatrixAt(i, A); }
+          if (!(p.pose === "ski" || p.pose === "glide" || p.pose === "standup")) { parts.basket.setMatrixAt(i * 2, zero); parts.basket.setMatrixAt(i * 2 + 1, zero); parts.grip.setMatrixAt(i * 2, zero); parts.grip.setMatrixAt(i * 2 + 1, zero); }
           else if (p.pose === "sit" && p.rider && p.rider.ch && p.rider.st === 1) { // chair riders keep their skis on: dangling tips-down, then resting level on the footrest stirrups once the bar is down
             const fr = clamp(p.footRest || 0, 0, 1);
             for (const sd of [0, 1]) { const sg = sd ? 1 : -1; A.copy(R0); tr(A, sg * 0.14, p.hipH - 0.5 + 0.1 * fr, 0.47 + 0.04 * fr); rx(A, lerp(0.42, 0.12, fr) + Math.sin(T * 0.9 + sd) * 0.03 * (1 - fr)); parts.ski.setMatrixAt(i * 2 + sd, A); parts.pole.setMatrixAt(i * 2 + sd, zero); }
@@ -9113,6 +9150,10 @@ if (rkG > 0.02) { float fadeB = smoothstep(700.0, 120.0, length(vViewPosition));
           const hk = p.hatKind;
           parts.hat.setMatrixAt(i, hk === "helmet" ? zero : A.copy(hd).multiply(t.makeTranslation(0, hk === "hair" ? 0.012 : 0.03, -0.008)).multiply(t.makeScale(hk === "hair" ? 0.98 : 1, hk === "hair" ? 0.75 : 1, 1.02)));
           parts.helm.setMatrixAt(i, hk === "helmet" ? A.copy(hd).multiply(t.makeTranslation(0, 0.015, 0)) : zero);
+          { const gg = p.gog && hk !== "hair" && p.y > -100, onFace = p.pose === "ski" || p.pose === "board" || p.pose === "glide" || (p.rider && p.rider.st === 1); // goggles down on the lens while riding, pushed up on the helmet / beanie otherwise
+            if (gg) { A.copy(hd).multiply(t.makeTranslation(0, onFace ? -0.004 : 0.11, onFace ? 0.002 : -0.02)); if (!onFace) A.multiply(t.makeRotationX(-0.5)); parts.gog.setMatrixAt(i, A); B.copy(A).multiply(t.makeRotationX(Math.PI / 2)).multiply(t.makeScale(1, 1, 0.6)); parts.gstrap.setMatrixAt(i, B); } else { parts.gog.setMatrixAt(i, zero); parts.gstrap.setMatrixAt(i, zero); } }
+          parts.yoke.setMatrixAt(i, p.jacket2 !== undefined ? A.copy(S0).multiply(t.makeTranslation(0, 0.41 + br, 0)) : zero);
+          parts.cross.setMatrixAt(i, p.patrol ? A.copy(S0).multiply(t.makeTranslation(0, 0.4 + br, -0.155)) : zero);
           parts.pom.setMatrixAt(i, hk === "beanie" ? A.copy(hd).multiply(t.makeTranslation(0, 0.15, -0.01)) : zero);
           let mugDone = false;
           for (const sd of [0, 1]) {
@@ -9120,6 +9161,7 @@ if (rkG > 0.02) { float fadeB = smoothstep(700.0, 120.0, length(vViewPosition));
             const ar = sd ? arR : arL, ab = sd ? abR : abL, el = sd ? elR : elL, th = sd ? thR : thL, kn = sd ? knR : knL;
             A.copy(S0); tr(A, sg * 0.215, 0.55 + br, 0); rz(A, sg * ab); rx(A, ar);
             parts.uArm.setMatrixAt(j, A);
+            if (!sd) parts.pass.setMatrixAt(i, p.jacket2 !== undefined || p.patrol ? B.copy(A).multiply(t.makeTranslation(-0.062, -0.12, 0)).multiply(t.makeRotationY(Math.PI / 2)) : zero); // RFID pass in the left-sleeve pocket
             tr(A, 0, -0.3, 0); rx(A, -el);
             parts.fArm.setMatrixAt(j, A);
             tr(A, 0, -0.27, 0);
@@ -9141,9 +9183,10 @@ if (rkG > 0.02) { float fadeB = smoothstep(700.0, 120.0, length(vViewPosition));
         p.jacket = l.jacket; p.pants = l.bibs; p.hatKind = l.head === "beanie" ? "beanie" : "helmet"; p.hat = l.head === "beanie" ? l.beanie : l.helmet; p.skiCol = G.col; p.lookBoard = G.board;
         const set = (n, k, hex) => parts[n].setColorAt(k, cc.set(hex));
         set("torso", i, l.jacket); set("hip", i, l.bibs); set("hat", i, p.hat); set("helm", i, p.hat);
+        p.jacket2 = l.jacket2; p.gog = l.gogOn !== false; set("yoke", i, l.jacket2); set("gstrap", i, l.jacket2); { const ln = LENSES[l.lens]; set("gog", i, ln && ln.c !== undefined ? ln.c : 0x2a7af0); } // your locker outfit: two-tone jacket and goggle lens show on your avatar
         for (const s of [0, 1]) { set("uArm", i * 2 + s, l.jacket); set("fArm", i * 2 + s, l.jacket); set("hand", i * 2 + s, l.gloves); set("thigh", i * 2 + s, l.bibs); set("shin", i * 2 + s, l.bibs); parts.ski.setColorAt(i * 2 + s, cc.set(G.col)); }
         parts.board.setColorAt(i, cc.set(G.col));
-        for (const k of ["torso", "hip", "hat", "helm", "uArm", "fArm", "hand", "thigh", "shin", "ski", "board"]) parts[k].instanceColor.needsUpdate = true;
+        for (const k of ["torso", "hip", "hat", "helm", "uArm", "fArm", "hand", "thigh", "shin", "ski", "board", "yoke", "gstrap", "gog"]) parts[k].instanceColor.needsUpdate = true;
       };
       return { update, count: N, recolor };
     })();
@@ -9383,6 +9426,8 @@ if (rkG > 0.02) { float fadeB = smoothstep(700.0, 120.0, length(vViewPosition));
     const rig = new THREE.Group(); camera.add(rig); rig.add(skisRoot);
     /* ---------- first-person body: insulated ski pants, IK knees, buckle boots, carbon poles in gloved hands ---------- */
     const FPMAT = {};
+    const FPV = { eye: 1.75, fwd: 0.15, look: 0.34 }; window.__fpv = FPV;
+    const _fpF = new THREE.Vector3(), _fpQ = new THREE.Quaternion(), _grA = new THREE.Vector3(), _grB = new THREE.Vector3(); // scratch (no per-frame garbage) // first-person stance: eye height above the snow, boot centre ahead of the eye, default skiing look-down (rad)
     const bodyRig = (() => {
       const pantsMat = plain(0x1c2027, 0.78), pantsSeam = plain(0x2c323c, 0.7), shellMat = plain(0x2a2f38, 0.38, 0.08), shellDark = plain(0x16181c, 0.4, 0.1);
       const buckleMat = plain(0xc8cdd2, 0.25, 1), strapMat = plain(0x111214, 0.6), soleMat = plain(0x0c0c0d, 0.9);
@@ -9405,7 +9450,7 @@ if (rkG > 0.02) { float fadeB = smoothstep(700.0, 120.0, length(vViewPosition));
       const bLogo2 = new THREE.MeshStandardMaterial({ color: 0xe9edf0, roughness: 0.4 });
       // legs: unit-length tapered cylinders, aligned to +y, scaled to the bone length each frame
       const thighG = new THREE.CylinderGeometry(0.068, 0.058, 1, 12, 1).translate(0, 0.5, 0);
-      const shinG = new THREE.CylinderGeometry(0.056, 0.05, 1, 12, 1).translate(0, 0.5, 0);
+      const shinG = new THREE.CylinderGeometry(0.056, 0.064, 1, 16, 1).translate(0, 0.5, 0); // lower pant leg flares at the hem so it sheathes the gaiter cuff (no lid, no gap)
       const legs = [-1, 1].map((sd) => {
         const thigh = nf(new THREE.Mesh(thighG, pantsMat)), shin = nf(new THREE.Mesh(shinG, pantsMat));
         const knee = nf(new THREE.Mesh(new THREE.SphereGeometry(0.064, 12, 8), pantsSeam));
@@ -9427,6 +9472,9 @@ if (rkG > 0.02) { float fadeB = smoothstep(700.0, 120.0, length(vViewPosition));
         const cuff = new THREE.Group(); cuff.position.set(0, 0.172, 0.04); cuff.rotation.x = -0.2618; boot.add(cuff); // 15 degrees of forward cuff lean (toe is -z)
         const cyl = gear(cuff, new THREE.CylinderGeometry(0.06, 0.054, 0.17, 28, 1, true), bShellD, 0, 0, 0); cyl.scale.x = 0.92;
         gear(cuff, new THREE.TorusGeometry(0.057, 0.0065, 8, 28).rotateX(Math.PI / 2), bFabric, 0, 0.085, 0).scale.x = 0.92; // padded collar
+        gear(cuff, new THREE.CircleGeometry(0.0575, 28).rotateX(-Math.PI / 2), bFabric, 0, 0.083, 0).scale.x = 0.92;   // closed top: padded thermal liner fills the collar
+        gear(cuff, new THREE.CircleGeometry(0.057, 28).rotateX(Math.PI / 2), bShell, 0, -0.084, 0).scale.x = 0.92;     // and the shell is closed underneath
+        gear(cuff, RB(0.05, 0.15, 0.02, 0.008), bShell, 0, 0.0, -0.05);                                    // solid overlap tongue
         gear(cuff, new THREE.TorusGeometry(0.06, 0.005, 8, 28).rotateX(Math.PI / 2), bShell, 0, -0.085, 0).scale.x = 0.92;
         gear(cuff, RB(0.078, 0.15, 0.016, 0.007), bAccent, 0, 0, -0.057);                                  // front overlap panel
         gear(cuff, RB(0.012, 0.16, 0.012, 0.005), bRubber, 0, 0, -0.063);                                  // tongue seam
@@ -9450,7 +9498,7 @@ if (rkG > 0.02) { float fadeB = smoothstep(700.0, 120.0, length(vViewPosition));
         bpart(RB(0.05, 0.004, 0.04, 0.0015), bLogo2, 0, yTop(-0.115) + 0.002, -0.115, -0.2); // toe-box logo plate
         // ski-pant cuff: an open, outward-facing (FrontSide) sleeve that slips over the boot collar with ~1.5 cm of radial clearance, plus an elastic hem and a scuff patch
         const pantCuff = new THREE.Group(); root.add(pantCuff);
-        const pcG = new THREE.CylinderGeometry(0.081, 0.0775, 0.09, 28, 1, true); // boot collar outer radius ~0.0635 + 0.0174 (= 1.5 cm at the boot's 0.86 scale)
+        const pcG = new THREE.CylinderGeometry(0.075, 0.0775, 0.12, 28, 1, false); // closed gaiter cuff (outward FrontSide normals): wraps straight down over the boot collar, no hollow opening
         const pcM = nf(new THREE.Mesh(pcG, pantsMat)); pcM.scale.x = 0.92; pcM.position.y = 0.0; pantCuff.add(pcM);
         const hem = nf(new THREE.Mesh(new THREE.TorusGeometry(0.0775, 0.0042, 8, 28).rotateX(Math.PI / 2), pantsSeam)); hem.scale.x = 0.92; hem.position.y = -0.045; pantCuff.add(hem);
         const scuff = nf(new THREE.Mesh(new THREE.CylinderGeometry(0.0795, 0.0775, 0.03, 28, 1, true, Math.PI * 0.62, Math.PI * 0.76), bFabric)); scuff.scale.x = 0.92; scuff.position.y = -0.03; pantCuff.add(scuff); // inner-ankle scuff guard
@@ -9507,7 +9555,7 @@ if (rkG > 0.02) { float fadeB = smoothstep(700.0, 120.0, length(vViewPosition));
         return { sd, g, pole, glove, plant: 0, plantSide: false };
       });
       const v = new THREE.Vector3(), hipP = new THREE.Vector3(), ank = new THREE.Vector3(), kneeP = new THREE.Vector3(), tmp = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
-      const inv = new THREE.Matrix4(), eye = new THREE.Vector3(), cuffM = new THREE.Matrix4(), cuffC = new THREE.Vector3(), cuffA = new THREE.Vector3(), cuffS = new THREE.Vector3();
+      const inv = new THREE.Matrix4(), eye = new THREE.Vector3(), cuffM = new THREE.Matrix4(), cuffC = new THREE.Vector3(), cuffA = new THREE.Vector3(), cuffS = new THREE.Vector3(), bq = new THREE.Quaternion(), bendV = new THREE.Vector3(), _hq = new THREE.Quaternion(), _hu = new THREE.Vector3(), _hf = new THREE.Vector3(), _hb = new THREE.Vector3(), _hp = new THREE.Vector3();
       const placeBone = (mesh, a, b) => { // cylinder from a to b
         tmp.subVectors(b, a); const len = tmp.length();
         mesh.position.copy(a); mesh.scale.set(1, len, 1);
@@ -9521,17 +9569,22 @@ if (rkG > 0.02) { float fadeB = smoothstep(700.0, 120.0, length(vViewPosition));
           root.position.set(0, camera.position.y - P.pos.y, 0.1).applyEuler(root.rotation).negate();
         } else { root.position.copy(skisRoot.position); root.rotation.copy(skisRoot.rotation); }
         root.updateMatrix(); inv.copy(root.matrix).invert(); eye.set(0, 0, 0).applyMatrix4(inv); // eye in the body frame
-        const H0 = walking ? 1.74 : 0.75 + (ride ? 0.4 * ride.k : 0), eyeDist = Math.max(0.25 * H0, eye.y);
-        let hipY = eyeDist * 0.53, hipZ = eye.z + (walking ? 0.32 : 0.02) + 0.1 * P.tuck + (walking ? 0 : 0.34 * P.tuck + 0.1 * (P.steepK || 0)); // hips sit back behind the lens so thighs never fill the view
+        const tScale = walking || !ride ? 1 : 1 - ride.k, H0 = walking ? 1.74 : lerp(0.75 + (ride ? 0.4 * ride.k : 0), 1.74, tScale), eyeDist = Math.max(0.25 * H0, eye.y); // true human scale on skis; the chair pose keeps its seated proportions
+        let hipY = eyeDist * lerp(0.53, 0.5, walking ? 0 : tScale), hipZ = eye.z + (walking ? 0.32 : 0.02) + 0.1 * P.tuck + (walking ? 0 : 0.34 * P.tuck + 0.1 * (P.steepK || 0)); // hips sit back behind the lens so thighs never fill the view
+        if (!walking && tScale > 0) { // true-scale athletic stance measured along gravity (not the slope normal): hips over the heels at ~half the eye height, knees over the toes
+          _hq.copy(camera.quaternion).multiply(root.quaternion).invert(); _hu.set(0, 1, 0).applyQuaternion(_hq);
+          _hf.set(0, 0, -1).applyQuaternion(camera.quaternion); _hf.y = 0; _hf.normalize().applyQuaternion(_hq);
+          const eyeV = Math.max(0.6, eye.dot(_hu)); _hb.copy(_hu).multiplyScalar(eyeV * (0.5 - 0.06 * P.tuck)).addScaledVector(_hf, -(0.07 + 0.22 * P.tuck + 0.05 * (P.steepK || 0)));
+        }
         if (ride) { hipY = lerp(hipY, eye.y - 0.30, ride.k); hipZ = lerp(hipZ, eye.z + 0.05, ride.k); } // seated: thighs level, knees bent ~90 degrees, easing into the ski stance
         const lat = -P.steer * P.edge * 0.035;
-        const ksc = walking ? 1.75 : 1; for (const L of legs) { L.thigh.scale.x = L.thigh.scale.z = L.shin.scale.x = L.shin.scale.z = 1; L.knee.scale.setScalar(ksc); L.hipBall.scale.setScalar(ksc); }
+        const ksc = lerp(1, 1.75, walking ? 1 : tScale); for (const L of legs) { L.thigh.scale.x = L.thigh.scale.z = L.shin.scale.x = L.shin.scale.z = 1; L.knee.scale.setScalar(ksc); L.hipBall.scale.setScalar(ksc); }
         for (const L of legs) {
           const ski = L.sd < 0 ? skiL : skiR;
           if (!walking) { // boots clipped into the bindings: follow the ski exactly
-            L.boot.position.copy(ski.position); L.boot.rotation.copy(ski.rotation); L.boot.scale.setScalar(0.86);
-            L.boot.position.y += 0.06; L.boot.translateZ(0.02);
-            ank.set(0, 0.15, 0.045).applyEuler(ski.rotation).add(ski.position); ank.y += 0.06;
+            const bs = lerp(0.86, 1.0, tScale); L.boot.position.copy(ski.position); L.boot.rotation.copy(ski.rotation); L.boot.scale.setScalar(bs);
+            L.boot.position.y += 0.025 + 0.035 * (1 - tScale); L.boot.translateZ(0.02); // sole lugs seated flush in the bindings, +0.025 m above the ski top
+            L.boot.updateMatrix(); ank.copy(L.cuff.position).applyMatrix4(L.boot.matrix); // the ankle pivot is the cuff's own axis point: shin and pant leg are coaxial with it
           } else { // unclipped: step-by-step in the boots
             const ph = P.walkPhase * Math.PI + (L.sd > 0 ? Math.PI : 0), amp = P.bobAmp || 0;
             const stride = Math.sin(ph) * 0.2 * amp, lift = Math.max(0, Math.cos(ph)) * 0.06 * amp;
@@ -9539,24 +9592,27 @@ if (rkG > 0.02) { float fadeB = smoothstep(700.0, 120.0, length(vViewPosition));
             L.boot.rotation.set(-Math.max(0, Math.cos(ph)) * 0.25 * amp, L.sd * 0.06, 0);
             ank.set(L.sd * 0.13, 0.24 + lift, eye.z - 0.26 - stride);
           }
-          hipP.set(L.sd * 0.105 + lat, hipY, hipZ);
+          hipP.set(L.sd * 0.105 + lat, hipY, hipZ); if (!walking && tScale > 0) hipP.lerp(_hp.set(L.sd * 0.105 + lat, 0, 0).add(_hb), tScale);
           // 2-bone IK: knee bends forward (-z), angulates into the turn
-          const lt = 0.27 * H0, ls = 0.255 * H0;
+          const lt = 0.27 * H0, ls = lerp(0.255, 0.212, walking ? 0 : tScale) * H0; // on skis the shin is measured from the boot cuff's pivot, ~0.2 m up the boot
           v.subVectors(ank, hipP); let d = v.length();
           const dMax = lt + ls - 0.002; if (d > dMax) { v.normalize(); hipP.copy(ank).addScaledVector(v, -dMax); v.multiplyScalar(dMax); d = dMax; } // too far (tuck): the hip drops, the shin stays on the boot
           const aLen = (lt * lt - ls * ls + d * d) / (2 * d), hgt = Math.sqrt(Math.max(0, lt * lt - aLen * aLen));
           const dir = tmp.copy(v).normalize();
-          const bend = new THREE.Vector3(-P.steer * P.edge * 0.5 * (walking ? 0 : 1), 0, -1);
+          const bend = bendV.set(-P.steer * P.edge * 0.5 * (walking ? 0 : 1), 0, -1); // (pre-allocated: no per-frame garbage)
           bend.addScaledVector(dir, -bend.dot(dir)).normalize();
           kneeP.copy(hipP).addScaledVector(dir, aLen).addScaledVector(bend, hgt);
           placeBone(L.thigh, hipP, kneeP); placeBone(L.shin, kneeP, ank);
-          const wsc = walking ? 1.4 : 0.8 - 0.2 * P.tuck; L.thigh.scale.x = L.thigh.scale.z = L.shin.scale.x = L.shin.scale.z = wsc; L.knee.scale.setScalar(wsc); L.hipBall.scale.setScalar(wsc);
+          const wsc = walking ? 1.4 : lerp(0.8 - 0.2 * P.tuck, 1.3, tScale); L.thigh.scale.x = L.thigh.scale.z = L.shin.scale.x = L.shin.scale.z = wsc; L.knee.scale.setScalar(wsc); L.hipBall.scale.setScalar(wsc);
           L.knee.position.copy(kneeP); L.hipBall.position.copy(hipP);
-          { // the pants cuff rides the boot collar and tips toward the shin as the knee flexes (never more than ~half-way, so the 1.5 cm clearance always holds)
-            L.boot.updateMatrix(); L.cuff.updateMatrix(); cuffM.multiplyMatrices(L.boot.matrix, L.cuff.matrix);
-            cuffC.set(0, 0.073, 0).applyMatrix4(cuffM); cuffA.set(0, 1, 0).transformDirection(cuffM);
-            cuffS.subVectors(kneeP, ank).normalize(); cuffA.lerp(cuffS, 0.4).normalize();
+          { // coaxial boot + pant leg: the boot cuff flexes forward to follow the shin (clamped to a real boot's 8-32 deg flex), the pant cuff and lower leg share that exact axis
+            L.boot.updateMatrix(); bq.copy(L.boot.quaternion).invert();
+            cuffS.subVectors(kneeP, ank).normalize().applyQuaternion(bq); // shin direction in boot space
+            const fl = clamp(Math.atan2(-cuffS.z, cuffS.y), 0.14, 0.56), sl = clamp(Math.atan2(cuffS.x, cuffS.y), -0.12, 0.12);
+            L.cuff.rotation.set(-fl, 0, -sl); L.cuff.updateMatrix(); cuffM.multiplyMatrices(L.boot.matrix, L.cuff.matrix);
+            cuffC.set(0, 0.06, 0).applyMatrix4(cuffM); cuffA.set(0, 1, 0).transformDirection(cuffM);
             L.pantCuff.position.copy(cuffC); L.pantCuff.quaternion.setFromUnitVectors(up, cuffA); L.pantCuff.scale.setScalar(L.boot.scale.x);
+            cuffC.set(0, 0.03, 0).applyMatrix4(cuffM); placeBone(L.shin, cuffC, kneeP); // the lower pant leg grows straight out of the boot collar to the knee
           }
         }
         // ---- poles ----
@@ -9577,12 +9633,12 @@ if (rkG > 0.02) { float fadeB = smoothstep(700.0, 120.0, length(vViewPosition));
           if (!showPoles) continue;
           pl.plant = Math.max(0, pl.plant - dt * 1.9);
           const pt = 1 - pl.plant; // 0 → 1 over the plant
-          let hx = pl.sd * 0.3, hy = eye.y - 0.42, hz = eye.z - 0.42, ang = 0.42, roll = pl.sd * 0.12;
+          let hx = pl.sd * lerp(0.3, 0.34, tScale), hy = eye.y - lerp(0.42, 0.74, tScale), hz = eye.z - lerp(0.42, 0.36, tScale), ang = 0.42, roll = pl.sd * 0.12; // true scale: hands at ~1 m, elbows bent, baskets near the snow
           if (pl.plant > 0) { const e = Math.sin(pt * Math.PI); hz -= 0.14 * e; hy += 0.05 * e; ang = lerp(-0.55, 0.85, smoothstep(0.15, 1, pt)); hx -= pl.sd * 0.04 * e; }
           if (climbing) { const ph = (P.climbPhase || 0) * Math.PI + (pl.sd > 0 ? Math.PI : 0), e = Math.max(0, Math.sin(ph)); hz -= 0.16 * e; hy += 0.05 * e; ang = lerp(-0.25, 0.7, (Math.cos(ph) + 1) / 2); hx += pl.sd * 0.06; }
           if (pushT > 0) { const c = (pushT % 1), e = Math.sin(c * Math.PI * 2); hz -= 0.12 * Math.max(0, e); hy += 0.04 * e; ang = 0.15 + c * 1.0; }
           // aero tuck: hands come in low and forward, poles go back under the arms
-          hx = lerp(hx, pl.sd * 0.12, tuckK); hy = lerp(hy, eye.y - 0.4, tuckK); hz = lerp(hz, eye.z - 0.42, tuckK); ang = lerp(ang, 1.42, tuckK); roll = lerp(roll, pl.sd * 0.22, tuckK);
+          hx = lerp(hx, pl.sd * 0.12, tuckK); hy = lerp(hy, eye.y - lerp(0.4, 0.55, tScale), tuckK); hz = lerp(hz, eye.z - 0.42, tuckK); ang = lerp(ang, 1.42, tuckK); roll = lerp(roll, pl.sd * 0.22, tuckK);
           if (gp > 0.05) { hy = lerp(hy, hipY + 0.05, gp); ang = lerp(ang, 1.5, gp); pl.glove.visible = gp < 0.5; } else pl.glove.visible = true;
           if (cad.on && !P.airborne && !flats && !climbing && gp < 0.05 && pl.plant <= 0 && pl.sd === -Math.sign(P.steer || 1)) { const e = smoothstep(0.25, 0.95, cad.t / Math.max(0.35, cad.p)) * (1 - tuckK); ang -= 0.5 * e; hz -= 0.12 * e; hy += 0.05 * e; hx -= pl.sd * 0.03 * e; } // Phase 1: the next inside pole swings forward in time with the turn cadence, ready to plant
           if (!cad.on && !P.airborne && !flats && !climbing && gp < 0.05) { const sw = clamp(speed / 12, 0, 1) * (0.4 + 0.6 * (P.steepK || 0)) * (1 - tuckK), ph2 = elapsed * 3.1 + (pl.sd > 0 ? Math.PI : 0); ang += Math.sin(ph2) * 0.09 * sw; hz += Math.cos(ph2) * 0.025 * sw; hy += Math.sin(ph2) * 0.012 * sw; } // rhythmic swing on steep turns
@@ -11111,7 +11167,7 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
       frame3();
       P.slopePitch = Math.asin(clamp(F.y, -1, 1));
       P.steepK = damp(P.steepK, P.onFoot || P.airborne || P.inside ? 0 : clamp((-P.slopePitch - 0.35) / 0.4, 0, 1), 3, dt); // 0 on groomers → 1 on 40°+ chutes
-      P.camPitch = P.onFoot ? damp(P.camPitch, P.lookPitch, 25, dt) : damp(P.camPitch, P.slopePitch * 0.55 - 0.16 - 0.05 * P.tuck - 0.09 * P.steepK, 4, dt); // glance down a little more on steeps so tips, boots and poles stay framed
+      P.camPitch = P.onFoot ? damp(P.camPitch, P.lookPitch, 25, dt) : damp(P.camPitch, P.slopePitch * 0.55 - FPV.look - 0.05 * P.tuck - 0.09 * P.steepK, 4, dt); // a natural look-ahead: ski tips and pole baskets just touch the bottom of the frame
       const lean = P.airborne || P.onFoot ? 0 : P.steer * P.edge * clamp(speed / 9, 0, 1) * 0.42 * (1 + 0.3 * P.steepK) * (1 + 0.5 * P.stop * Math.abs(P.steer) + 0.6 * (P.hockey || 0));
       { // Phase 1: carve roll is a damped spring limited to +/-11 deg
         const rollT = clamp(lean, -0.192, 0.192); P.rollV = (P.rollV || 0) + ((rollT - P.camRoll) * 46 - (P.rollV || 0) * 9.5) * dt; P.camRoll = clamp(P.camRoll + P.rollV * dt, -0.21, 0.21);
@@ -11141,7 +11197,7 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
         if (prev > 0.09 && P.absorb <= 0.09 && Math.abs(P.steer) > 0.25 && hv > 3) for (let i = 0; i < 5; i++) spray("puff", 0.4); // pivot off the crest
       }
       P.floatK = damp(P.floatK || 0, P.airborne || P.onFoot || P.paved ? 0 : (1 - P.onTrail) * clamp(speed / 12, 0, 1), 2, dt); // deep-powder float: a slow, soft rise and settle
-      const eyeH = 1.68 - (P.knee || 0) + P.floatK * (Math.sin(elapsed * 1.9) * 0.045 + Math.sin(elapsed * 1.17 + 1.3) * 0.03) - 0.95 * clamp(P.absorb || 0, -0.4, 0.4) + (P.onFoot ? 0.06 + walkBob : 0) - 0.5 * P.tuck - 0.1 * P.plow - (P.airborne ? 0 : (1 - P.onTrail) * 0.08) - P.flexKick * 2 - crashK * 0.9;
+      const eyeH = FPV.eye - (P.knee || 0) + P.floatK * (Math.sin(elapsed * 1.9) * 0.045 + Math.sin(elapsed * 1.17 + 1.3) * 0.03) - 0.95 * clamp(P.absorb || 0, -0.4, 0.4) + (P.onFoot ? walkBob : 0) - 0.5 * P.tuck - 0.1 * P.plow - (P.airborne ? 0 : (1 - P.onTrail) * 0.08) - P.flexKick * 2 - crashK * 0.9;
       camera.position.set(
         P.pos.x + (Math.sin(elapsed * 37) + Math.sin(elapsed * 23.3)) * 0.5 * sh + Math.cos(P.yaw) * sway,
         P.pos.y + eyeH + Math.sin(elapsed * 41.7) * sh,
@@ -11191,8 +11247,12 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
       }
       skisRoot.rotation.set(P.skiPitch - P.camPitch, 0, -P.camRoll * 0.85);
       // ground contact stays put while the knees flex: the eye drops toward the snow, the skis do not follow it up
-      const perp = 0.75 * (eyeH / 1.68) * 0.7 + clamp(0.72 + (eyeH - 1.68) * 0.4, 0.55, 0.9) * 0.3; // mostly the original proportional rig (legs stay clear of the lens), slightly weighted toward staying on the snow
-      skisRoot.position.set(0, perp - 0.15 * air, 0.55).applyEuler(skisRoot.rotation).negate();
+      // true-scale stance: the boots sit on the snow directly beneath the head (plumb line), ~1.75 m below the eye when standing tall
+      { // world-vertical plumb line (gravity, not the slope normal): boots straight under the head, a hand's width forward, soles on the snow
+        const fw = FPV.fwd + 0.16 * P.tuck, perp = eyeH - 0.02 + fw * Math.tan(-clamp(P.slopePitch, -0.9, 0.9)) - 0.15 * air;
+        _fpF.set(0, 0, -1).applyQuaternion(camera.quaternion); _fpF.y = 0; if (_fpF.lengthSq() < 1e-6) _fpF.set(0, 0, -1); _fpF.normalize();
+        skisRoot.position.copy(_fpF).multiplyScalar(fw); skisRoot.position.y -= perp; skisRoot.position.applyQuaternion(_fpQ.copy(camera.quaternion).invert());
+      }
       const ck = P.climbK || 0, cph = (P.climbPhase || 0) * Math.PI;
       const sk = P.skK || 0, skS = Math.sin((P.skPh || 0) * Math.PI * 2);
       const wedge = P.plow * 0.2 - sk * 0.2 - ck * (keys.climb ? 0.06 : 0.42), stopYaw = 0, carveYaw = P.steer * (0.06 + 0.22 * P.stop); // skis swing across in a sharp turn
@@ -11218,8 +11278,8 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
         skiL.rotation.x += rx * gp; skiR.rotation.x += rx * gp;
         skiL.rotation.y -= cross * gp; skiR.rotation.y += cross * gp;
         skiL.position.x += 0.06 * gp * (cross ? 1 : 0); skiR.position.x -= 0.06 * gp * (cross ? 1 : 0);
-        const grip = (ski, side, z) => new THREE.Vector3(ski.position.x + side * 0.02, 0.07 + Math.sin(rx * gp) * -z, z);
-        const hide = (side) => new THREE.Vector3(side * 0.4, -0.75, 0.1);
+        const grip = (ski, side, z) => _grA.set(ski.position.x + side * 0.02, 0.07 + Math.sin(rx * gp) * -z, z);
+        const hide = (side) => _grB.set(side * 0.4, -0.75, 0.1);
         const both = gk === "Truck Driver";
         gloveR.visible = true;
         gloveR.position.lerpVectors(hide(1), grip(gk === "Japan" ? skiL : skiR, 1, both ? -0.75 : -0.42), gp);
@@ -11250,7 +11310,7 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
       // shadow scheduling: the shadow camera is re-centred (snapped to the shadow-texel grid, so edges don't shimmer) and the map redrawn only every 3rd frame,
       // when the player has moved > 4 m from the last anchor, or when the sun direction / map size changed; in between, the last map stays valid in world space
       SH.f++;
-      if (SH.force || SH.f % 3 === 0 || P.pos.distanceToSquared(SH.a) > 16 || LIGHT_DIR.dot(SH.d) < 0.99995) {
+      if (SH.force || SH.f % (SH.every || 3) === 0 || P.pos.distanceToSquared(SH.a) > 16 || LIGHT_DIR.dot(SH.d) < 0.99995) { // cadence per tier: every 2nd (Ultra) / 3rd (High) / 4th (Medium) / 6th (Low) frame
         SH.force = false; SH.d.copy(LIGHT_DIR); SH.a.copy(P.pos);
         SH.fw.copy(LIGHT_DIR).negate(); SH.r.crossVectors(SH.fw, SH.up); if (SH.r.lengthSq() < 1e-6) SH.r.set(1, 0, 0); SH.r.normalize(); SH.u.crossVectors(SH.r, SH.fw).normalize();
         const tx = (SH_HALF * 2) / sun.shadow.mapSize.x, ar = P.pos.dot(SH.r), au = P.pos.dot(SH.u);
@@ -12204,8 +12264,8 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
       renderer.shadowMap.enabled = CFG.shadows !== false; sun.castShadow = CFG.shadows !== false; SH.force = true;
       if (patch && ("scale" in patch || "q" in patch)) { const tierPR = (TIERS[CFG.q] || TIERS.high).pr, native = window.devicePixelRatio || 1; ADAPT.ceil = Math.min(native * CFG.scale / 100 * (CFG.scale > 100 ? 1 : 1), Math.max(tierPR, native * 1.25)); ADAPT.cur = ADAPT.ceil; ADAPT.floor = Math.max(0.4, ADAPT.ceil * 0.55); renderer.setPixelRatio(ADAPT.cur); resize(); }
       if (patch && "cap" in patch) ctl.capMs = CFG.cap > 0 ? 1000 / CFG.cap : 0;
-      if (POST.c) { POST.bloom.enabled = CFG.bloom && ctl.post >= 1; POST.smaa.enabled = CFG.smaa && ctl.post >= 1 && !POST.msaa; }
-      snowGeo.setDrawRange(0, Math.floor(SNOW_N * clamp(CFG.snow / 100, 0, 1)));
+      if (POST.c) { POST.bloom.enabled = CFG.bloom && ctl.post >= 1; POST.smaa.enabled = CFG.smaa && ctl.post >= 3 && !POST.msaa; POST.fxaa.enabled = CFG.smaa && ctl.post >= 1 && !POST.msaa && !POST.smaa.enabled; } // SMAA bypassed on Low / Medium (FXAA or hardware MSAA instead)
+      snowGeo.setDrawRange(0, Math.floor(SNOW_N * clamp(CFG.snow / 100, 0, 1) * (ctl.snowBudget ?? 1))); // lighter snowfall budget on Low / Medium
       if (patch && ("keys" in patch || "preset" in patch)) rebuildKeys();
       if (audio.master) audio.master.gain.value = 0.7 * (CFG.vMaster / 100) * 1.0;
     };
@@ -12393,7 +12453,7 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
         return { meshes: o.meshes, inst: o.inst, instCount: o.instCount, instNoCull: o.instNoCull, instNoCullCount: o.instNoCullCount, casters: o.casters, casterInst: o.casterInst, lights: o.lights, shadowLights: o.shadowLights, points: o.points, mats: o.byMat.size, top: top.map((e) => [e.name, e.n, e.inst]), topTris: topT, calls: ctl.calls, tris: ctl.tris, fps: ctl.fps, pr: renderer.getPixelRatio(), tier: ctl.tier };
       },
       sampleHeight,
-      fpRig: () => ({ camera, skiL, skiR, skisRoot, legs: bodyRig.legs, THREE }), // first-person rig hooks for QA
+      fpRig: () => ({ camera, skiL, skiR, skisRoot, legs: bodyRig.legs, THREE, renderer, scene, people, frozen: ctl.frozen }), // first-person rig hooks for QA
       liftSys: () => liftSys, // lift QA hook
     };
     window.__alpine = apiRef.current; // multiplayer-ready hooks: getState(), net.subs, net.midi
@@ -12401,7 +12461,7 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
       const w = mount.clientWidth, h = mount.clientHeight;
       if (!w || !h) return;
       renderer.setSize(w, h);
-      if (POST.c) { POST.c.setPixelRatio(renderer.getPixelRatio()); POST.c.setSize(w, h); }
+      if (POST.c) { POST.c.setPixelRatio(renderer.getPixelRatio()); POST.c.setSize(w, h); if (POST.fxaa) { const pr = renderer.getPixelRatio(); POST.fxaa.uniforms.resolution.value.set(1 / (w * pr), 1 / (h * pr)); } }
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       pMat.uniforms.uScale.value = (h * renderer.getPixelRatio()) / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
@@ -12409,7 +12469,7 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
     /* ---------- render controls: quality tier, FPS cap, pause, multiplayer-ready player state ---------- */
     const ctl = { capMs: 0, fps: 0, calls: 0, tris: 0, paused: false, tier: "ultra", post: 0 };
     const ADAPT = { on: true, ceil: 1, floor: 0.5, cur: 1, lock: 0, good: 0, acc: 0, n: 0, refMs: 16.7, wmin: 99, coolT: 0, startT: 0, block: 0, lastDown: 0, hi: 9, up: false }; // adaptive resolution controller (see loop)
-    const TIERS = { low: { pr: 1.0, shadow: 1024, beams: 0.35, post: 0 }, medium: { pr: 1.5, shadow: 2048, beams: 0.6, post: 1 }, high: { pr: 1.5, shadow: 2048, beams: 0.85, post: 2 }, ultra: { pr: 2.5, shadow: 3072, beams: 1, post: 3 } }; // pixel-ratio caps: 1.0 Low, 1.5 Medium/High, native only on Ultra
+    const TIERS = { low: { pr: 0.85, shadow: 1024, beams: 0.35, post: 0, shEvery: 6, snow: 0.45 }, medium: { pr: 1.0, shadow: 1024, beams: 0.6, post: 1, shEvery: 4, snow: 0.7 }, high: { pr: 1.25, shadow: 2048, beams: 0.85, post: 2, shEvery: 3, snow: 1 }, ultra: { pr: 1.5, shadow: 3072, beams: 1, post: 3, shEvery: 2, snow: 1 } }; // pixel-ratio caps 0.85 / 1.0 / 1.25 / 1.5 (a 2-3x Retina screen never multiplies fragment cost); HTML HUD stays native
     /* ---------- cinema post stack: RenderPass -> contact AO -> bloom -> SMAA -> OutputPass (ACES), wired to the quality tiers ---------- */
     // The world uses a logarithmic depth buffer, so the AO pass decodes that depth itself: view distance w = (far + 1)^depth - 1
     const AO_SHADER = {
@@ -12505,9 +12565,11 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
       POST.gr = new GodRayPass(GR_SHADER); POST.gr.enabled = false;
       POST.safe = new ShaderPass(SAFE_SHADER); POST.safe2 = new ShaderPass(SAFE_SHADER);
       POST.bloom = new UnrealBloomPass(new THREE.Vector2(size.x, size.y), 0.25, 0.5, 1.8); // strength, radius; threshold is kept at 0.90 in exposed terms every frame
+      { const bs = POST.bloom.setSize.bind(POST.bloom); POST.bloom.setSize = (w, h) => bs(Math.max(2, Math.round(w * 0.5)), Math.max(2, Math.round(h * 0.5))); POST.bloom.setSize(size.x, size.y); } // bloom runs on a 0.5x target (its mips start at a quarter)
       POST.smaa = new SMAAPass(size.x, size.y);
+      POST.fxaa = new ShaderPass(FXAAShader); POST.fxaa.uniforms.resolution.value.set(1 / size.x, 1 / size.y); POST.fxaa.enabled = false; // Medium: one cheap FXAA pass instead of SMAA's three
       POST.out = new OutputPass();
-      for (const p of [POST.render, POST.gr, POST.safe, POST.bloom, POST.safe2, POST.out, POST.smaa]) c.addPass(p);
+      for (const p of [POST.render, POST.gr, POST.safe, POST.bloom, POST.safe2, POST.out, POST.smaa, POST.fxaa]) c.addPass(p);
       POST.c = c;
       return c;
     };
@@ -12518,10 +12580,10 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
       POST.bloom.enabled = lvl >= 1; POST.bloom.strength = lvl >= 3 ? 0.25 : 0.2;
       // one anti-aliaser at a time: High / Ultra use the 4x MSAA scene target (SMAA off, saving three full-screen passes); Medium drops MSAA (half-float 4x is the costly part) and uses SMAA instead
       { const ms = lvl >= 2 ? 4 : 0; if (POST.c.renderTarget1.samples !== ms) { POST.c.renderTarget1.samples = POST.c.renderTarget2.samples = ms; POST.c.renderTarget1.dispose(); POST.c.renderTarget2.dispose(); } POST.msaa = ms > 0; }
-      POST.smaa.enabled = lvl >= 1 && !POST.msaa; POST.grN = lvl >= 3 ? 24 : 16; POST.grOn = lvl >= 2; if (!POST.grOn) POST.gr.enabled = false;
+      POST.smaa.enabled = lvl >= 3 && !POST.msaa; POST.fxaa.enabled = lvl >= 1 && !POST.msaa && !POST.smaa.enabled; // SMAA is bypassed on Low / Medium POST.grN = lvl >= 3 ? 24 : 16; POST.grOn = lvl >= 2; if (!POST.grOn) POST.gr.enabled = false;
     };
     const setQuality = (tier) => {
-      const t = TIERS[tier] || TIERS.ultra; ctl.tier = tier; ctl.beamQ = t.beams; ctl.post = t.post; applyPost(t.post);
+      const t = TIERS[tier] || TIERS.ultra; ctl.tier = tier; ctl.beamQ = t.beams; ctl.post = t.post; SH.every = t.shEvery || 3; ctl.snowBudget = t.snow ?? 1; applyPost(t.post);
       ADAPT.ceil = Math.min(window.devicePixelRatio || 1, t.pr); ADAPT.floor = Math.max(0.5, ADAPT.ceil * 0.55); ADAPT.cur = ADAPT.ceil; ADAPT.hi = 9; ADAPT.lastDown = 0; ADAPT.block = 0; ADAPT.good = 0; ADAPT.coolT = performance.now(); // Ultra = native, tack-sharp pixels
       renderer.setPixelRatio(ADAPT.cur); SH.force = true;
       const ms = Math.min(t.shadow, renderer.capabilities.maxTextureSize);
@@ -12543,7 +12605,9 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
     { // pick a sensible starting tier from the GPU (the player can change it in Settings; the adaptive-resolution controller does the fine tuning)
       let t0 = "high";
       try { const gl = renderer.getContext(), ext = gl.getExtension("WEBGL_debug_renderer_info"), gpu = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : "";
-        if (/RTX|GTX 1[0-9]{2}|RX ?(5[5-9]|[6-9])\d|Radeon Pro W|Apple M\d[^,]*(Pro|Max|Ultra)|Arc A[5-9]/i.test(gpu)) t0 = "ultra"; else if (/Mali|Adreno|PowerVR|SwiftShader|Software|Basic Render|Intel.*(HD|UHD) Graphics/i.test(gpu)) t0 = "medium"; } catch (e) { /* keep high */ }
+        const mobile = (navigator.maxTouchPoints || 0) > 1 && (/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || /Mali|Adreno|PowerVR|Apple GPU/i.test(gpu));
+        if (mobile) t0 = "low"; // 60+ FPS mobile profile: 0.85x pixels, 1024 shadow map, no bloom / post, lighter snowfall
+        else if (/RTX|GTX 1[0-9]{2}|RX ?(5[5-9]|[6-9])\d|Radeon Pro W|Apple M\d[^,]*(Pro|Max|Ultra)|Arc A[5-9]/i.test(gpu)) t0 = "ultra"; else if (/Mali|Adreno|PowerVR|SwiftShader|Software|Basic Render|Intel.*(HD|UHD|Iris) Graphics/i.test(gpu)) t0 = "medium"; } catch (e) { /* keep high */ }
       setQuality(t0); setQualityS(t0);
     }
 
@@ -12759,6 +12823,15 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
       return rep;
     };
     ctl.zfix = antiZFight();
+    // ---- static matrix freezing: every world-space baked mesh (merged buildings / terrain / instanced forest & rocks) stops recomputing its matrix each frame ----
+    const FREEZE = { cand: [], frozen: [], at: 0, done: false }; window.__freeze = FREEZE;
+    { const isId = (o) => o.position.lengthSq() === 0 && o.quaternion.x === 0 && o.quaternion.y === 0 && o.quaternion.z === 0 && o.scale.x === 1 && o.scale.y === 1 && o.scale.z === 1;
+      for (const o of scene.children) if ((o.isMesh || o.isInstancedMesh) && !o.children.length && isId(o) && o !== camera) FREEZE.cand.push(o);
+      FREEZE.isId = isId; }
+    const freezeTick = () => { // watch the candidates for ~3 s of frames; anything that moved in that time (sky, clouds, followers) stays dynamic, the rest are frozen; frozen ones are re-checked every 300 frames
+      if (!FREEZE.done) { FREEZE.at++; for (let i = FREEZE.cand.length - 1; i >= 0; i--) if (!FREEZE.isId(FREEZE.cand[i])) FREEZE.cand.splice(i, 1);
+        if (FREEZE.at > 180) { FREEZE.done = true; for (const o of FREEZE.cand) { o.updateMatrix(); o.updateMatrixWorld(true); o.matrixAutoUpdate = false; o.matrixWorldAutoUpdate = false; if (o.isInstancedMesh && !o.boundingSphere && o.frustumCulled) o.computeBoundingSphere(); } FREEZE.frozen = FREEZE.cand; ctl.frozen = FREEZE.frozen.length; } return; }
+      if (++FREEZE.at % 300 === 0) for (const o of FREEZE.frozen) if (!o.matrixAutoUpdate && !FREEZE.isId(o)) { o.matrixAutoUpdate = true; o.matrixWorldAutoUpdate = true; } };
     // ---- post-launch work (prop placement, spatial audit): runs after the first frames in ~8 ms slices, so the page never stalls while it loads ----
     ctl.audit = { pending: true };
     {
@@ -12836,7 +12909,7 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
       lodTick(camera.position);
       updateView(wdt);
       photoCam(dt);
-      menuTick(dt); treeDensityTick(); padTick(dt);
+      menuTick(dt); treeDensityTick(); padTick(dt); freezeTick();
       netTick(dt); // network keeps flowing even while photo mode freezes the clock
       updateWorld(wdt);
       fxTick(wdt, fxClock);
