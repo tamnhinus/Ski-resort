@@ -317,7 +317,7 @@ function detailHeight(x, z) {
   const inRun = inBowlZone(x, z, 8);
   const rib = Math.pow(ridged(x * 0.034 + 0.35 * vnoise(x * 0.012, z * 0.012, 3), z * 0.0075, 2, 23), 3) * 3.2 * patch * (inRun ? 0.2 : 1);
   // Phase 1: sharp-crested ridged multifractal stretched down the fall line: V-shaped couloirs and knife aretes off-piste, softer rollers inside the runs
-  const sharp = (ridgedMF(x * 0.0105 + 0.45 * vnoise(x * 0.004, z * 0.004, 7), z * 0.0058, 4, 41) - 0.3) * (inRun ? 2.4 : 8.5) * (0.55 + 0.45 * patch);
+  const sharp = (ridgedMF(x * 0.007 + 0.45 * vnoise(x * 0.004, z * 0.004, 7), z * 0.0055, 3, 41) - 0.3) * (inRun ? 0.6 : 2.6) * patch;
   return base + g * (pillow + rib + sharp);
 }
 /* ------------------------------ resort zones ------------------------------ */
@@ -442,7 +442,7 @@ function pavedAt(x, z) {
 /* ---- Phase 1 grading: organic cut-and-fill (no craters, no mesas). Outside the resort core every pad blends back into the mountain on a wide 28-40 m
    parabolic smoothstep whose edge wanders with low-frequency noise; fills step down at a dry-stack granite + timber retaining wall (<= 4.5 m, on the
    downhill lip only) and the remainder feathers out on the same wide curve, so no terminal ever stands on a raised mesa or in a sunken crater ---- */
-const GRADE = { wall: 4.5, wd: 5, b0: 28, b1: 40, cap: 3 };
+const GRADE = { wall: 0, wd: 5, b0: 28, b1: 40, cap: 3 }; // wall 0: no masonry under terminals, every fill is a plain snow slope
 const gradeB = (x, z) => GRADE.b0 + (GRADE.b1 - GRADE.b0) * clamp(0.5 + 0.9 * fbm(x * 0.013 + 3.7, z * 0.013 - 1.9, 2, 911), 0, 1);
 const gradeWarp = (x, z) => 5 * fbm(x * 0.031 - 2.3, z * 0.031 + 6.1, 2, 917);
 function gradeTo(h, tgt, d, x, z, wallOK) { // d: metres outside the level core (<= 0 inside it)
@@ -452,8 +452,7 @@ function gradeTo(h, tgt, d, x, z, wallOK) { // d: metres outside the level core 
     const wall = wallOK ? Math.min(GRADE.wall, tgt - h) : 0;
     if (wall > 0.6 && d < GRADE.wd) return tgt - wall * (d / GRADE.wd); // hidden inside the retaining-wall block (its outer face stands at d = wd)
     const off = wall > 0.6 ? GRADE.wd : 0, dd = Math.max(0, dw - off);
-    const feather = h + (tgt - wall - h) * (1 - smoothstep(0, B, dd)), repose = tgt - wall - 0.78 * dd; // the embankment never stands out flatter than its ~38 deg angle of repose: no mesa skirts
-    return Math.max(h, Math.min(feather, repose + 1.2 * (1 - smoothstep(0, 10, dd))));
+    return h + (tgt - wall - h) * (1 - smoothstep(0, B, dd)); // wide, gentle snow transition
   }
   return lerp(h, tgt, 1 - smoothstep(0, B, dw)); // cut side: the bank rolls back on the wide parabola
 }
@@ -1712,29 +1711,20 @@ float rkG = 0.0, rkH = 0.0, wetR = 1.0, iceK = 0.0; vec3 snG = vec3(0.0);
   // Phase 1: wind-scoured sastrugi above 10,000 ft (pale ice-blue, glassy), pine-needle litter under the lower canopy (7,850-9,000 ft)
   if (offp > 0.01) {
     float scour = smoothstep(uY10k - 20.0, uY10k + 60.0, vWP.y) * smoothstep(0.45, 0.75, vn3(vec3(vWP.x * 0.035 + vWP.z * 0.02, vWP.y * 0.01, vWP.z * 0.012)) + (vn3(vWP * 0.3) - 0.5) * 0.25) * offp;
-    scour *= 1.0 - 0.8 * vNat; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.84, 0.92, 1.02) * mix(vec3(1.0), snowTintFor(sf), 0.5), scour * 0.55); iceK = scour;
+    scour *= 1.0 - 0.8 * vNat; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.86, 0.93, 1.02) * mix(vec3(1.0), snowTintFor(sf), 0.5), scour * 0.3); iceK = scour;
     float lit = vLit * smoothstep(uY9k + 20.0, uY9k - 40.0, vWP.y) * offp;
-    if (lit > 0.01 && dist < 260.0) { float sp1 = step(0.74, vn3(vWP * 3.3)) * step(0.5, vn3(vWP * 11.0 + 4.0)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.36, 0.27, 0.19), lit * (0.05 + 0.55 * sp1)); }
+    if (lit > 0.01) diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.62, 0.56, 0.5), lit * 0.07 * smoothstep(0.3, 0.7, vn3(vWP * 0.8)));
   }
-  // Phase 1: solid granite bedrock wherever the slope tops ~35 deg (sin 0.58 -> 0.72), except inside chute throats / marked natural runs, where snow clings
-  float sinS = sqrt(max(0.0, 1.0 - ny * ny)), jit = (vn3(vWP * 0.07) - 0.5) * 0.08 + (vn3(vWP * 0.5) - 0.5) * 0.03;
-  float rk = smoothstep(0.58 + jit, 0.72 + jit, sinS) * offp * (1.0 - 0.88 * vNat);
+  float thr = 0.66 + (vn3(vWP * 0.09) - 0.5) * 0.12 + (vn3(vWP * 0.6) - 0.5) * 0.05; // granite only on genuinely steep faces (~49 deg+), ragged by noise
+  float rk = (1.0 - smoothstep(thr - 0.10, thr + 0.06, ny)) * offp; // (original granite rule: the big walls beside the chutes keep their exposed rock)
   if (rk > 0.002) {
     float hO; vec3 gran = wasatchRock(vWP, dist, hO);
-    // bedding: broken, lens-shaped seams (isotropic noise, never continuous horizontal bands, so nothing reads as contour lines) crossed by vertical fracture joints
-    float strat = vn3(vWP * vec3(0.09, 0.32, 0.09) + vn3(vWP * 0.04) * 2.5);
-    float bed = smoothstep(0.7, 0.78, strat) * smoothstep(0.6, 0.75, vn3(vWP * 0.05 + 3.0));
-    vec3 an = abs(nn); float jA = an.x > an.z ? vWP.z : vWP.x;
-    float joint = smoothstep(0.93, 0.985, abs(sin(jA * 0.55 + vn3(vWP * 0.08) * 4.0))) * (1.0 - smoothstep(380.0, 900.0, dist));
-    gran *= (1.0 - 0.45 * bed) * (1.0 - 0.55 * joint) * 0.82; // darker, higher-contrast quartz monzonite
-    hO += bed * 0.6 - joint * 1.1;
     float nzr = vn3(vWP * 0.35) - 0.5;
-    float ledge = smoothstep(0.30, 0.62, ny + nzr * 0.3); // snow catches only where a ledge flattens out
-    float cover = clamp(ledge * 0.85, 0.0, 1.0);
+    float cover = clamp(smoothstep(0.30, 0.66, ny + nzr * 0.25) * 0.7, 0.0, 1.0); // a dusting of snow clings to the rock
     vec3 dust = vec3(0.97, 0.98, 1.0) * mix(vec3(1.0), snowTintFor(sf), 0.8);
     diffuseColor.rgb = mix(diffuseColor.rgb, mix(gran, dust, cover), rk);
     rkG = rk * (1.0 - cover); rkH = hO;
-    wetR = mix(1.0, 0.42 + 0.4 * smoothstep(0.35, 0.7, vn3(vWP * 0.05 + 9.0)), rkG); // wet streaks of meltwater: specular highlights on the rock
+    wetR = mix(1.0, 0.6 + 0.4 * smoothstep(0.35, 0.7, vn3(vWP * 0.05 + 9.0)), rkG);
   }
 }`)
         .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nroughnessFactor *= wetR; roughnessFactor = mix(roughnessFactor, roughnessFactor * 0.55, iceK);")
@@ -2238,7 +2228,7 @@ if (rkG > 0.02) { float fadeB = smoothstep(700.0, 120.0, length(vViewPosition));
             h = edge * (1 - smoothstep(0, 1100, dOut)) + peaks + ero + bowl + fbm(x * 0.003, z * 0.003, 3, 8) * 25 * smoothstep(0, 200, dOut) - 1.5 * (1 - smoothstep(0, 150, dOut));
             { // Phase 1: outer ranges 4-22 km (Timpanogos / Twin Peaks / Lone Peak scale): sharp ridged-multifractal massifs in stacked bands, deep glaciated canyons between them
               const fr = smoothstep(2600, 6500, dOut), rr = Math.hypot(x, z), band = 0.62 + 0.38 * Math.sin(rr * 0.00105 + 2.2 * fbm(x * 0.00012, z * 0.00012, 2, 333));
-              const mass = Math.pow(ridgedMF(x * 0.00021 + 3.1, z * 0.00021 - 1.7, 5, 313), 1.15) * 2900 * band, crag = (ridgedMF(x * 0.0011, z * 0.0011, 3, 349) - 0.35) * 380 * smoothstep(0.25, 0.7, mass / 2900);
+              const mass = Math.pow(ridgedMF(x * 0.00021 + 3.1, z * 0.00021 - 1.7, 4, 313), 1.15) * 2600 * band, crag = 0;
               const canyon = -smoothstep(0.55, 0.95, 1 - ridged(x * 0.00016 + 9, z * 0.00016 - 4, 2, 361)) * 700;
               h = lerp(h, Math.max(h * 0.6, mass + crag + canyon + edge * 0.2), fr);
             }
@@ -2276,21 +2266,14 @@ if (rkG > 0.02) { float fadeB = smoothstep(700.0, 120.0, length(vViewPosition));
   float ny = clamp(nn.y + (vn3(vWP * 0.004) - 0.5) * 0.22 + (vn3(vWP * 0.016) - 0.5) * 0.12, 0.0, 1.0); // fractal slope jitter: ragged snow line
   float sf = dot(nn, normalize(uSunW));
   float sinS = sqrt(max(0.0, 1.0 - ny * ny));
-  float rk = smoothstep(0.52, 0.66, sinS + (vn3(vWP * 0.0025) - 0.5) * 0.12);                                   // Phase 1: stratified granite bands on every face steeper than ~34 deg
+  float rk = 1.0 - smoothstep(0.50, 0.72, ny);
   float ao = 0.78 + 0.22 * smoothstep(0.2, 0.75, vn3(vWP * 0.0045) * 0.55 + vn3(vWP * 0.02) * 0.45);      // gullies and hollows sit in shadow
   vec3 snow = vec3(0.97, 0.98, 1.0) * snowTintFor(sf);                                                         // cool blue in shade, warm cream in sun
   vec3 col = snow;
   if (rk > 0.002) {
     float hO; vec3 gran = wasatchRock(vWP, dist, hO);
     float cover = smoothstep(0.30, 0.62, ny + (vn3(vWP * 0.01) - 0.5) * 0.25) * 0.7;
-    float strata = smoothstep(0.6, 0.7, vn3(vWP * vec3(0.004, 0.012, 0.004) + vn3(vWP * 0.002) * 2.0)); gran *= 1.0 - 0.3 * strata;
-    float couloir = smoothstep(0.62, 0.8, vn3(vec3(vWP.x * 0.01, vWP.y * 0.001, vWP.z * 0.01))) * 0.6; // snow-filled couloirs streak down the faces
-    col = mix(gran, snow, max(cover, couloir)); col = mix(snow, col, rk);
-  }
-  { // lower timberline: dark evergreen belts on the gentler lower slopes
-    float tb = (1.0 - smoothstep(uTimY - 80.0, uTimY + 40.0, vWP.y + (vn3(vWP * 0.003) - 0.5) * 260.0)) * (1.0 - smoothstep(0.42, 0.6, sinS));
-    float speck = smoothstep(0.35, 0.7, vn3(vWP * 0.05)) * 0.7 + 0.3;
-    col = mix(col, vec3(0.05, 0.075, 0.06) * (0.8 + 0.4 * vn3(vWP * 0.02)), tb * speck * 0.85);
+    col = mix(gran, snow, cover); col = mix(snow, col, rk);
   }
   diffuseColor.rgb = col * ao * (0.96 + 0.04 * diffuseColor.rgb);
 }`)
@@ -2436,7 +2419,7 @@ if (rkG > 0.02) { float fadeB = smoothstep(700.0, 120.0, length(vViewPosition));
         const tone = 0.95 + 0.5 * hash2(Math.floor(cx * 7 + seed), Math.floor(cy * 9 + cz * 5), 919), warm = hash2(Math.floor(cx * 3), Math.floor(cz * 3 + seed), 929) < 0.25 ? 1 : 0;
         const seam = (Math.abs(((cy * 6.3 + 0.4 * Math.sin(cx * 3 + seed)) % 1)) < 0.12) ? 0.62 : 1;
         let r = (0.5 + 0.06 * warm) * tone * seam, gg = 0.52 * tone * seam, b = (0.56 - 0.05 * warm) * tone * seam;
-        const sn = clamp(smoothstep(0.72, 0.9, ny) * snowK, 0, 1); r = lerp(r, 0.95, sn); gg = lerp(gg, 0.97, sn); b = lerp(b, 1.0, sn);
+        const sn = clamp(smoothstep(0.45, 0.8, ny) * snowK, 0, 1); r = lerp(r, 0.95, sn); gg = lerp(gg, 0.97, sn); b = lerp(b, 1.0, sn);
         for (let k = 0; k < 3; k++) { c[(i + k) * 3] = r; c[(i + k) * 3 + 1] = gg; c[(i + k) * 3 + 2] = b; }
       }
       g.setAttribute("color", new THREE.BufferAttribute(c, 3)); return g; };
@@ -2447,7 +2430,7 @@ if (rkG > 0.02) { float fadeB = smoothstep(700.0, 120.0, length(vViewPosition));
       for (let i = 0; i < n; i++) { const u = r() * 2 - 1, th = r() * Math.PI * 2, rr = Math.sqrt(1 - u * u), dx = rr * Math.cos(th), dy = u, dz = rr * Math.sin(th), e = 0.62, f = (v) => Math.sign(v) * Math.pow(Math.abs(v), e), k = 1 - chip * r() * r();
         pts.push(new THREE.Vector3(f(dx) * hx * k, f(dy) * hy * (0.9 + 0.1 * r()), f(dz) * hz * k)); }
       return hull(pts); };
-    const mkFacetGeo = (seed, elong = 1) => { const r = mulberry32(Math.floor(seed * 1000)); const g = facetBlock(r, 1.0 * elong, 0.7, 0.85, 30, 0.45); return facetPaint(facetUV(g), seed, 1); }; // drop-in replacement for the old round boulder (unit size)
+    const mkFacetGeo = (seed, elong = 1) => { const r = mulberry32(Math.floor(seed * 1000)); const g = facetBlock(r, 1.0 * elong, 0.7, 0.85, 30, 0.45); return facetPaint(facetUV(g), seed, 1.4); }; // drop-in replacement for the old round boulder (unit size)
     // monumental forms, base at y = 0, height 1 (instances scale them to 8-22 m)
     const mkMonolith = (kind, seed) => { const r = mulberry32(seed), parts = [];
       if (kind === 0) { // fractured column: stacked blocks with vertical joints and small offsets
@@ -2503,9 +2486,9 @@ if (rkG > 0.02) { float fadeB = smoothstep(700.0, 120.0, length(vViewPosition));
           }
           g.computeVertexNormals();
           parts.push(colorize(g, base, o.snow, rnd));
-          if (lod < 2) { // Phase 1: heavy snow flocking: a lumpy white load sits on the upper 55-65 % of every bough tier (more on the upper tiers), green shows beneath
-            const fr = (0.52 + 0.14 * t) * (0.9 + 0.2 * rnd()), cr = radius * fr * 1.07, chh = height * fr, cg = new THREE.ConeGeometry(cr, chh, seg, 1, true), cpp = cg.attributes.position, ccol = new Float32Array(cpp.count * 3);
-            for (let i = 0; i < cpp.count; i++) { let px = cpp.getX(i), py = cpp.getY(i), pz = cpp.getZ(i); const lowE = py < 0 ? 1 : 0, j = 1 + (rnd() - 0.5) * 0.25 * lowE; px *= j; pz *= j; py += lowE * (rnd() - 0.6) * chh * 0.35; cpp.setXYZ(i, px, py + y + height - chh / 2 + 0.04, pz); const sh = 0.9 + 0.1 * rnd() - 0.08 * lowE; ccol[i * 3] = 0.9 * sh; ccol[i * 3 + 1] = 0.93 * sh; ccol[i * 3 + 2] = 0.98 * sh; }
+          if (lod < 1) { // Phase 1: snow flocking: a lumpy white load sits on the upper 55-65 % of every bough tier (more on the upper tiers), green shows beneath
+            const fr = (0.36 + 0.12 * t) * (0.9 + 0.2 * rnd()), cr = radius * fr * 1.04, chh = height * fr, cg = new THREE.ConeGeometry(cr, chh, seg, 1, true), cpp = cg.attributes.position, ccol = new Float32Array(cpp.count * 3);
+            for (let i = 0; i < cpp.count; i++) { let px = cpp.getX(i), py = cpp.getY(i), pz = cpp.getZ(i); const lowE = py < 0 ? 1 : 0, j = 1 + (rnd() - 0.5) * 0.25 * lowE; px *= j; pz *= j; py += lowE * (rnd() - 0.6) * chh * 0.35; cpp.setXYZ(i, px, py + y + height - chh / 2 + 0.04, pz); const sh = 0.84 + 0.1 * rnd() - 0.1 * lowE; ccol[i * 3] = 0.86 * sh; ccol[i * 3 + 1] = 0.9 * sh; ccol[i * 3 + 2] = 0.96 * sh; }
             cg.setAttribute("color", new THREE.BufferAttribute(ccol, 3)); cg.computeVertexNormals(); parts.push(cg);
           }
         }
@@ -2744,7 +2727,8 @@ if (rkG > 0.02) { float fadeB = smoothstep(700.0, 120.0, length(vViewPosition));
         cg.setAttribute("color", new THREE.BufferAttribute(cc, 3)); cg.computeVertexNormals();
         const cMat = new THREE.MeshStandardMaterial({ map: powder.map, bumpMap: powder.bump, bumpScale: 0.8, color: 0xf1f6ff, roughness: 0.82, vertexColors: true });
         const cor = [], cOcc = [];
-        for (let a = 0; a < 60000 && cor.length < 140; a++) {
+        const NO_DOMES = true; // rounded dome mounds read as marshmallows: the cornice lips are carried by the heightmap instead
+        for (let a = 0; a < (NO_DOMES ? 0 : 60000) && cor.length < 140; a++) {
           const x = (rng() * 2 - 1) * 1080, z = lerp(-1170, -330, rng()), y0 = sampleHeight(x, z);
           if (eFt(y0) < 10300 || trailMaskAt(x, z) > 0.05 || inBowlZone(x, z, 3) || nearLift(x, z, 14) || inResort(x, z, 12)) continue;
           const cv = (sampleHeight(x + 8, z) + sampleHeight(x - 8, z) + sampleHeight(x, z + 8) + sampleHeight(x, z - 8)) / 4 - y0; if (cv > -1.3) continue; // a true crest
@@ -2771,7 +2755,7 @@ if (rkG > 0.02) { float fadeB = smoothstep(700.0, 120.0, length(vViewPosition));
           addObstacle({ x, z, y: minY, h: H, r: fr * 0.85, rock: true }); MONO.n++; MONO[zone]++; return true; };
         const crestAt = (x, z, y0, R) => (sampleHeight(x + R, z) + sampleHeight(x - R, z) + sampleHeight(x, z + R) + sampleHeight(x, z - R)) / 4 - y0;
         // summit crests 10,400-11,500 ft: jagged ridge spines and weathered tors
-        for (let a = 0, n = 0; a < 70000 && n < 70; a++) { const x = (rng() * 2 - 1) * 1100, z = lerp(-1190, -500, rng()), y0 = sampleHeight(x, z), ft = eFt(y0); if (ft < 10400 || ft > 11600) continue; const cv = crestAt(x, z, y0, 10); if (cv > -1.6) continue;
+        for (let a = 0, n = 0; a < 70000 && n < 28; a++) { const x = (rng() * 2 - 1) * 1100, z = lerp(-1190, -500, rng()), y0 = sampleHeight(x, z), ft = eFt(y0); if (ft < 10400 || ft > 11600) continue; const cv = crestAt(x, z, y0, 10); if (cv > -2.6) continue; sampleNormal(x, z, tmpN); if (tmpN.y > 0.8) continue;
           sampleNormal(x, z, tmpN); const dl = Math.hypot(tmpN.x, tmpN.z) || 1, ridgeYaw = Math.atan2(-tmpN.z / dl, tmpN.x / dl); // spines run along the crest
           const kind = rng() < 0.45 ? 0 : rng() < 0.6 ? 2 : 1, H = 8 + rng() * (kind === 2 ? 6 : 12);
           if (putM(kind, x, z, H, ridgeYaw + (rng() - 0.5) * 0.5, (rng() - 0.5) * 0.12, "crest")) { n++; // a short spine of 1-3 more along the ridge
@@ -2785,15 +2769,15 @@ if (rkG > 0.02) { float fadeB = smoothstep(700.0, 120.0, length(vViewPosition));
             for (const sd of [-1, 1]) for (let k = 1; k <= 3; k++) { const [x, z] = along(4 + k * 10, sd * (c.w + 11 + k * 7)); putM(3, x, z, 10 + rng() * 6, yaw - sd * (0.5 + k * 0.25), 0, "chute", true, 0.9); } } // the curved amphitheater headwall wrapping the drop-in
         }
         // mid-mountain escarpments 8,500-10,400 ft: stratified cliff bands on >32 deg slope breaks, tapered talus aprons 8-14 m downslope
-        for (let a = 0, n = 0; a < 90000 && n < 60; a++) { const x = (rng() * 2 - 1) * 1100, z = lerp(-1000, 600, rng()), y0 = sampleHeight(x, z), ft = eFt(y0); if (ft < 8500 || ft > 10400) continue;
-          sampleNormal(x, z, tmpN); if (tmpN.y > 0.848 || tmpN.y < 0.35) continue; const dl = Math.hypot(tmpN.x, tmpN.z) || 1, dx = tmpN.x / dl, dz = tmpN.z / dl, cyaw = Math.atan2(dx, dz), lx = dz, lz = -dx;
-          const nb = 2 + Math.floor(rng() * 3); let placed = 0;
+        for (let a = 0, n = 0; a < 90000 && n < 22; a++) { const x = (rng() * 2 - 1) * 1100, z = lerp(-1000, 600, rng()), y0 = sampleHeight(x, z), ft = eFt(y0); if (ft < 8500 || ft > 10400) continue;
+          sampleNormal(x, z, tmpN); if (tmpN.y > 0.68 || tmpN.y < 0.35) continue; /* only where the slope is steep enough to expose bedrock */ const dl = Math.hypot(tmpN.x, tmpN.z) || 1, dx = tmpN.x / dl, dz = tmpN.z / dl, cyaw = Math.atan2(dx, dz), lx = dz, lz = -dx;
+          const nb = 2 + Math.floor(rng() * 2); let placed = 0;
           for (let k = 0; k < nb; k++) { const u = (k - (nb - 1) / 2) * 15, bx = x + lx * u, bz = z + lz * u, H = 8 + rng() * 9; if (!putM(3, bx, bz, H, cyaw + (rng() - 0.5) * 0.25, 0, "escarp", false, 1)) continue; placed++;
-            const nT = 10 + Math.floor(rng() * 8); for (let t = 0; t < nT; t++) { const q = Math.pow(rng(), 1.5), dist = H * 0.4 + 8 * 0.3 + q * 14 * 0.75 + 2, lat = (rng() - 0.5) * H * 1.1 * (1 - 0.4 * q), tx = bx + dx * dist + lx * lat, tz = bz + dz * dist + lz * lat; if (trailMaskAt(tx, tz) > 0.04 || inBowlZone(tx, tz, 0) || nearLift(tx, tz, 8) || inResort(tx, tz, 10)) continue; rocks.push([tx, tz, (0.5 + rng() * 1.1) * (1.25 - 0.7 * q), 0.35]); MONO.talus++; } }
+            const nT = 4 + Math.floor(rng() * 4); for (let t = 0; t < nT; t++) { const q = Math.pow(rng(), 1.5), dist = H * 0.3 + q * 8 + 1.5, lat = (rng() - 0.5) * H * 1.1 * (1 - 0.4 * q), tx = bx + dx * dist + lx * lat, tz = bz + dz * dist + lz * lat; if (trailMaskAt(tx, tz) > 0.04 || inBowlZone(tx, tz, 0) || nearLift(tx, tz, 8) || inResort(tx, tz, 10)) continue; rocks.push([tx, tz, (0.5 + rng() * 1.1) * (1.25 - 0.7 * q), 0.35]); MONO.talus++; } }
           if (placed) n++; }
         // lower canyon bluffs & creek ravines 7,850-8,500 ft: glacial erratics and rime-frosted bluffs framing the base plaza's outer canyon walls
-        for (let a = 0, n = 0; a < 60000 && n < 34; a++) { const x = (rng() * 2 - 1) * 1100, z = lerp(400, 1180, rng()), y0 = sampleHeight(x, z), ft = eFt(y0); if (ft > 8500) continue; if (x > VILLAGE.x0 - 90 && x < VILLAGE.x1 + 90 && z > VILLAGE.z0 - 60) continue;
-          sampleNormal(x, z, tmpN); const steep = tmpN.y < 0.9; if (!steep && rng() > 0.25) continue; const dl = Math.hypot(tmpN.x, tmpN.z) || 1;
+        for (let a = 0, n = 0; a < 60000 && n < 16; a++) { const x = (rng() * 2 - 1) * 1100, z = lerp(400, 1180, rng()), y0 = sampleHeight(x, z), ft = eFt(y0); if (ft > 8500) continue; if (x > VILLAGE.x0 - 90 && x < VILLAGE.x1 + 90 && z > VILLAGE.z0 - 60) continue;
+          sampleNormal(x, z, tmpN); const steep = tmpN.y < 0.78; if (!steep) continue; /* canyon bluffs only on real rock walls */ const dl = Math.hypot(tmpN.x, tmpN.z) || 1;
           if (putM(steep ? 3 : 2, x, z, steep ? 8 + rng() * 8 : 8 + rng() * 2, Math.atan2(tmpN.x / dl, tmpN.z / dl), 0, "canyon", false, steep ? 1 : 0.8)) n++; }
         const q3 = new THREE.Quaternion(), e3 = new THREE.Euler(), p3 = new THREE.Vector3(), s3 = new THREE.Vector3(), KW = [0.9, 1.0, 1.0, 1.15];
         items.forEach((pair, kind) => pair.forEach((list, vi) => { if (list.length) chunkedIM(MG[kind][vi], rockMat, list, (o, m) => { q3.setFromEuler(e3.set(0, o.yaw, o.tilt, "YXZ")); m.compose(p3.set(o.x, o.y, o.z), q3, s3.set(o.H * KW[kind] * o.a, o.H, o.H * KW[kind] * o.a)); }, { cast: true, cell: 300 }); }));
@@ -2883,7 +2867,7 @@ if (rkG > 0.02) { float fadeB = smoothstep(700.0, 120.0, length(vViewPosition));
         else if (p.rect) { const q = p.rect, lx = -q.uz, lz = q.ux; for (const [a, b, hl, nx, nz] of [[q.hl, 0, q.hw, q.ux, q.uz], [-q.hl, 0, q.hw, -q.ux, -q.uz], [0, q.hw, q.hl, lx, lz], [0, -q.hw, q.hl, -lx, -lz]]) for (let t = -hl + 1.2; t < hl - 0.5; t += 2.4) { const along = a === 0 ? t : 0, across = a === 0 ? b : t, x = p.x + q.ux * (a || along) + lx * across, z = p.z + q.uz * (a || along) + lz * across; tryEdge(p, x, z, nx, nz, 2.4, p.y, deckWallOK(p, x + nx * 3, z + nz * 3)); } }
         else if (p.wall && !p.skip) { const n = Math.max(8, Math.ceil(2 * Math.PI * p.r / 2.2)); for (let i = 0; i < n; i++) { const th = (i / n) * Math.PI * 2, nx = Math.cos(th), nz = Math.sin(th); tryEdge(p, p.x + nx * p.r, p.z + nz * p.r, nx, nz, 2 * Math.PI * p.r / n, p.y, true, p.r); } }
       }
-      if (sp.length) { const m1 = new THREE.Mesh(mergeGeometries(sp), stoneMat), m2 = new THREE.Mesh(mergeGeometries(tp), timberMat), m3 = new THREE.Mesh(mergeGeometries(cap), new THREE.MeshStandardMaterial({ map: powder.map, bumpMap: powder.bump, bumpScale: 0.6, color: 0xf6f9ff, roughness: 0.95 })); for (const m of [m1, m2, m3]) { m.castShadow = true; m.receiveShadow = true; scene.add(m); } }
+      if (sp.length && GRADE.wall > 0) { const m1 = new THREE.Mesh(mergeGeometries(sp), stoneMat), m2 = new THREE.Mesh(mergeGeometries(tp), timberMat), m3 = new THREE.Mesh(mergeGeometries(cap), new THREE.MeshStandardMaterial({ map: powder.map, bumpMap: powder.bump, bumpScale: 0.6, color: 0xf6f9ff, roughness: 0.95 })); for (const m of [m1, m2, m3]) { m.castShadow = true; m.receiveShadow = true; scene.add(m); } }
     }
     const darkWoodMat = plain(0x2b1a10, 0.72);
     const winGlassMat = plain(0xd6e6ee, 0.02, 0.15, { transparent: true, opacity: 0.13, envMapIntensity: 2.0, depthWrite: false });
@@ -8214,7 +8198,7 @@ if (rkG > 0.02) { float fadeB = smoothstep(700.0, 120.0, length(vViewPosition));
         const panG = new THREE.PlaneGeometry(2.4, 1.35).translate(0, 0.95, 0), postG = new THREE.CylinderGeometry(0.07, 0.08, 2.1, 6).translate(0, 0.75, 0), drG = (() => { const g = new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const xx = p.getX(i), zz = p.getZ(i); p.setXYZ(i, xx * 1.55, p.getY(i) * (0.75 - 0.25 * Math.max(0, zz)), zz * (zz > 0 ? 3.4 : 1.2)); } g.computeVertexNormals(); return g; })();
         panels.forEach((list, k) => { if (!list.length) return; const im = new THREE.InstancedMesh(panG, k ? meshM : slatM, list.length); list.forEach((o, i) => { q.setFromEuler(e.set(0, o.yaw, 0)); const qt = new THREE.Quaternion().setFromAxisAngle(pv.set(1, 0, 0).applyQuaternion(q), 0); mm.compose(sv.set(o.x, o.y - 0.15, o.z), q.multiply(qt), pv.set(1, 1, 1)); im.setMatrixAt(i, mm); }); im.castShadow = true; im.computeBoundingSphere(); scene.add(im); });
         if (posts.length) { const im = new THREE.InstancedMesh(postG, postM, posts.length); posts.forEach((o, i) => { mm.makeTranslation(o.x, o.y - 0.4, o.z); im.setMatrixAt(i, mm); }); im.castShadow = true; im.computeBoundingSphere(); scene.add(im); }
-        if (drifts.length) { const im = new THREE.InstancedMesh(drG, driftM, drifts.length); drifts.forEach((o, i) => { q.setFromEuler(e.set(0, o.yaw, 0)); mm.compose(pv.set(o.x, sampleHeight(o.x, o.z) - 0.25, o.z), q, sv.set(o.s * 1.1, o.s * 1.15, o.s)); im.setMatrixAt(i, mm); }); im.receiveShadow = true; im.castShadow = true; im.computeBoundingSphere(); scene.add(im); }
+        if (drifts.length && false) { const im = new THREE.InstancedMesh(drG, driftM, drifts.length); drifts.forEach((o, i) => { q.setFromEuler(e.set(0, o.yaw, 0)); mm.compose(pv.set(o.x, sampleHeight(o.x, o.z) - 0.25, o.z), q, sv.set(o.s * 1.1, o.s * 1.15, o.s)); im.setMatrixAt(i, mm); }); im.receiveShadow = true; im.castShadow = true; im.computeBoundingSphere(); scene.add(im); }
       }
       // ---- wooden trail-junction signposts with difficulty symbols at the major run intersections ----
       { const jn = [];
