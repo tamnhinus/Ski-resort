@@ -7,7 +7,7 @@ import Peer from "peerjs";
 
 export const NET_PREFIX = "alpinedescent-v1-";
 export const NET_ALPHA = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // no 0/O/1/I
-export const netCode = () => Array.from({ length: 4 }, () => NET_ALPHA[Math.floor(Math.random() * NET_ALPHA.length)]).join("");
+export const netCode = () => Array.from({ length: 6 }, () => NET_ALPHA[Math.floor(Math.random() * NET_ALPHA.length)]).join("");
 
 // cb: { onStatus(status, info), onJoin(id), onLeave(id), onMsg(id, msg) }
 export function createNet(cb, opts = {}) {
@@ -78,7 +78,7 @@ export function createNet(cb, opts = {}) {
   net.join = (code) => {
     code = String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
     net.leave();
-    if (code.length !== 4) return setStatus("error", "Room codes are 4 characters");
+    if (code.length !== 6 && code.length !== 4) return setStatus("error", "Room codes are 6 characters");
     net.code = code; net.isHost = false; net.hostId = NET_PREFIX + code; setStatus("joining");
     if (test) return openBC(code, false);
     const p = startPeer();

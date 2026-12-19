@@ -320,29 +320,45 @@ const LODGES = [
 ];
 // ---- lift network (Doppelmayr/Leitner-style detachables): bottom bullwheel a → top bullwheel b ----
 const LIFTS = [
-  { name: "Snowli Valley Gondola", kind: "gondola", a: [88, 942], b: [-72, 44], g: 3.0, hb: 5.6, v: 6, vs: 0.5, gap: 11, hang: 3.65, H0: 8, clear: 5.2, grade: 0.42 },
-  { name: "Eagle Express", kind: "quad", a: [-152, -26], b: [-188, -536], g: 2.7, hb: 5.0, v: 5, vs: 1.0, gap: 7.5, hang: 2.75, H0: 7, clear: 4.6, grade: 0.42 },
-  { name: "Summit Express", kind: "quad", a: [-180, -588], b: [-74, -1080], g: 2.7, hb: 5.0, v: 5, vs: 1.0, gap: 7.5, hang: 2.75, H0: 7, clear: 4.6, grade: 0.42 },
+  { name: "Snowli Valley Gondola", kind: "gondola", a: [88, 942], b: [-72, 44], g: 3.0, hb: 3.62, v: 6, vs: 0.35, gap: 11, hang: 3.55, H0: 8, clear: 5.2, grade: 0.42 },
+  { name: "Eagle Express", kind: "quad", a: [-152, -26], b: [-188, -536], g: 2.7, hb: 3.165, v: 5.5, vs: 1.1, gap: 7.5, hang: 2.75, H0: 7, clear: 4.6, grade: 0.42 },
+  { name: "Summit Express", kind: "quad", a: [-180, -588], b: [-74, -1080], berm: 30, g: 2.7, hb: 3.165, v: 5.5, vs: 1.1, gap: 7.5, hang: 2.75, H0: 7, clear: 4.6, grade: 0.42 },
   // ---- the four network additions: each distinct in direction, pitch, hardware and station colours ----
-  { name: "Bunny Hill Triple", kind: "triple", pal: [0x2f5a46, 0xe9e1cf, 0x1f3d2f, 0xc9a24a], a: [-108, 942], b: [-232, 860], g: 2.4, hb: 4.6, v: 2.3, vs: 0.5, gap: 11, hang: 2.6, H0: 6, clear: 4.0, grade: 0.12 },   // gentle fixed-feel triple over the learning meadow
-  { name: "Cirque & Ridge Express", kind: "quad", bubble: false, pal: [0xe07a1f, 0x2a2e36, 0xe07a1f, 0xd8dde2], a: [570, -470], b: [525, -1090], g: 2.7, hb: 5.0, v: 5.8, vs: 1.0, gap: 7.2, hang: 2.75, H0: 7, clear: 4.8, grade: 0.42 }, // steep open quad toward the chutes
-  { name: "West Peak Express", kind: "quad", bubble: true, pal: [0x1f6f8b, 0xe9eef2, 0x1f6f8b, 0x2a2e36], a: [-450, -380], b: [-700, -900], g: 2.7, hb: 5.0, v: 5.2, vs: 1.0, gap: 7.5, hang: 2.75, H0: 7, clear: 4.8, grade: 0.42 }, // bubble quad to the west bowls
-  { name: "Canyon Connector", kind: "quad", bubble: false, pal: [0xc9a24a, 0x4a4f57, 0xc9a24a, 0x2a2e36], a: [-520, 280], b: [-135, 55], g: 2.7, hb: 4.8, v: 3.4, vs: 0.8, gap: 8.5, hang: 2.75, H0: 6, clear: 4.2, grade: 0.3 }, // mid-mountain crosscut transfer chair
+  { name: "Bunny Hill Triple", kind: "triple", pal: [0x2f5a46, 0xe9e1cf, 0x1f3d2f, 0xc9a24a], a: [-108, 942], b: [-232, 860], g: 2.4, hb: 3.165, v: 2.3, vs: 0.5, gap: 11, hang: 2.6, H0: 6, clear: 4.0, grade: 0.12 },   // gentle fixed-feel triple over the learning meadow
+  { name: "Cirque & Ridge Express", kind: "quad", bubble: false, pal: [0xe07a1f, 0x2a2e36, 0xe07a1f, 0xd8dde2], a: [570, -470], b: [525, -1090], g: 2.7, hb: 3.165, v: 5.5, vs: 1.1, gap: 7.2, hang: 2.75, H0: 7, clear: 4.8, grade: 0.42 }, // steep open quad toward the chutes
+  { name: "West Peak Express", kind: "quad", bubble: true, pal: [0x1f6f8b, 0xe9eef2, 0x1f6f8b, 0x2a2e36], a: [-450, -380], b: [-700, -900], g: 2.7, hb: 3.165, v: 5.5, vs: 1.1, gap: 7.5, hang: 2.75, H0: 7, clear: 4.8, grade: 0.42 }, // bubble quad to the west bowls
+  { name: "Canyon Connector", kind: "quad", bubble: false, pal: [0xc9a24a, 0x4a4f57, 0xc9a24a, 0x2a2e36], a: [-520, 280], b: [-135, 55], g: 2.7, hb: 3.165, v: 5.0, vs: 1.1, gap: 8.5, hang: 2.75, H0: 6, clear: 4.2, grade: 0.3 }, // mid-mountain crosscut transfer chair
 ];
 const SUMMIT_HUT = { x: -36, z: -1112, rot: -0.35 };
-const PATROL_SPOTS = [{ x: -98, z: -1094, rot: 0.6 }, { x: -205, z: -560, rot: 0.2 }, { x: 18, z: -330, rot: -0.4 }, { x: 250, z: -120, rot: 0.8 }];
+const PATROL_SPOTS = [{ x: -98, z: -1094, rot: 0.6 }, { x: -231, z: -560, rot: 0.2 }, { x: 18, z: -330, rot: -0.4 }, { x: 250, z: -120, rot: 0.8 }];
 const PADS = [];
 for (const L of LIFTS) {
   const dx = L.b[0] - L.a[0], dz = L.b[1] - L.a[1], len = Math.hypot(dx, dz), ux = dx / len, uz = dz / len;
   L.len = len; L.ux = ux; L.uz = uz;
   // bottom terminal: a flat bench for the station + corral, then a gentle graded approach cut into the slope so the rope never has to leap up a wall
-  PADS.push({ x: L.a[0] + ux * 8, z: L.a[1] + uz * 8, r: 17, blend: 28, ramp: { ux, uz, from: 14, gr: L.grade, rl: 15, bl: 24, back: 48, bb: 24, Ls: 60, decay: 140 } });
-  // top terminal + unloading deck: one level 30 x 16 m snow plane with 8 m blended snow ramps at its entrance and exit
-  PADS.push({ x: L.b[0] - ux * 7, z: L.b[1] - uz * 7, r: 17, blend: 10, rect: { ux, uz, hl: 15, hw: 8, bl: 8 } });
+  PADS.push({ x: L.a[0] + ux * 8, z: L.a[1] + uz * 8, r: 17, blend: 28, ramp: { ux, uz, from: 14, gr: L.grade, rl: 15, bl: L.berm || 12, back: 62, bb: 24, Ls: 60, decay: 140, gl: Math.tan(2 * Math.PI / 180), gz0: -6 } }); L.basePad = PADS[PADS.length - 1]; // 30 m wide level plaza (>= 24 m) with 12 m snow berms; the corral floor falls 2 deg toward the loading carpet
+  PADS.push({ x: L.a[0] - ux * 30, z: L.a[1] - uz * 30, r: 24, blend: 16, ex: true }); // keep boulders, trees and ledge features out of the corral entry / funnel mouth (exclusion only: no terrain change)
+  // top terminal + unloading deck: one level 30 x 25 m snow plane (larger than an 18 x 24 m deck, room for the glass control house), banked 10 m behind, with a long graded apron (8-12 deg) out to the trailhead
 }
+for (const L of LIFTS) { // a summit deck that shares ground with another lift's base bench (a transfer station) is graded to that bench, so both stations stand on one level plateau
+  const cx = L.b[0] - L.ux * 7, cz = L.b[1] - L.uz * 7, xfer = LIFTS.find((L2) => L2 !== L && Math.hypot(L2.a[0] + L2.ux * 8 - cx, L2.a[1] + L2.uz * 8 - cz) < 70);
+  if (xfer) xfer.basePad.ramp.dy = -Math.tan(2 * Math.PI / 180) * 40; // transfer station: the next lift's corral entry sits level with this deck and then glides 2 deg down to its carpet
+  PADS.push({ x: cx, z: cz, r: 17, blend: 10, ...(xfer ? { yx: xfer.a[0] + xfer.ux * 8, yz: xfer.a[1] + xfer.uz * 8 } : {}), rect: { ux: L.ux, uz: L.uz, hl: 15, hw: 12.5, bl: 10, apron: true } });
+  { // wide graded exit apron: from the unload point straight toward the nearest groomed trailhead (the same heading the unload hands the skier), 16 m level-across with 12 m berms and an 8 deg glide
+    const ux = L.ux, uz = L.uz, off = L.g + 2.2, ex0 = L.b[0] - ux * 10.5 - uz * off, ez0 = L.b[1] - uz * 10.5 + ux * off;
+    let gx = ux, gz = uz, bd = 1e9;
+    for (const ru of RUNS) { const q0 = ru.pts[0], d0 = Math.hypot(q0[0] - ex0, q0[1] - ez0); if (d0 < 120 && d0 < bd && ru.groomed) { const q1 = ru.pts[Math.min(2, ru.pts.length - 1)], dx = q1[0] - ex0, dz = q1[1] - ez0, dl = Math.hypot(dx, dz) || 1; bd = d0; gx = dx / dl; gz = dz / dl; } }
+    const ch = { x0: ex0, z0: ez0, ux: gx, uz: gz, hw: 8, len: 64, gr: 0.14, kc: 0.0016, bs: 0.35, bc: 0.4, fade: 0 }; L.chute = ch;
+    if (xfer) { // a transfer station: the apron is a gentle 2 deg glide straight into the next lift's open funnel mouth (no steep fall-off, nothing carved into that plaza)
+      const tx = xfer.a[0] - xfer.ux * 34 - 0 , tz = xfer.a[1] - xfer.uz * 34, dx = tx - ex0, dz = tz - ez0, dl = Math.hypot(dx, dz) || 1;
+      Object.assign(ch, { ux: dx / dl, uz: dz / dl, len: Math.max(20, dl - 6), gr: 0.02, kc: 0, fade: 14 });
+    }
+    PADS.push({ x: ex0 + gx * 44, z: ez0 + gz * 44, r: 52, blend: 14, yx: cx, yz: cz, chute: ch, ...(xfer ? { yx: xfer.a[0] + xfer.ux * 8, yz: xfer.a[1] + xfer.uz * 8 } : {}) });
+  }
+} // summit decks are graded last, so a neighbouring lift's base bench can never tilt them off level
 PADS.push({ x: SUMMIT_HUT.x, z: SUMMIT_HUT.z, r: 15, blend: 26 });
-PADS.push({ x: -67.5, z: 1070, r: 0, blend: 0, rect: { ux: 0, uz: 1, hl: 32, hw: 17, bl: 5 } }); // level footing under the Grand Hotel (walk-in interior)
-PADS.push({ x: -105.5, z: 1070, yx: -67.5, yz: 1070, r: 0, blend: 0, rect: { ux: 1, uz: 0, hl: 21.5, hw: 33, bl: 5 } }); // same-height footing under the compound wings, courtyard and spa terrace
+PADS.push({ x: -67.5, z: 1070, r: 0, blend: 0, rect: { ux: 0, uz: 1, hl: 36, hw: 21, bl: 8 } }); // level footing under the Grand Hotel: flat out to +4 m beyond every exterior wall, then an 8 m berm
+PADS.push({ x: -105.5, z: 1070, yx: -67.5, yz: 1070, r: 0, blend: 0, rect: { ux: 1, uz: 0, hl: 25.5, hw: 37, bl: 8 } }); // same-height footing under the compound wings, courtyard and spa terrace (+4 m beyond the walls)
 for (const p of PATROL_SPOTS) PADS.push({ x: p.x, z: p.z, r: 5.5, blend: 10 });
 // lift-local coords of a world point (zl along the line from the bottom bullwheel, xl across it with the up-line at -g)
 const liftLocal = (L, x, z) => { const dx = x - L.a[0], dz = z - L.a[1]; return [L.uz * dx - L.ux * dz, L.ux * dx + L.uz * dz]; };
@@ -434,16 +450,27 @@ function computeHeight(x, z, noPads = false) {
     }
   }
   if (!noPads) for (const p of PADS) { // graded pads under lift terminals, the summit hut, patrol shacks
+    if (p.ex) continue;
     if (p.ramp) { // station bench + gentle graded approach (cut into the hill, never filled)
       const q = p.ramp, dx = x - p.x, dz = z - p.z, sp = dx * q.ux + dz * q.uz, lp = dz * q.ux - dx * q.uz;
       const wl = 1 - smoothstep(q.rl, q.rl + q.bl, Math.abs(lp)), end = q.from + q.Ls + q.decay;
       if (wl > 0 && sp > -(q.back + q.bb) && sp < end) {
         if (p.y === undefined) p.y = computeHeight(p.x, p.z, true);
-        if (sp < q.from) h = lerp(h, p.y, wl * (sp > -q.back ? 1 : 1 - smoothstep(0, q.bb, -sp - q.back)));
+        if (sp < q.from) h = lerp(h, p.y + (q.dy || 0) + (q.gl ? q.gl * clamp(q.gz0 - (sp + 8), 0, 40) : 0), wl * (sp > -q.back ? 1 : 1 - smoothstep(0, q.bb, -sp - q.back))); // flat bench, 2 deg downhill glide into the carpet (zero cross-slope)
         else { // a cut that eases the bank behind the station into a rope-friendly grade, then tapers back into the natural slope
-          const tgt = p.y + q.gr * (sp - q.from);
+          const tgt = p.y + (q.dy || 0) + q.gr * (sp - q.from);
           h = lerp(h, Math.min(h, tgt), wl * (1 - smoothstep(q.from + q.Ls, end, sp)));
         }
+      }
+      continue;
+    }
+    if (p.chute) { // exit apron: level across, 8 deg down the fall line toward the trailhead; natural snow is kept wherever it already sits between the fill and cut batters, so the apron meets the mountain on gentle 20-22 deg embankments instead of a cliff
+      const q = p.chute, dx = x - q.x0, dz = z - q.z0, sp = dx * q.ux + dz * q.uz, lp = dz * q.ux - dx * q.uz;
+      if (sp > -6 && sp < q.len + (q.fade ? 0 : 70) && Math.abs(lp) < q.hw + 40) {
+        if (p.y === undefined) p.y = computeHeight(p.yx, p.yz, true);
+        const sc = clamp(sp, 0, q.len), se = q.gr + 2 * q.kc * q.len, la = Math.max(Math.abs(lp) - q.hw, 0), ex = Math.max(sp - q.len, 0); // apron profile: 8 deg at the deck, easing into ~19 deg, then a straight embankment down to the mountain
+        const pl = p.y - q.gr * sc - q.kc * sc * sc - se * ex;
+        h = lerp(h, Math.min(Math.max(h, pl - q.bs * la), q.fade ? 1e4 : pl + q.bc * la + 0.5 * ex), smoothstep(-6, 0, sp) * (q.fade ? 1 - smoothstep(q.len - q.fade, q.len, sp) : 1));
       }
       continue;
     }
@@ -451,6 +478,11 @@ function computeHeight(x, z, noPads = false) {
       const q = p.rect, dx = x - p.x, dz = z - p.z, sp = dx * q.ux + dz * q.uz, lp = dz * q.ux - dx * q.uz, d = Math.hypot(Math.max(Math.abs(sp) - q.hl, 0), Math.max(Math.abs(lp) - q.hw, 0));
       const bl = sp > q.hl ? q.bl : q.bl * 1.75; // 8 m bank on the uphill side, a longer 14 m ramp where skiers glide out
       if (d < bl) { if (p.y === undefined) p.y = computeHeight(p.yx ?? p.x, p.yz ?? p.z, true); h = lerp(h, p.y, 1 - smoothstep(0, bl, d)); }
+      if (q.apron && d > 0 && d < 38 && sp < q.hl) { // unload apron: wherever the ground falls away from the deck (outside the rope corridor), a graded 10 deg fill runs out toward the trailheads, so no edge of the deck ever drops off
+        if (p.y === undefined) p.y = computeHeight(p.yx ?? p.x, p.yz ?? p.z, true);
+        const tgt = p.y - d * 0.176, k = smoothstep(4.5, 8.5, Math.abs(lp)) * (1 - smoothstep(28, 38, d));
+        if (h < tgt) h = lerp(h, tgt, k);
+      }
       continue;
     }
     const d = Math.hypot(x - p.x, z - p.z);
@@ -1139,6 +1171,212 @@ function LegendIcon({ diff, small }) {
 }
 
 /* ============================== component ============================== */
+/* ================= Diegetic main menu: glass top bar + bottom alpine command rail over the live 3D world ================= */
+const MM_CSS = `
+.mm-root{position:absolute;inset:0;z-index:30;pointer-events:none;font-family:'Inter','Helvetica Neue',Arial,sans-serif;color:#f4efe4;user-select:none}
+.mm-root *{box-sizing:border-box}
+.mm-glass{background:linear-gradient(160deg,rgba(18,26,40,.62),rgba(10,16,26,.7));border:1px solid rgba(232,192,106,.38);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);box-shadow:0 10px 40px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08)}
+.mm-top{position:absolute;left:18px;right:18px;top:14px;height:54px;border-radius:16px;display:flex;align-items:center;gap:16px;padding:0 18px;pointer-events:auto}
+.mm-brand{font-weight:800;letter-spacing:.2em;font-size:15px;color:#e8c06a;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.mm-brand small{font-weight:600;letter-spacing:.28em;font-size:10px;color:#9fb3c8}
+.mm-chip{font-size:11px;letter-spacing:.1em;font-weight:700;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);white-space:nowrap}
+.mm-ticker{position:absolute;left:50%;transform:translateX(-50%);top:76px;width:min(760px,70vw);height:24px;border-radius:999px;overflow:hidden;display:flex;align-items:center;pointer-events:none;opacity:.88;font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;color:#bfe3ff}
+.mm-ticker i{font-style:normal;position:absolute;white-space:nowrap;animation:mmtick 26s linear infinite}
+@keyframes mmtick{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.mm-rail{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;border-radius:22px;display:flex;align-items:stretch;gap:6px;padding:8px;pointer-events:auto}
+.mm-tab{cursor:pointer;border:0;background:transparent;color:#cfd9e6;font:700 11px 'Inter',system-ui,sans-serif;letter-spacing:.14em;padding:10px 20px;border-radius:15px;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:116px;transition:background .2s,color .2s,transform .2s}
+.mm-tab svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mm-tab:hover{background:rgba(255,255,255,.08);color:#fff}
+.mm-tab.on{background:linear-gradient(180deg,rgba(232,192,106,.28),rgba(232,192,106,.1));color:#ffe9a8;box-shadow:inset 0 0 0 1px rgba(232,192,106,.55)}
+.mm-drop{cursor:pointer;border:0;border-radius:16px;padding:0 30px;margin:0 6px;font:900 16px 'Inter',system-ui,sans-serif;letter-spacing:.2em;color:#1a1408;background:linear-gradient(180deg,#f8dc8a,#e2a937);box-shadow:0 6px 24px rgba(232,170,60,.45);min-width:170px}
+.mm-drop:hover{filter:brightness(1.08)}.mm-drop:disabled{opacity:.6;cursor:wait}
+.mm-panel{position:absolute;border-radius:18px;padding:16px 18px;pointer-events:auto;max-height:calc(100vh - 250px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(232,192,106,.4) transparent}
+.mm-h{font-size:11px;letter-spacing:.2em;font-weight:800;color:#e8c06a;margin:14px 0 8px}.mm-h:first-child{margin-top:0}
+.mm-row{display:flex;gap:6px;flex-wrap:wrap}
+.mm-btn{cursor:pointer;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#f4efe4;font:600 12px 'Inter',system-ui,sans-serif;padding:8px 11px;border-radius:9px;transition:background .15s}
+.mm-btn:hover{background:rgba(255,255,255,.16)}.mm-btn.on{background:rgba(232,192,106,.25);border-color:rgba(232,192,106,.8);color:#ffe9a8}
+.mm-sw{width:24px;height:24px;border-radius:50%;cursor:pointer;border:2px solid rgba(255,255,255,.25);padding:0}.mm-sw.on{border-color:#fff;box-shadow:0 0 0 2px #e8c06a}
+.mm-lens{width:38px;height:26px;border-radius:13px;cursor:pointer;border:2px solid rgba(255,255,255,.25);padding:0}.mm-lens.on{border-color:#fff;box-shadow:0 0 0 2px #e8c06a}
+.mm-sl{display:grid;grid-template-columns:130px 1fr 54px;align-items:center;gap:10px;margin:7px 0;font-size:12px}
+.mm-sl input[type=range]{width:100%;accent-color:#e8c06a}.mm-sl b{text-align:right;color:#ffe9a8;font-variant-numeric:tabular-nums}
+.mm-in{width:100%;padding:9px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font:600 14px 'Inter',system-ui,sans-serif}
+.mm-sub{display:flex;gap:4px;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:8px}
+.mm-sub button{cursor:pointer;background:transparent;border:0;color:#9fb3c8;font:700 11px 'Inter',system-ui,sans-serif;letter-spacing:.14em;padding:7px 11px;border-radius:8px}.mm-sub button.on{background:rgba(232,192,106,.2);color:#ffe9a8}
+.mm-kb{display:grid;grid-template-columns:1fr 112px;gap:6px;align-items:center;margin:5px 0;font-size:12px}
+.mm-note{font-size:12px;color:#9fb3c8;line-height:1.5}
+.mm-leg{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:12px;align-items:center}
+body.snowli-menu .alp-hud-hide{display:none}
+`;
+const SW_JACKET = [0x2f6bd1, 0xe8452a, 0x14b8c4, 0xf4c542, 0x2fb36b, 0xb15be0, 0xe85a9a, 0xf2f2f2, 0x15171a, 0x7a1e22];
+const hex6 = (n) => "#" + (n >>> 0).toString(16).padStart(6, "0");
+const MMIcon = ({ k }) => {
+  const d = { play: <><path d="M3 20 L10 6 L14 13 L17 9 L22 20 Z" /><path d="M8.5 9.5 L10 6 L11.5 9" /></>, locker: <><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M12 3v18M9 11v2M15 11v2" /></>, mp: <><circle cx="8" cy="8" r="3" /><circle cx="17" cy="9" r="2.4" /><path d="M2.5 20c.6-4 3-6 5.5-6s4.9 2 5.5 6M14.5 15.5c2-.8 5.5.2 6 4.5" /></>, settings: <><circle cx="12" cy="12" r="3.2" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" /></> }[k];
+  return <svg viewBox="0 0 24 24">{d}</svg>;
+};
+function MSlider({ label, v, min, max, step = 1, fmt, onChange }) {
+  return (<div className="mm-sl"><span>{label}</span><input type="range" min={min} max={max} step={step} value={v} onChange={(e) => onChange(+e.target.value)} /><b>{fmt ? fmt(v) : v}</b></div>);
+}
+function MChips({ opts, v, onChange }) {
+  return (<div className="mm-row">{opts.map(([val, l]) => <button key={String(val)} className={"mm-btn" + (v === val ? " on" : "")} onClick={() => onChange(val)}>{l}</button>)}</div>);
+}
+function MToggle({ label, v, onChange }) {
+  return (<div className="mm-sl" style={{ gridTemplateColumns: "1fr auto" }}><span>{label}</span><button className={"mm-btn" + (v ? " on" : "")} onClick={() => onChange(!v)} style={{ minWidth: 62 }}>{v ? "ON" : "OFF"}</button></div>);
+}
+function MSwatches({ list, v, onChange }) {
+  return (<div className="mm-row">{list.map((c) => <button key={c} className={"mm-sw" + (v === c ? " on" : "")} style={{ background: hex6(c) }} onClick={() => onChange(c)} title={hex6(c)} />)}</div>);
+}
+
+function MainMenu({ api, started, ready, tab, setTab, onDrop, onResume, tod, weather, setTodUi, setWeatherUi }) {
+  const M = api.current.menu;
+  const [cfg, setCfg] = useState(() => ({ ...M.getCfg() }));
+  const [lk, setLk] = useState(() => ({ ...M.look().cur }));
+  const [slot, setSlot] = useState(() => M.look().slot | 0);
+  const [sub, setSub] = useState("video");
+  const [bind, setBind] = useState(null);
+  const [name, setName] = useState(() => M.getName());
+  const [wax, setWax] = useState(0);
+  const [mpState, setMpState] = useState({ st: "offline", code: null, n: 1 });
+  const [zoom, setZoom] = useState(0);
+  useEffect(() => { const id = setInterval(() => { setWax(Math.ceil(M.waxLeft())); setMpState(M.mp.state()); }, 500); return () => clearInterval(id); }, []);
+  useEffect(() => {
+    if (!bind) return undefined;
+    const h = (e) => { e.preventDefault(); e.stopPropagation(); if (e.code !== "Escape") { const keys = { ...cfg.keys, [bind]: e.code }; const nc = { ...cfg, keys }; setCfg(nc); M.cfg({ keys }); } setBind(null); };
+    window.addEventListener("keydown", h, true); return () => window.removeEventListener("keydown", h, true);
+  }, [bind, cfg]);
+  const setC = (patch) => { setCfg((c) => ({ ...c, ...patch })); M.cfg(patch); };
+  const setL = (patch) => { setLk((l) => ({ ...l, ...patch })); M.setLook(patch); };
+  const lenses = M.lenses, gears = M.gears, L = M.look();
+  const go = (t) => { setTab(t); M.tab(t); setZoom(0); };
+  const tabs = [["play", "3D RESORT MAP"], ["locker", "SKI LOCKER"], ["mp", "MULTIPLAYER"], ["settings", "SETTINGS"]];
+  const todName = tod < 0.18 ? "MORNING BLUEBIRD" : tod < 0.5 ? "MIDDAY" : tod < 0.7 ? "GOLDEN HOUR" : tod < 0.9 ? "DUSK" : "MOONLIT NIGHT";
+  const lensCss = (k) => lenses[k].css;
+  return (
+    <div className="mm-root">
+      <style>{MM_CSS}</style>
+      {/* floating glass top bar */}
+      <div className="mm-top mm-glass">
+        <div className="mm-brand"><svg width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="#e8c06a" strokeWidth="1.8" strokeLinejoin="round"><path d="M1 19 L9 4 L13.5 12 L17 7 L25 19 Z" /><path d="M6.8 8 L9 4 L11.2 8" /></svg>SNOWLI VALLEY<small>SKI RESORT · WASATCH</small></div>
+        <div style={{ flex: 1 }} />
+        <span className="mm-chip">{todName}</span>
+        {mpState.code && <span className="mm-chip" style={{ color: "#ffe9a8", borderColor: "rgba(232,192,106,.6)" }}>ROOM {mpState.code} · {mpState.n}</span>}
+        {started && <button className="mm-btn" onClick={onResume} style={{ fontWeight: 800, letterSpacing: ".12em" }}>RESUME  [ESC]</button>}
+      </div>
+      <div className="mm-ticker mm-glass"><i>SR-210 OPEN // 14" OVERNIGHT WASATCH BLOWER // SUMMIT: 19°F // ALL LIFTS SPINNING // SR-210 OPEN // 14" OVERNIGHT WASATCH BLOWER // SUMMIT: 19°F // ALL LIFTS SPINNING</i></div>
+
+      {/* tab panels */}
+      {tab === "play" && (
+        <div className="mm-panel mm-glass" style={{ left: 18, top: 112, width: 250 }}>
+          <div className="mm-h">3D TOPOGRAPHIC MAP</div>
+          <div className="mm-leg">
+            <span style={{ color: "#35e07a", fontSize: 15 }}>●</span><span>Green circle · easy</span>
+            <span style={{ color: "#3d8bff", fontSize: 15 }}>■</span><span>Blue square · intermediate</span>
+            <span style={{ color: "#f2f2f2", fontSize: 15 }}>◆</span><span>Black diamond · advanced</span>
+            <span style={{ color: "#ff3b5c", fontSize: 15 }}>◆◆</span><span>Double black · expert</span>
+            <span style={{ color: "#ffe9a8" }}>━</span><span>Lift cables · carriers move live</span>
+            <span style={{ color: "#f4c542" }}>▼</span><span>You · squad beacons pulse</span>
+          </div>
+          <div className="mm-note" style={{ marginTop: 12 }}>Drag to orbit · right-drag or Shift-drag to pan · wheel to zoom. Hover a pin for its drop, pitch and snow, then hit DROP IN HERE to dive into your boots.</div>
+        </div>
+      )}
+      {tab === "locker" && (
+        <>
+          <div className="mm-panel mm-glass" style={{ left: 18, top: 112, width: 336 }}>
+            <div className="mm-h">LOOKS</div>
+            <div className="mm-row">{[0, 1, 2].map((i) => <button key={i} className={"mm-btn" + (slot === i ? " on" : "")} onClick={() => { setSlot(i); M.loadPreset(i); setLk({ ...M.look().cur }); }}>{L.presets[i].name}</button>)}</div>
+            <div className="mm-row" style={{ marginTop: 6 }}><button className="mm-btn" onClick={() => M.savePreset(slot)}>SAVE CURRENT TO SLOT {slot + 1}</button></div>
+            <div className="mm-h">HEADGEAR</div>
+            <MChips opts={[["helmet", "Helmet"], ["beanie", "Knit beanie"]]} v={lk.head} onChange={(v) => setL({ head: v })} />
+            <div style={{ height: 8 }} />
+            <MSwatches list={SW_JACKET} v={lk.head === "beanie" ? lk.beanie : lk.helmet} onChange={(c) => setL(lk.head === "beanie" ? { beanie: c } : { helmet: c })} />
+            <div className="mm-h">SPHERICAL GOGGLES  <span style={{ opacity: 0.7, letterSpacing: ".08em", fontWeight: 600 }}>[H] flips them onto your helmet</span></div>
+            <div className="mm-row">{Object.keys(lenses).map((k) => <button key={k} className={"mm-lens" + (lk.lens === k ? " on" : "")} style={{ background: `linear-gradient(135deg,${lensCss(k)},#111)` }} title={lenses[k].n} onClick={() => setL({ lens: k })} />)}</div>
+            <div className="mm-note" style={{ marginTop: 4 }}>{lenses[lk.lens].n}</div>
+            <div className="mm-row" style={{ marginTop: 6 }}><button className={"mm-btn" + (lk.gogOn !== false ? " on" : "")} onClick={() => setL({ gogOn: lk.gogOn === false })}>{lk.gogOn !== false ? "Goggles down" : "Goggles on helmet"}</button></div>
+            <div className="mm-h">JACKET</div><MSwatches list={SW_JACKET} v={lk.jacket} onChange={(c) => setL({ jacket: c })} />
+            <div className="mm-h">JACKET ACCENT / SLEEVES</div><MSwatches list={SW_JACKET} v={lk.jacket2} onChange={(c) => setL({ jacket2: c })} />
+            <div className="mm-h">BIBS</div><MSwatches list={SW_JACKET} v={lk.bibs} onChange={(c) => setL({ bibs: c })} />
+            <div className="mm-h">GLOVES</div><MSwatches list={SW_JACKET} v={lk.gloves} onChange={(c) => setL({ gloves: c })} />
+            <div className="mm-h">GEAR</div>
+            <div className="mm-row" style={{ flexDirection: "column" }}>{Object.keys(gears).map((k) => <button key={k} className={"mm-btn" + (lk.gear === k ? " on" : "")} style={{ textAlign: "left" }} onClick={() => setL({ gear: k })}>{gears[k].n}</button>)}</div>
+            <div className="mm-h">HOT-WAX BENCH</div>
+            <button className="mm-btn" style={{ width: "100%", padding: 11, fontWeight: 800, letterSpacing: ".08em" }} onClick={() => { M.wax(); setWax(Math.ceil(M.waxLeft())); }}>{wax > 0 ? `WAXED · +8% GLIDE · ${Math.floor(wax / 60)}:${String(wax % 60).padStart(2, "0")}` : "APPLY HOT HYDROCARBON WAX"}</button>
+            <div className="mm-note" style={{ marginTop: 6 }}>+8% flat-glide speed for 5 minutes of skiing.</div>
+          </div>
+          <div className="mm-panel mm-glass" style={{ right: 18, top: 112, width: 230 }}>
+            <div className="mm-h">CAMERA</div>
+            <div className="mm-row" style={{ flexDirection: "column" }}>{[["Full body", 0], ["Head", 1], ["Torso", 2], ["Boots & skis", 3]].map(([l, z]) => <button key={z} className={"mm-btn" + (zoom === z ? " on" : "")} onClick={() => { setZoom(z); M.zoom(z); }}>{l}</button>)}</div>
+            <div className="mm-note" style={{ marginTop: 8 }}>Drag the skier to spin 360°. Wheel to step the zoom.</div>
+            <div className="mm-h">WASATCH RFID PASS</div>
+            <input className="mm-in" maxLength={14} value={name} onChange={(e) => { setName(e.target.value); M.setName(e.target.value.trim() || "Skier"); }} placeholder="Rider name" />
+            <div className="mm-note" style={{ marginTop: 6 }}>Printed on your pass and shown to squad mates. Your look saves automatically.</div>
+          </div>
+        </>
+      )}
+      {tab === "mp" && (
+        <div className="mm-panel mm-glass" style={{ left: 18, top: 112, width: 300 }}>
+          <div className="mm-h">BASE LODGE · OPS DESK</div>
+          <div className="mm-note">Host a room to get a 6-character code (like ALTA88), or enter a friend's code on the right. Everyone shares the mountain, chairlift and gondola seats, and wears the outfit they built in the locker.</div>
+          <div className="mm-h">SQUAD STATUS</div>
+          <div style={{ fontSize: 13 }}>{mpState.code ? <>Room <b style={{ color: "#ffe9a8", letterSpacing: ".18em" }}>{mpState.code}</b> · {mpState.n} on the mountain</> : "Not in a room"}</div>
+          <div className="mm-h">CHAIRLIFT EMOTES</div>
+          <div className="mm-note">Press <b>G</b> in a chair to cycle Shaka · Pole-Tap · Double-Wave.</div>
+          <div className="mm-h">SOLO</div>
+          <button className="mm-btn" style={{ width: "100%", padding: 10, fontWeight: 800 }} disabled={!ready} onClick={onDrop}>INSTANT SINGLEPLAYER DROP-IN</button>
+        </div>
+      )}
+      {tab === "settings" && (
+        <div className="mm-panel mm-glass" style={{ left: 18, top: 112, width: 400 }}>
+          <div className="mm-sub">{[["video", "VIDEO"], ["controls", "CONTROLS"], ["audio", "AUDIO & ENV"], ["game", "GAMEPLAY"]].map(([k, l]) => <button key={k} className={sub === k ? "on" : ""} onClick={() => setSub(k)}>{l}</button>)}</div>
+          {sub === "video" && (<>
+            <div className="mm-h">QUALITY</div><MChips opts={[["low", "Low"], ["medium", "Medium"], ["high", "High"], ["ultra", "Ultra"]]} v={cfg.q} onChange={(v) => setC({ q: v })} />
+            <MSlider label="Render scale" v={cfg.scale} min={50} max={125} step={5} fmt={(v) => v + "%"} onChange={(v) => setC({ scale: v })} />
+            <div className="mm-h">FPS CAP</div><MChips opts={[[60, "60"], [120, "120"], [144, "144"], [0, "Unlimited"]]} v={cfg.cap} onChange={(v) => setC({ cap: v })} />
+            <MSlider label="Field of view" v={cfg.fov} min={65} max={105} fmt={(v) => v + "°"} onChange={(v) => setC({ fov: v })} />
+            <MToggle label="Shadows" v={cfg.shadows} onChange={(v) => setC({ shadows: v })} />
+            <MToggle label="Bloom" v={cfg.bloom} onChange={(v) => setC({ bloom: v })} />
+            <MToggle label="SMAA anti-aliasing" v={cfg.smaa} onChange={(v) => setC({ smaa: v })} />
+            <MSlider label="Snow density" v={cfg.snow} min={0} max={100} step={5} fmt={(v) => v + "%"} onChange={(v) => setC({ snow: v })} />
+            <MSlider label="Tree density" v={cfg.trees} min={10} max={100} step={5} fmt={(v) => v + "%"} onChange={(v) => setC({ trees: v })} />
+          </>)}
+          {sub === "controls" && (<>
+            <MSlider label="Mouse sensitivity" v={cfg.sens} min={0.3} max={2.5} step={0.05} fmt={(v) => v.toFixed(2) + "×"} onChange={(v) => setC({ sens: v })} />
+            <MToggle label="Invert Y" v={cfg.invY} onChange={(v) => setC({ invY: v })} />
+            <div className="mm-h">PRESET</div>
+            <MChips opts={[["wasd", "WASD"], ["onehand", "One-hand (arrows)"], ["pad", "Gamepad"]]} v={cfg.preset} onChange={(v) => setC({ preset: v, keys: {} })} />
+            <div className="mm-note" style={{ margin: "6px 0" }}>{cfg.preset === "pad" ? "Plug in a gamepad: left stick carves, right trigger tucks, left trigger brakes, A ollies, B grabs, X clips in and out, right stick looks." : "Click a key to rebind it, then press the new key (Esc cancels)."}</div>
+            <div className="mm-h">REBIND KEYS</div>
+            {M.keyDefs.map(([id, label, def]) => { const cur = (cfg.keys && cfg.keys[id]) || M.presets[cfg.preset][id] || def; return (<div className="mm-kb" key={id}><span>{label}</span><button className={"mm-btn" + (bind === id ? " on" : "")} onClick={() => setBind(id)}>{bind === id ? "press a key…" : cur.replace("Key", "").replace("Arrow", "↕ ")}</button></div>); })}
+            <div className="mm-row" style={{ marginTop: 8 }}><button className="mm-btn" onClick={() => setC({ keys: {} })}>RESET BINDINGS</button></div>
+          </>)}
+          {sub === "audio" && (<>
+            <MSlider label="Master" v={cfg.vMaster} min={0} max={100} fmt={(v) => v + "%"} onChange={(v) => setC({ vMaster: v })} />
+            <MSlider label="Carving & wind" v={cfg.vCarve} min={0} max={100} fmt={(v) => v + "%"} onChange={(v) => setC({ vCarve: v })} />
+            <MSlider label="Lift & RFID chimes" v={cfg.vLift} min={0} max={100} fmt={(v) => v + "%"} onChange={(v) => setC({ vLift: v })} />
+            <MSlider label="Lodge & Clavinova" v={cfg.vLodge} min={0} max={100} fmt={(v) => v + "%"} onChange={(v) => setC({ vLodge: v })} />
+            <div className="mm-h">ENVIRONMENT · LIVE ON THE RIDGE BEHIND YOU</div>
+            <MSlider label="Time of day" v={tod} min={0} max={1} step={0.005} fmt={(v) => todName.split(" ")[0]} onChange={(v) => { setTodUi(v); M.tod(); }} />
+            <MSlider label="Weather" v={weather} min={0} max={1} step={0.01} fmt={(v) => (v < 0.08 ? "Clear" : v < 0.5 ? "Flurries" : "Storm")} onChange={(v) => setWeatherUi(v)} />
+          </>)}
+          {sub === "game" && (<>
+            <div className="mm-h">SPEED UNITS</div><MChips opts={[[true, "MPH"], [false, "KM/H"]]} v={cfg.mph} onChange={(v) => setC({ mph: v })} />
+            <div className="mm-h">ELEVATION UNITS</div><MChips opts={[[true, "FT"], [false, "M"]]} v={cfg.ft} onChange={(v) => setC({ ft: v })} />
+            <MToggle label="Auto-lower restraint bar" v={cfg.autoBar} onChange={(v) => setC({ autoBar: v })} />
+            <MSlider label="Wipeout sensitivity" v={cfg.wipe} min={0.5} max={1.5} step={0.05} fmt={(v) => v.toFixed(2) + "×"} onChange={(v) => setC({ wipe: v })} />
+            <MToggle label="Auto-fade Zen HUD" v={cfg.zen} onChange={(v) => setC({ zen: v })} />
+          </>)}
+        </div>
+      )}
+
+      {/* bottom-docked alpine command rail */}
+      <div className="mm-rail mm-glass">
+        {tabs.slice(0, 2).map(([k, l]) => (<button key={k} className={"mm-tab" + (tab === k ? " on" : "")} onClick={() => go(k)}><MMIcon k={k} />{l}</button>))}
+        <button className="mm-drop" disabled={!ready} onClick={onDrop}>{ready ? "DROP IN" : "BUILDING THE RESORT…"}</button>
+        {tabs.slice(2).map(([k, l]) => (<button key={k} className={"mm-tab" + (tab === k ? " on" : "")} onClick={() => go(k)}><MMIcon k={k} />{l}</button>))}
+      </div>
+    </div>
+  );
+}
+
 export default function SkiSimulator() {
   const mountRef = useRef(null);
   const speedRef = useRef(null), elevRef = useRef(null), zoneRef = useRef(null), fpsRef = useRef(null), gfxRef = useRef(null), uiRef = useRef({});
@@ -1150,6 +1388,9 @@ export default function SkiSimulator() {
   const [gear, setGear] = useState({ bind: true, skins: false, mute: false });
   const [goggles, setGoggles] = useState(true), [spdMode, setSpdMode] = useState("real"), [freeCam, setFreeCam] = useState(false);
   const liftBtnRef = useRef(null);
+  const hxRef = useRef({});
+  const [menuOpen, setMenuOpen] = useState(true), [menuTab, setMenuTab] = useState("play"), [lensCss, setLensCss] = useState(["#ff7a2e", false]);
+  const menuRef = useRef({ open: true, tab: "play", started: false });
   const [glError, setGlError] = useState(null);
   const [ready, setReady] = useState(false);
   const trickRef = useRef(null);
@@ -1163,9 +1404,22 @@ export default function SkiSimulator() {
     uiRef.current.toggleSide = () => setSideOpen((v) => !v);
     uiRef.current.toggleGoggles = () => setGoggles((v) => !v);
     uiRef.current.setFree = (v) => setFreeCam(v);
-    uiRef.current.toggleMap = () => { if (document.pointerLockElement) document.exitPointerLock(); setMapOpen((v) => !v); };
+    uiRef.current.toggleMap = () => {
+      if (document.pointerLockElement) document.exitPointerLock();
+      const m = apiRef.current.menu; if (!m) return; const st = menuRef.current;
+      if (st.open && st.tab === "play" && st.started) { m.close(); st.open = false; setMenuOpen(false); } else { m.open("play"); st.open = true; st.tab = "play"; setMenuOpen(true); setMenuTab("play"); }
+    };
+    uiRef.current.openMenu = (tab) => { const m = apiRef.current.menu; if (!m) return; const st = menuRef.current; m.open(tab); st.open = true; st.tab = tab; setMenuOpen(true); setMenuTab(tab); };
+    uiRef.current.menuStarted = () => { menuRef.current.started = true; setStarted(true); };
+    uiRef.current.menuDone = () => { menuRef.current.open = false; setMenuOpen(false); };
+    uiRef.current.setLens = (css, up) => setLensCss([css, up]);
+    uiRef.current.setTod = (v) => setTodS(v);
     uiRef.current.closeMap = () => setMapOpen(false);
-    const onEsc = (e) => { if (e.code === "Escape") { setMapOpen(false); setSetOpen(false); } };
+    const onEsc = (e) => {
+      if (e.code !== "Escape") return; setMapOpen(false); setSetOpen(false);
+      const m = apiRef.current.menu, st = menuRef.current; if (!m || !st.started) return;
+      if (st.open) { m.close(); st.open = false; setMenuOpen(false); } else { m.open("play"); st.open = true; st.tab = "play"; setMenuOpen(true); setMenuTab("play"); }
+    };
     window.addEventListener("keydown", onEsc);
     return () => window.removeEventListener("keydown", onEsc);
   }, []);
@@ -1296,6 +1550,7 @@ export default function SkiSimulator() {
     const cloudDome = new THREE.Mesh(new THREE.SphereGeometry(4000, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.56), cloudMat); cloudDome.renderOrder = -1; cloudDome.visible = false; scene.add(cloudDome);
     const racks = []; // base-plaza ski racks: NPC skiers hang their skis here
     const PHOTO = { on: false, key: null }; // photo mode (P): set up after the world is built
+    const MENU = { on: false, tab: "", t: 1, dur: 1.8, mx: null, my: null, userDrag: 0, cardHover: false, hoverPin: null, selPin: null, dive: null, saved: null, cp: null, cq: null, cf: 60, running: false }; // diegetic main menu state (controller further down)
     const NETHOOK = { door: null, piano: null }; // multiplayer taps (set by the net layer): local door toggles + local piano notes are broadcast to the room
     const doorList = []; // every working door: hinged leaves or sliding glass, with a collider that opens and closes
     const beamWins = []; // sun-facing windows registered by sWall: they get live light shafts
@@ -1353,30 +1608,63 @@ export default function SkiSimulator() {
       };
       mat.needsUpdate = true;
     };
-    // slope-angle rock: past ~46 degrees the snow blends into striated, fractured granite/limestone, with snow clinging to the ledges
-    snowMat.onBeforeCompile = (sh) => {
-      sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nattribute float trailm;\nvarying vec3 vWP; varying vec3 vWN; varying float vTr;")
-        .replace("#include <begin_vertex>", "#include <begin_vertex>\nvWP = (modelMatrix * vec4(position, 1.0)).xyz; vWN = normalize(mat3(modelMatrix) * objectNormal); vTr = trailm;");
-      sh.fragmentShader = sh.fragmentShader.replace("#include <common>", `#include <common>
-varying vec3 vWP; varying vec3 vWN; varying float vTr;
+    // Wasatch rock + snow: shared GLSL used by the terrain and the distant ring. No banding or contour lines anywhere: granite is mottled (charcoal / warm grey / iron-stained patches), snow lies on top and thins out on the steepest faces
+    const ROCK_GLSL = `
 float h31(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(mix(h31(i), h31(i + vec3(1,0,0)), f.x), mix(h31(i + vec3(0,1,0)), h31(i + vec3(1,1,0)), f.x), f.y),
-             mix(mix(h31(i + vec3(0,0,1)), h31(i + vec3(1,0,1)), f.x), mix(h31(i + vec3(0,1,1)), h31(i + vec3(1,1,1)), f.x), f.y), f.z); }`)
+             mix(mix(h31(i + vec3(0,0,1)), h31(i + vec3(1,0,1)), f.x), mix(h31(i + vec3(0,1,1)), h31(i + vec3(1,1,1)), f.x), f.y), f.z); }
+vec3 wasatchRock(vec3 wp, float dist, out float hOut){
+  float n1 = vn3(wp * 0.015), n2 = vn3(wp * 0.06 + 7.0), n3 = vn3(wp * 0.25 + 3.0);
+  float mott = n1 * 0.5 + n2 * 0.3 + n3 * 0.2;
+  vec3 gran = mix(vec3(0.085, 0.082, 0.09), vec3(0.23, 0.2, 0.18), smoothstep(0.25, 0.8, mott));        // charcoal to warm grey
+  gran = mix(gran, vec3(0.26, 0.16, 0.11), smoothstep(0.62, 0.85, vn3(wp * 0.009 + 11.0)) * 0.5);        // iron-stained patches
+  float fine = 0.5; if (dist < 450.0) fine = vn3(wp * 2.3) * 0.6 + vn3(wp * 6.7) * 0.4;
+  gran *= 0.78 + 0.44 * fine;
+  hOut = (mott - 0.5) * 1.2 + (fine - 0.5) * 0.4;
+  return gran;
+}
+float snowRelief(vec3 p){ return vn3(p * 0.05) * 1.2 + vn3(p * 0.19 + 5.0) * 0.45; }     // wind-sculpted snow surface (metres)
+vec3 snowTintFor(float sf){ return mix(vec3(0.76, 0.85, 1.0), vec3(1.0, 0.975, 0.93), smoothstep(-0.12, 0.5, sf)); } // cool blue in shade, warm cream in sun
+vec3 rkBump(vec3 surfPos, vec3 surfNorm, vec2 dHdxy, float faceDirection){
+  vec3 vSigmaX = normalize(dFdx(surfPos)); vec3 vSigmaY = normalize(dFdy(surfPos)); vec3 R1 = cross(vSigmaY, surfNorm); vec3 R2 = cross(surfNorm, vSigmaX);
+  float fDet = dot(vSigmaX, R1) * faceDirection; vec3 vGrad = sign(fDet) * (dHdxy.x * R1 + dHdxy.y * R2); return normalize(abs(fDet) * surfNorm - vGrad); }
+`;
+    // snow on top, granite only where it is truly steep; realistic colour (warm sunlit / cool shaded snow, mottled rock) and relief that catches real light and shadow
+    snowMat.onBeforeCompile = (sh) => {
+      sh.uniforms.uSunW = { value: SUN_DIR };
+      sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nattribute float trailm;\nvarying vec3 vWP; varying vec3 vWN; varying float vTr;")
+        .replace("#include <begin_vertex>", "#include <begin_vertex>\nvWP = (modelMatrix * vec4(position, 1.0)).xyz; vWN = normalize(mat3(modelMatrix) * objectNormal); vTr = trailm;");
+      sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vWP; varying vec3 vWN; varying float vTr; uniform vec3 uSunW;\n" + ROCK_GLSL)
         .replace("#include <color_fragment>", `#include <color_fragment>
+float rkG = 0.0, rkH = 0.0; vec3 snG = vec3(0.0);
 {
   vec3 nn = normalize(vWN);
   float ny = clamp(nn.y, 0.0, 1.0);
-  // rock exposure: the steepness threshold is perturbed by noise, so the snow/rock edge is a ragged feathered gradient, never a contour line
-  float thr = 0.62 + (vn3(vWP * 0.11) - 0.5) * 0.10 + (vn3(vWP * 0.7) - 0.5) * 0.05;
-  float rk = (1.0 - smoothstep(thr - 0.09, thr + 0.05, ny)) * (1.0 - vTr);
-  if (rk > 0.002) {
-    float grain = vn3(vWP * 0.5) * 0.6 + vn3(vWP * 1.7) * 0.4;
-    vec3 gran = mix(vec3(0.80, 0.81, 0.84), vec3(0.64, 0.64, 0.66), smoothstep(0.3, 0.8, grain)); // pale frosted granite: no banding, no crack lines
-    float cover = smoothstep(0.45, 0.78, ny + (grain - 0.5) * 0.25);
-    diffuseColor.rgb = mix(diffuseColor.rgb, mix(gran, vec3(0.97, 0.98, 1.0), cover), rk);
+  float dist = length(vWP - cameraPosition);
+  float offp = 1.0 - vTr;
+  float sf = dot(nn, normalize(uSunW));
+  // snow colour: cool in shade, warm in sun, with broad drifts and darker hollows (groomed runs keep their clean corduroy look)
+  float ao = 0.84 + 0.16 * smoothstep(0.25, 0.75, vn3(vWP * 0.02) * 0.6 + vn3(vWP * 0.07) * 0.4);
+  diffuseColor.rgb *= mix(vec3(1.0), snowTintFor(sf) * ao, 0.85 * offp);
+  if (dist < 420.0 && offp > 0.01) { // sculpted drifts: a real normal change, so the sun and the shadow map light and shade them
+    float e = 0.7, h0 = snowRelief(vWP);
+    snG = vec3(snowRelief(vWP + vec3(e, 0.0, 0.0)) - h0, 0.0, snowRelief(vWP + vec3(0.0, 0.0, e)) - h0) / e * offp * smoothstep(420.0, 60.0, dist);
   }
-}`);
+  float thr = 0.66 + (vn3(vWP * 0.09) - 0.5) * 0.12 + (vn3(vWP * 0.6) - 0.5) * 0.05; // granite only on genuinely steep faces (~49 deg+), ragged by noise
+  float rk = (1.0 - smoothstep(thr - 0.10, thr + 0.06, ny)) * offp;
+  if (rk > 0.002) {
+    float hO; vec3 gran = wasatchRock(vWP, dist, hO);
+    float nzr = vn3(vWP * 0.35) - 0.5;
+    float cover = clamp(smoothstep(0.30, 0.66, ny + nzr * 0.25) * 0.7, 0.0, 1.0); // a dusting of snow clings to the rock
+    vec3 dust = vec3(0.97, 0.98, 1.0) * mix(vec3(1.0), snowTintFor(sf), 0.8);
+    diffuseColor.rgb = mix(diffuseColor.rgb, mix(gran, dust, cover), rk);
+    rkG = rk * (1.0 - cover); rkH = hO;
+  }
+}`)
+        .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
+normal = normalize(normal - (viewMatrix * vec4(snG * 0.55, 0.0)).xyz);
+if (rkG > 0.02) { float fadeB = smoothstep(700.0, 120.0, length(vViewPosition)); vec2 dh = vec2(dFdx(rkH), dFdy(rkH)) * rkG * fadeB * 1.6; normal = rkBump(-vViewPosition, normal, dh, faceDirection); }`);
     };
     addSparkle(snowMat); addSparkle(cordMat);
     const rockMat = new THREE.MeshStandardMaterial({
@@ -1837,7 +2125,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
 
     /* ---------- distant alpine ring ---------- */
     {
-      const AS = 320, RS = 48, R0 = 1050, R1 = 9500;
+      const AS = 640, RS = 84, R0 = 1050, R1 = 9500;
       const pos = new Float32Array((AS + 1) * (RS + 1) * 3), uv = new Float32Array((AS + 1) * (RS + 1) * 2);
       const idx = [];
       const id = (a, k) => k * (AS + 1) + a;
@@ -1852,7 +2140,10 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
           else {
             const edge = computeHeight(clamp(x, -HALF, HALF), clamp(z, -HALF, HALF));
             const peaks = Math.pow(ridged(x * 0.00045, z * 0.00045, 5, 77), 1.6) * 1900 * smoothstep(300, 2600, dOut);
-            h = edge * (1 - smoothstep(0, 1100, dOut)) + peaks + fbm(x * 0.003, z * 0.003, 3, 8) * 25 * smoothstep(0, 200, dOut) - 1.5 * (1 - smoothstep(0, 150, dOut));
+            const pk = peaks / 1900, dC = smoothstep(500, 2600, dOut); // glacial erosion: ridged multifractal octaves carve crests into jagged arêtes, couloirs and cirque bowls
+            const ero = (ridged(x * 0.0016, z * 0.0016, 4, 123) - 0.32) * 520 * smoothstep(0.06, 0.55, pk) * dC + (ridged(x * 0.0052, z * 0.0052, 3, 145) - 0.3) * 150 * smoothstep(0.1, 0.6, pk) * dC + (ridged(x * 0.015, z * 0.015, 2, 171) - 0.3) * 38 * smoothstep(0.15, 0.6, pk) * dC;
+            const bowl = (fbm(x * 0.0011 + 7, z * 0.0011 - 3, 3, 211) - 0.5) * 260 * smoothstep(0.2, 0.7, pk) * dC; // scooped cirques
+            h = edge * (1 - smoothstep(0, 1100, dOut)) + peaks + ero + bowl + fbm(x * 0.003, z * 0.003, 3, 8) * 25 * smoothstep(0, 200, dOut) - 1.5 * (1 - smoothstep(0, 150, dOut));
           }
           const o = id(a, k);
           pos[o * 3] = x; pos[o * 3 + 1] = h; pos[o * 3 + 2] = z;
@@ -1876,6 +2167,40 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
       }
       g.setAttribute("color", new THREE.BufferAttribute(col, 3));
       const ringMat = new THREE.MeshStandardMaterial({ map: powder.map, roughness: 0.9, vertexColors: true });
+      ringMat.onBeforeCompile = (sh) => { // snow-capped, granite only on the steepest faces; no banding. Warm sunlit / cool shaded colour, valley hollows in shadow, aerial perspective
+        sh.uniforms.uSunW = { value: SUN_DIR };
+        sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vWP; varying vec3 vWN;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvWP = (modelMatrix * vec4(position, 1.0)).xyz; vWN = normalize(mat3(modelMatrix) * objectNormal);");
+        sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vWP; varying vec3 vWN; uniform vec3 uSunW;\n" + ROCK_GLSL)
+          .replace("#include <color_fragment>", `#include <color_fragment>
+{
+  float dist = length(vWP - cameraPosition);
+  vec3 nn = normalize(vWN);
+  float ny = clamp(nn.y + (vn3(vWP * 0.004) - 0.5) * 0.22 + (vn3(vWP * 0.016) - 0.5) * 0.12, 0.0, 1.0); // fractal slope jitter: ragged snow line
+  float sf = dot(nn, normalize(uSunW));
+  float rk = 1.0 - smoothstep(0.50, 0.72, ny);
+  float ao = 0.78 + 0.22 * smoothstep(0.2, 0.75, vn3(vWP * 0.0045) * 0.55 + vn3(vWP * 0.02) * 0.45);      // gullies and hollows sit in shadow
+  vec3 snow = vec3(0.97, 0.98, 1.0) * snowTintFor(sf);                                                         // cool blue in shade, warm cream in sun
+  vec3 col = snow;
+  if (rk > 0.002) {
+    float hO; vec3 gran = wasatchRock(vWP, dist, hO);
+    float cover = smoothstep(0.30, 0.62, ny + (vn3(vWP * 0.01) - 0.5) * 0.25) * 0.7;
+    col = mix(gran, snow, cover); col = mix(snow, col, rk);
+  }
+  diffuseColor.rgb = col * ao * (0.96 + 0.04 * diffuseColor.rgb);
+}`)
+          .replace("#include <fog_fragment>", `#ifdef USE_FOG
+{
+  float ff = 1.0 - exp(-pow(fogDensity * vFogDepth * 0.5, 2.0)); // a touch thinner than the global fog so ridges still read at range
+  vec3 vd = normalize(vWP - cameraPosition);
+  float sunAmt = pow(max(dot(vd, normalize(uSunW)), 0.0), 5.0);
+  vec3 cool = fogColor * vec3(0.84, 0.92, 1.06);
+  vec3 warm = mix(fogColor, vec3(1.0, 0.86, 0.68) * max(fogColor.r, max(fogColor.g, fogColor.b)), 0.55);
+  vec3 haze = mix(cool, warm, sunAmt * 0.8); // cool blue-violet distance, warm glow toward the sun
+  ff = clamp(ff + smoothstep(1900.0, 0.0, vWP.y) * 0.22 * ff, 0.0, 1.0); // foothills sit deeper in haze than the crests
+  gl_FragColor.rgb = mix(gl_FragColor.rgb, haze, ff);
+}
+#endif`);
+      };
       scene.add(new THREE.Mesh(g, ringMat));
     }
 
@@ -2360,6 +2685,9 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
       return g;
     };
     const _tc = new THREE.Color();
+    // ---- sanitizeInteriors support: props are recorded as they are built so a single post-build pass can snap / clear / re-hang them before the static kit is merged ----
+    const SAN = { cur: null, props: [], hangs: [], keep: [], zones: [], rep: null, done: false };
+    const sanRec = (type, meta, fn) => { const r = { type, ...meta, mats: [], geos: [], obs: [] }; const prev = SAN.cur; SAN.cur = r; try { fn(r); } finally { SAN.cur = prev; } if (!DRY) SAN.props.push(r); return r; };
     const kitAdd = (mat, geo, m, tint) => {
       if (DRY) return;
       geo.applyMatrix4(m);
@@ -2374,6 +2702,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
       }
       if (!kit.has(mat)) kit.set(mat, []);
       kit.get(mat).push(g);
+      if (SAN.cur) SAN.cur.geos.push([mat, g]);
     };
     const _dupInst = new Set(); // an identical piece at an identical pose can only z-fight with itself: drop repeats
     const addInst = (key, geo, mat, m, color, shadow = true) => {
@@ -2382,11 +2711,13 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
       let e = inst.get(key);
       if (!e) inst.set(key, (e = { geo, mat, ms: [], cs: [], colored: false, shadow }));
       e.ms.push(m); e.cs.push(color === undefined ? 0xffffff : color);
+      if (SAN.cur) SAN.cur.mats.push([key, m]);
       if (color !== undefined) e.colored = true;
     };
     const addBoxObstacle = (cx, cz, hx, hz, rot, y0, y1) => {
       if (DRY) return { box: true, cx, cz, hx, hz, c: 1, s: 0, y0, y1 };
       const o = { box: true, cx, cz, hx, hz, c: Math.cos(rot), s: Math.sin(rot), y0, y1 };
+      if (SAN.cur) SAN.cur.obs.push(o);
       const r = Math.hypot(hx, hz) + 1;
       for (let gx = Math.floor((cx - r) / OBS_CELL); gx <= Math.floor((cx + r) / OBS_CELL); gx++)
         for (let gz = Math.floor((cz - r) / OBS_CELL); gz <= Math.floor((cz + r) / OBS_CELL); gz++) {
@@ -2396,6 +2727,9 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
         }
       return o;
     };
+    const obsKeys = (o) => { const r = Math.hypot(o.hx, o.hz) + 1, ks = []; for (let gx = Math.floor((o.cx - r) / OBS_CELL); gx <= Math.floor((o.cx + r) / OBS_CELL); gx++) for (let gz = Math.floor((o.cz - r) / OBS_CELL); gz <= Math.floor((o.cz + r) / OBS_CELL); gz++) ks.push((gx + 1000) * 4096 + (gz + 1000)); return ks; };
+    const obsRemove = (o) => { for (const k of obsKeys(o)) { const a = obsGrid.get(k); if (a) { const i = a.indexOf(o); if (i >= 0) a.splice(i, 1); } } };
+    const obsMove = (o, dx, dz, dy = 0) => { obsRemove(o); o.cx += dx; o.cz += dz; o.y0 += dy; o.y1 += dy; for (const k of obsKeys(o)) { if (!obsGrid.has(k)) obsGrid.set(k, []); obsGrid.get(k).push(o); } };
     // a local building frame: everything is placed in (lx, ly, lz) relative to an origin + heading
     const SEATS = []; // [E] to sit: world seat points (x, floor y, z), facing yaw (camera convention) and seat height
     const seatAt = (f, lx, lz, ry = 0, h = 0.45) => { const w = f.world(lx, 0, lz); SEATS.push({ x: w.x, y: w.y, z: w.z, yaw: f.rot + ry + Math.PI, h }); };
@@ -2688,11 +3022,41 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
       f.collider(0, 0, 0.95, 0.35, 0, 0.9);
       seatAt(f, 0, 0.02, 0, 0.46);
     };
+    // sculpted tapered planter (foot ring, flared body, rolled rim) + multi-tier organic foliage built from displaced blobs: three shared geometries, instanced
+    const planterGeo = (() => { const pr = [[0, 0], [0.56, 0], [0.6, 0.05], [0.7, 0.45], [0.86, 0.88], [1.0, 0.95], [1.0, 1.0], [0.9, 1.0], [0.8, 0.93], [0, 0.93]]; return new THREE.LatheGeometry(pr.map(([r, y]) => new V2(r, y)), 18); })();
+    const plantGeos = (() => {
+      const lo = new THREE.Color(0.07, 0.2, 0.07), hi = new THREE.Color(0.3, 0.5, 0.16), wood = new THREE.Color(0.24, 0.16, 0.1), snow = new THREE.Color(0.9, 0.93, 0.97);
+      const build = (kind, seed, snowy) => {
+        const r = mulberry32(seed), parts = [];
+        const blob = (x, y, z, rad, sy = 0.85) => {
+          const g = new THREE.IcosahedronGeometry(rad, 1).toNonIndexed(), p = g.attributes.position, c = new Float32Array(p.count * 3), t = new THREE.Color(), seen = new Map();
+          for (let k = 0; k < p.count; k++) { const kk = Math.round(p.getX(k) * 500) + "," + Math.round(p.getY(k) * 500) + "," + Math.round(p.getZ(k) * 500); let d = seen.get(kk); if (d === undefined) seen.set(kk, (d = 0.84 + 0.3 * r())); p.setXYZ(k, p.getX(k) * d + x, p.getY(k) * d * sy + y, p.getZ(k) * d + z); }
+          g.computeVertexNormals(); const n = g.attributes.normal;
+          for (let k = 0; k < p.count; k++) { const f = clamp(((p.getY(k) - y) / rad) * 0.5 + 0.5, 0, 1); t.copy(lo).lerp(hi, f * (0.55 + 0.45 * r())); if (snowy) t.lerp(snow, smoothstep(0.55, 0.9, n.getY(k)) * 0.8); c[k * 3] = t.r; c[k * 3 + 1] = t.g; c[k * 3 + 2] = t.b; }
+          g.setAttribute("color", new THREE.BufferAttribute(c, 3)); g.deleteAttribute("uv"); parts.push(g);
+        };
+        const trunk = (h, r0, r1) => { const g = new THREE.CylinderGeometry(r1, r0, h, 7).translate(0, h / 2, 0).toNonIndexed(), c = new Float32Array(g.attributes.position.count * 3); for (let k = 0; k < c.length; k += 3) { c[k] = wood.r; c[k + 1] = wood.g; c[k + 2] = wood.b; } g.setAttribute("color", new THREE.BufferAttribute(c, 3)); g.deleteAttribute("uv"); parts.push(g); };
+        if (kind === 0) { // ficus: slim trunk, three leafy tiers and a crown
+          trunk(0.7, 0.05, 0.028);
+          [[0.62, 4, 0.3, 0.26], [0.92, 3, 0.22, 0.22], [1.2, 2, 0.12, 0.18]].forEach(([y, n, rr, rad]) => { for (let k = 0; k < n; k++) { const a = (k / n) * 6.283 + r() * 0.8; blob(Math.cos(a) * rr, y + r() * 0.08, Math.sin(a) * rr, rad * (0.9 + r() * 0.2)); } });
+          blob(0, 1.42, 0, 0.17);
+        } else if (kind === 1) { // lush bush / fern mound
+          for (let k = 0; k < 8; k++) { const a = (k / 8) * 6.283 + r() * 0.5, rr = 0.16 + r() * 0.16; blob(Math.cos(a) * rr, 0.14 + r() * 0.3, Math.sin(a) * rr, 0.2 + r() * 0.07, 0.95); }
+          blob(0, 0.62, 0, 0.2, 1.1);
+        } else { // layered topiary spruce: lumpy tiers shrinking toward the tip
+          trunk(0.3, 0.05, 0.035);
+          [[0.3, 0.34], [0.62, 0.27], [0.9, 0.2], [1.14, 0.13]].forEach(([y, rad], t) => { blob(0, y + 0.1, 0, rad, 0.6); for (let k = 0; k < 3; k++) { const a = (k / 3) * 6.283 + t + r(); blob(Math.cos(a) * rad * 0.55, y + 0.04, Math.sin(a) * rad * 0.55, rad * 0.5, 0.6); } });
+          blob(0, 1.36, 0, 0.07, 1.3);
+        }
+        return mergeGeometries(parts);
+      };
+      return { ficus: build(0, 61, false), bush: build(1, 62, false), spruce: build(2, 63, false), snowSpruce: build(2, 64, true) };
+    })();
     const planter = (x, z) => {
       const y = sampleHeight(x, z), f = frame(x, y, z, 0);
       f.box(stoneMat, 2.2, 0.8, 2.2, 0, 0.4, 0);
       f.box(roofSnowMat, 2.0, 0.1, 2.0, 0, 0.82, 0);
-      addInst("tree|planter", treeGeo, foliageMat, M4(x, y + 0.6, z, rnd() * 6, 0, 0, 0.32, 0.36, 0.32));
+      addInst("tree|planter", plantGeos.snowSpruce, foliageMat, M4(x, y + 0.85, z, rnd() * 6, 0, 0, 1.9, 1.9, 1.9));
       f.collider(0, 0, 1.15, 1.15, 0, 4);
     };
 
@@ -2831,10 +3195,10 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
         top = 0.7;
       } else { f.geo(stoneMat, new THREE.LatheGeometry([new V2(0, 0), new V2(0.35, 0), new V2(0.25, 0.2), new V2(0.45, 0.9), new V2(0.5, 1.0), new V2(0, 1.0)], 14), 0, 0, 0); top = 1.0; }
       const s = 0.18 + vrand() * 0.28;
-      addInst("tree|planter", treeGeo, foliageMat, M4(x, y + top - 0.2, z, vrand() * 6, 0, 0, s, s * (1 + vrand() * 0.3), s));
+      addInst("tree|planter", plantGeos.snowSpruce, foliageMat, M4(x, y + top - 0.05, z, vrand() * 6, 0, 0, s * 5.2, s * 5.2 * (1 + vrand() * 0.3), s * 5.2));
       if (vrand() < 0.35) for (let k = 0; k < 26; k++) { // fairy lights wrapped on the little tree
-        const t = k / 26, a = t * Math.PI * 9, r = (1 - t) * 2.3 * s + 0.1;
-        addInst("bulb", bulbGeo, bulbMat, M4(x + Math.cos(a) * r, y + top + t * 10 * s, z + Math.sin(a) * r, 0, 0, 0, 0.04, 0.04, 0.04), undefined, false);
+        const t = k / 26, a = t * Math.PI * 9, r = (1 - t) * 2.0 * s + 0.1;
+        addInst("bulb", bulbGeo, bulbMat, M4(x + Math.cos(a) * r, y + top + t * 7.2 * s, z + Math.sin(a) * r, 0, 0, 0, 0.04, 0.04, 0.04), undefined, false);
       }
       addObstacle({ x, z, y, h: 2.5, r: 0.85 });
     };
@@ -3186,6 +3550,9 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
     LOT_ZMIN = 983;
     const RESTLOT = claimLot([[11, 7], [9, 6], [7.5, 5.5]].flatMap(([hx, hz]) => { const r = []; for (let cz = 991; cz <= 1012; cz += 3) for (let cx = 56; cx <= 100; cx += 3) r.push({ cx, cz, hx, hz, rot: Math.PI, street: STREETS[0] }); return r; }));
     LOT_ZMIN = 990;
+    // Snowli Locker & Tuning Room: a walk-in village building close to the base plaza (nearest free lot wins)
+    const LOCKLOT = claimLot([[8, 6], [7.5, 5.5], [7, 5]].flatMap(([hx, hz]) => { const r = []; for (let cx = -42; cx <= 108; cx += 3) for (let cz = 993; cz <= 1176; cz += 3) for (const rot of [-Math.PI / 2, Math.PI / 2, 0, Math.PI]) r.push({ cx, cz, hx, hz, rot, street: STREETS[0], d: Math.hypot(cx - 14, cz - 1018) + (hx < 8 ? 40 : 0) }); return r; }).sort((a, b) => a.d - b.d).slice(0, 700));
+    console.info("locker lot", LOCKLOT && [LOCKLOT.cx, LOCKLOT.cz, LOCKLOT.hx, LOCKLOT.rot]);
     console.info("hero lots", !!SHOPLOT, !!RESTLOT, SHOPLOT && [SHOPLOT.cx, SHOPLOT.cz, SHOPLOT.hx], RESTLOT && [RESTLOT.cx, RESTLOT.cz, RESTLOT.hx]);
     const STUCCO = [0xf2e6cf, 0xe8c98e, 0xf2e2a4, 0xf6f3ec, 0xeec6ab, 0xd3dcc4, 0xccd8e4, 0xd39a74, 0xe9d8c4, 0xf0d2b0, 0xe2b8a0, 0xdcd0ba];
     const ROOFS = [0xffffff, 0xffffff, 0xe0d8d0, 0xc9a68a, 0x9fb7a6, 0x8a8c98, 0xb08870];
@@ -3492,17 +3859,21 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
       f.collider(x, z, 0.32, 0.32, -0.5, 1);
     };
     const rug = (f, x, z, w, d, ry, m) => f.iget("rug" + m.uuid, paneGeo, m, x, 0.032, z, ry, -Math.PI / 2, 0, w, d, 1, undefined, false);
-    const plant = (f, x, z, big = 1) => {
-      f.iget("cyl", cylGeo, potMat, x, 0.28 * big, z, 0, 0, 0, 0.28 * big, 0.56 * big, 0.24 * big, pick([0x8a4a2a, 0xd8d0c4, 0x3a3a3a, 0x5a6a5a]));
-      if (vrand() < 0.5) addInst("tree|planter", treeGeo, foliageMat, f.L(x, 0.5 * big, z, vrand() * 6, 0, 0, 0.12 * big, 0.14 * big, 0.12 * big));
-      else for (let k = 0; k < 7; k++) f.iget("leaf", sphereGeo, k % 2 ? plantMat : plantMat2, x + (vrand() - 0.5) * 0.5 * big, (0.7 + vrand() * 0.7) * big, z + (vrand() - 0.5) * 0.5 * big, 0, 0, 0, 0.22 * big, 0.3 * big, 0.22 * big);
-      f.collider(x, z, 0.32 * big, 0.32 * big, -0.5, 1.5);
-    };
-    const poster = (f, x, y, z, ry, w = 1.1, h = 1.55) => {
+    const plant = (f, x, z, big = 1) => sanRec("plant", { f, x, z, big }, () => {
+      // same random draws as the old plant, so every later placement stays identical
+      const potCol = pick([0x8a4a2a, 0xd8d0c4, 0x3a3a3a, 0x5a6a5a]);
+      const tree = vrand() < 0.5; let ry = 0; const burn = tree ? 1 : 21; for (let k = 0; k < burn; k++) { const v = vrand(); if (k === 0) ry = v * 6; }
+      f.iget("planter", planterGeo, potMat, x, 0, z, ry, 0, 0, 0.3 * big, 0.6 * big, 0.3 * big, potCol);
+      f.iget("soil", cylGeo, trunkMat, x, 0.55 * big, z, 0, 0, 0, 0.5 * big, 0.02 * big, 0.5 * big, undefined, false);
+      addInst(tree ? "plant|ficus" : "plant|bush", tree ? plantGeos.ficus : plantGeos.bush, foliageMat, f.L(x, 0.6 * big, z, ry, 0, 0, big * (tree ? 1 : 1.05), big * (tree ? 1 : 1.05), big * (tree ? 1 : 1.05)));
+      SAN.cur.h = (0.6 + (tree ? 1.6 : 0.8)) * big;
+      SAN.cur.obs.push(f.collider(x, z, 0.32 * big, 0.32 * big, -0.5, 1.5));
+    });
+    const poster = (f, x, y, z, ry, w = 1.1, h = 1.55) => sanRec("poster", { f, x, y, z, ry, back: 0, w, h }, () => {
       const nx = Math.sin(ry), nz = Math.cos(ry), m = pick(posterMats);
       f.ibox(darkWoodMat, w + 0.12, h + 0.12, 0.05, x + nx * 0.025, y, z + nz * 0.025, undefined, ry);
       f.iget("poster" + m.uuid, paneGeo, m, x + nx * 0.056, y, z + nz * 0.056, ry, 0, 0, w, h, 1, undefined, false);
-    };
+    });
     const windowView = (f, x, y, z, ry, w, h) => {
       const nx = Math.sin(ry), nz = Math.cos(ry), tx = Math.cos(ry), tz = -Math.sin(ry);
       f.iget("view", paneGeo, viewMat, x + nx * 0.02, y, z + nz * 0.02, ry, 0, 0, w, h, 1, undefined, false);
@@ -3512,11 +3883,13 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
       f.ibox(darkWoodMat, w, 0.07, 0.08, x + nx * 0.06, y + h * 0.18, z + nz * 0.06, undefined, ry);
     };
     const pendant = (f, x, y, z, drop = 1.2) => {
+      SAN.hangs.push(f.world(x, y, z)); // hook point: the pass runs a rod from here up to the ceiling
       f.iget("cyl", cylGeo, ironMat, x, y - drop / 2, z, 0, 0, 0, 0.008, drop, 0.008, undefined, false);
       f.iget("cone", coneGeo, shadeMat, x, y - drop - 0.1, z, 0, 0, 0, 0.22, 0.26, 0.22, undefined, false);
       const w = f.world(x, y - drop - 0.2, z); addGlow(w.x, w.y, w.z, 1.2);
     };
     const chandelier = (f, x, y, z, r = 1.1) => {
+      SAN.hangs.push(f.world(x, y, z));
       f.iget("cyl", cylGeo, ironMat, x, y - 0.5, z, 0, 0, 0, 0.02, 1.0, 0.02, undefined, false);
       f.geo(ironMat, new THREE.TorusGeometry(r, 0.05, 6, 24).rotateX(Math.PI / 2), x, y - 1.0, z);
       for (let k = 0; k < 4; k++) { const a = (k / 4) * Math.PI * 2; f.iget("cyl", cylGeo, ironMat, x + (Math.cos(a) * r) / 2, y - 0.75, z + (Math.sin(a) * r) / 2, 0, 0, a > 0 ? 0.9 : 0.9, 0.012, r * 1.1, 0.012, undefined, false); }
@@ -4042,7 +4415,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
       tableLamp(s, -0.2, 0); // small brass lamp on the stand
       s.collider(0, 0, 0.4, 0.3, -0.5, 1.2);
     };
-    const sconce = (f, x, y, z, ry) => { const nx = Math.sin(ry) * 0.12, nz = Math.cos(ry) * 0.12; f.ibox(goldMat, 0.12, 0.25, 0.06, x, y, z, undefined, ry); f.iget("cone", coneGeo, shadeMat, x + nx, y + 0.12, z + nz, 0, Math.PI, 0, 0.13, 0.2, 0.13, undefined, false); const w = f.world(x + nx * 1.4, y + 0.1, z + nz * 1.4); addGlow(w.x, w.y, w.z, 1.1); };
+    const sconce = (f, x, y, z, ry) => sanRec("sconce", { f, x, y, z, ry, back: 0.03 }, (r) => { const nx = Math.sin(ry) * 0.12, nz = Math.cos(ry) * 0.12; f.ibox(goldMat, 0.12, 0.25, 0.06, x, y, z, undefined, ry); f.iget("cone", coneGeo, shadeMat, x + nx, y + 0.12, z + nz, 0, Math.PI, 0, 0.13, 0.2, 0.13, undefined, false); const w = f.world(x + nx * 1.4, y + 0.1, z + nz * 1.4); r.glow = addGlow(w.x, w.y, w.z, 1.1); });
 
 
     /* =================== GRAND HOTEL — walk-in lobby, switchback stair, four guest suites (built in the same world as the shell) =================== */
@@ -4409,6 +4782,11 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
         ornRail(FL[2], sx * VX, -VZ, sx * VX, VZ - 0.96, 0);
       }
       flightRail(f, -2.2, 2.1, -0.66, 2.2, 2.1, -0.66, true); // landing front
+      { // footprints the sanitize pass must keep clear (stair flights + landings) and the atrium void it audits for detached partitions
+        const wr = (x0, x1, z0, z1, y0, y1) => { const A = f.world(x0, y0, z0), B = f.world(x1, y1, z1); return { x0: Math.min(A.x, B.x), x1: Math.max(A.x, B.x), z0: Math.min(A.z, B.z), z1: Math.max(A.z, B.z), y0: Math.min(A.y, B.y), y1: Math.max(A.y, B.y) }; };
+        SAN.keep.push(wr(-2.7, 2.7, -VZ - 0.3, -0.5, -0.5, 3.2), wr(-8.0, 8.0, -3.9, -0.4, -0.5, 3.4), wr(-10.4, -7.2, -0.9, 6.8, -0.5, 3.2), wr(7.2, 10.4, -0.9, 6.8, -0.5, 3.2));
+        SAN.zones.push({ name: "atrium", ...wr(-VX - 0.6, VX + 0.6, -VZ - 0.6, VZ + 0.6, 2 * FH - 0.6, 3 * FH + 0.5) });
+      }
       ornRail(FL[1], -VX, -VZ, VX, -VZ, 0); ornRail(FL[1], -VX, VZ, VX, VZ, 0); ornRail(FL[2], -VX, -VZ, VX, -VZ, 0); ornRail(FL[2], -7.6, VZ, 7.6, VZ, 0);
       // ---- monumental limestone + river-rock hearth: chimney breast climbs to the roof glass ----
       {
@@ -4439,7 +4817,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
       const RIDGE = TOP + 12 * 0.55;
       tierChandelier(f, 0, 0, RIDGE - 0.4, 8.7, 2.3); tierChandelier(f, -6.3, 0, RIDGE - 0.4, 9.4, 1.55); tierChandelier(f, 6.3, 0, RIDGE - 0.4, 9.4, 1.55);
       for (const sx of [-1, 1]) for (const z of [-5.2, 5.4]) { // lanterns on the gallery rails of the second floor, hanging lower tier
-        f.iget("cyl", cylGeo, ironMat, sx * 11.4, TOP - 0.9, z, 0, 0, 0, 0.02, 1.3, 0.02, undefined, false); f.ibox(lanternMat, 0.3, 0.45, 0.3, sx * 11.4, TOP - 1.7, z); const w = f.world(sx * 11.4, TOP - 1.7, z); addGlow(w.x, w.y, w.z, 2.2);
+        SAN.hangs.push(f.world(sx * 11.4, TOP - 0.25, z)); f.iget("cyl", cylGeo, ironMat, sx * 11.4, TOP - 0.9, z, 0, 0, 0, 0.02, 1.3, 0.02, undefined, false); f.ibox(lanternMat, 0.3, 0.45, 0.3, sx * 11.4, TOP - 1.7, z); const w = f.world(sx * 11.4, TOP - 1.7, z); addGlow(w.x, w.y, w.z, 2.2);
       }
       // ---- ground-floor nave: reception, luggage, piano lounge, hearth seating ----
       rugY(f, 0, -9.7, 5.4, 3.6, 0, rugMats[2], 0.006); rugY(f, 0, 5.4, 10.4, 5.4, 0, rugMats[0], 0.006); rugY(f, -7.3, 4.2, 4.6, 3.8, 0, rugMats[1], 0.012);
@@ -5021,6 +5399,176 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
       addZone(f, -hw, hw, -hd, hd, -0.5, H1);
       return sh;
     };
+    /* =================== LOOK: the rider's saved outfit + gear (Ski Locker), and a 1.75 m display skier for the turntable / squad scene =================== */
+    const LENSES = {
+      fire: { n: "Fire Iridium", c: 0xff5a1f, m: 0.95, r: 0.06, o: 1, css: "#ff7a2e", ct: 1.07, sat: 1.06 },
+      sapphire: { n: "Sapphire Blue", c: 0x2f6bff, m: 0.95, r: 0.06, o: 1, css: "#3a74ff", ct: 1.06, sat: 1.04 },
+      amber: { n: "Photochromic Amber", c: 0xffb347, m: 0.6, r: 0.12, o: 0.92, css: "#ffb347", ct: 1.1, sat: 1.1 },
+      stealth: { n: "Stealth Black", c: 0x0b0b0e, m: 0.7, r: 0.1, o: 1, css: "#15151a", ct: 1.12, sat: 0.98 },
+      night: { n: "Clear Night", c: 0xdff0ff, m: 0.1, r: 0.04, o: 0.3, css: "#dff0ff", ct: 1.0, sat: 1.0 },
+    };
+    const GEARS = {
+      carver: { n: "All-Mountain Carvers", w: 0.085, len: 1.72, col: 0xe8452a, board: false },
+      powder: { n: "116mm Powder Twin-Tips", w: 0.116, len: 1.84, col: 0x14b8c4, board: false },
+      board: { n: "Freeride Snowboard", w: 0.27, len: 1.52, col: 0x2a2e36, board: true },
+    };
+    const LOOK_PRESETS = [
+      { name: "Bluebird Classic", head: "helmet", helmet: 0xf2f2f2, beanie: 0xb0262c, lens: "fire", jacket: 0x2f6bd1, jacket2: 0xf2f2f2, bibs: 0x1d2430, gloves: 0x1a1c20, gear: "carver" },
+      { name: "Powder Hound", head: "beanie", helmet: 0x111111, beanie: 0xe8452a, lens: "amber", jacket: 0xe8452a, jacket2: 0x15171a, bibs: 0x2a2f38, gloves: 0xe8452a, gear: "powder" },
+      { name: "Night Rider", head: "helmet", helmet: 0x111111, beanie: 0x14b8c4, lens: "night", jacket: 0x14b8c4, jacket2: 0x15171a, bibs: 0x15171a, gloves: 0x14b8c4, gear: "board" },
+    ];
+    const LOOK = { cur: { ...LOOK_PRESETS[0], gogOn: true }, slot: 0, presets: LOOK_PRESETS.map((p) => ({ ...p })), wax: 0, ver: 0, hooks: [] };
+    try {
+      const sv = JSON.parse(localStorage.getItem("snowli_look") || "null");
+      if (sv && sv.cur) { Object.assign(LOOK.cur, sv.cur); if (Array.isArray(sv.presets)) sv.presets.slice(0, 3).forEach((p, i) => { if (p) LOOK.presets[i] = { ...LOOK.presets[i], ...p }; }); LOOK.slot = sv.slot | 0; LOOK.wax = +sv.wax || 0; }
+    } catch (e) { /* storage blocked or corrupt */ }
+    const lookSave = () => { try { localStorage.setItem("snowli_look", JSON.stringify({ cur: LOOK.cur, slot: LOOK.slot, presets: LOOK.presets, wax: LOOK.wax })); } catch (e) { /* ignore */ } };
+    const lookPack = (l = LOOK.cur) => [l.head === "beanie" ? 1 : 0, l.helmet, l.beanie, Object.keys(LENSES).indexOf(l.lens), l.jacket, l.jacket2, l.bibs, l.gloves, Object.keys(GEARS).indexOf(l.gear), l.gogOn === false ? 0 : 1];
+    const lookUnpack = (a) => ({ head: a[0] ? "beanie" : "helmet", helmet: a[1] | 0, beanie: a[2] | 0, lens: Object.keys(LENSES)[a[3]] || "fire", jacket: a[4] | 0, jacket2: a[5] | 0, bibs: a[6] | 0, gloves: a[7] | 0, gear: Object.keys(GEARS)[a[8]] || "carver", gogOn: a[9] !== 0 });
+    let LOCKR = null; // the Locker & Tuning Room (set when its lot is built)
+    const buildDisplaySkier = () => {
+      const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
+      const mk = (c, r = 0.7, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
+      const mt = { skin: mk(0xe0b090, 0.55), jacket: mk(0xf4c542, 0.62), sleeve: mk(0x1d2430, 0.62), bibs: mk(0x1d2430, 0.7), glove: mk(0x17191d, 0.8), boot: mk(0x111111, 0.45, 0.1), helmet: mk(0x111111, 0.3, 0.15), knit: mk(0xb0262c, 0.92), strap: mk(0x15171a, 0.85), lens: new THREE.MeshStandardMaterial({ color: 0xff5a1f, roughness: 0.06, metalness: 0.95, envMapIntensity: 1.6, side: THREE.DoubleSide }), frame: mk(0x111111, 0.5), ski: mk(0xe8452a, 0.35, 0.1), edge: mk(0x2a2a2a, 0.4, 0.7), pole: mk(0x222222, 0.4, 0.6), pom: mk(0xf2f2f2, 0.95) };
+      const add = (geo, m, x, y, z, rx = 0, ry = 0, rz = 0, par = body) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.rotation.set(rx, ry, rz); o.castShadow = true; par.add(o); return o; };
+      const cap = (r, l) => new THREE.CapsuleGeometry(r, l, 6, 12);
+      const bootGeo = new THREE.BoxGeometry(0.13, 0.22, 0.32);
+      const legs = [], boots = [];
+      for (const sx of [-1, 1]) {
+        const leg = new THREE.Group(); leg.position.set(sx * 0.105, 0, 0); body.add(leg); legs.push(leg);
+        add(cap(0.088, 0.34), mt.bibs, 0, 0.74, 0, 0, 0, 0, leg); // thigh
+        add(cap(0.072, 0.32), mt.bibs, 0, 0.36, 0.015, 0, 0, 0, leg); // shin
+        boots.push(add(bootGeo, mt.boot, 0, 0.11, 0.05, 0, 0, 0, leg)); // boot
+        add(new THREE.CylinderGeometry(0.083, 0.078, 0.07, 14), mt.boot, 0, 0.24, 0.02, 0, 0, 0, leg); // boot cuff
+      }
+      add(cap(0.165, 0.1), mt.bibs, 0, 1.0, 0).scale.set(1.05, 1, 0.8); // hips
+      const tor = add(cap(0.19, 0.32), mt.jacket, 0, 1.27, 0); tor.scale.set(1.06, 1, 0.78); // jacket
+      add(new THREE.CylinderGeometry(0.2, 0.2, 0.075, 18), mt.sleeve, 0, 1.06, 0).scale.set(1.06, 1, 0.8); // two-tone hem band
+      add(new THREE.CylinderGeometry(0.075, 0.085, 0.08, 12), mt.skin, 0, 1.52, 0); // neck
+      add(new THREE.TorusGeometry(0.1, 0.035, 8, 16), mt.sleeve, 0, 1.52, 0, Math.PI / 2); // collar
+      const arms = [];
+      for (const sx of [-1, 1]) {
+        const sh = new THREE.Group(); sh.position.set(sx * 0.245, 1.45, 0); sh.rotation.z = sx * 0.28; body.add(sh);
+        add(new THREE.SphereGeometry(0.075, 12, 10), mt.jacket, 0, 0, 0, 0, 0, 0, sh);
+        add(cap(0.058, 0.2), mt.sleeve, 0, -0.17, 0, 0, 0, 0, sh);
+        const el = new THREE.Group(); el.position.set(0, -0.32, 0); el.rotation.x = -0.65; sh.add(el);
+        add(cap(0.05, 0.18), mt.sleeve, 0, -0.14, 0, 0, 0, 0, el);
+        add(new THREE.CylinderGeometry(0.052, 0.046, 0.07, 12), mt.glove, 0, -0.3, 0, 0, 0, 0, el); // gauntlet
+        const hand = add(new THREE.SphereGeometry(0.052, 12, 10), mt.glove, 0, -0.36, 0.01, 0, 0, 0, el); hand.scale.set(1, 1.1, 1);
+        const pole = new THREE.Group(); pole.position.set(0, -0.36, 0.01); pole.rotation.x = 0.65 + 0.12; el.add(pole);
+        add(new THREE.CylinderGeometry(0.008, 0.008, 1.12, 6), mt.pole, 0, -0.5, 0, 0, 0, 0, pole);
+        add(new THREE.CylinderGeometry(0.04, 0.04, 0.008, 12), mt.pole, 0, -1.02, 0, 0, 0, 0, pole);
+        arms.push({ pole });
+      }
+      const head = add(new THREE.SphereGeometry(0.105, 18, 14), mt.skin, 0, 1.64, 0.005); head.scale.set(1, 1.13, 1.05);
+      for (const sx of [-1, 1]) add(new THREE.SphereGeometry(0.014, 8, 6), mt.skin, sx * 0.1, 1.64, 0.02); // ears
+      for (const sx of [-1, 1]) { add(new THREE.SphereGeometry(0.011, 8, 6), mt.frame, sx * 0.04, 1.665, 0.098); } // (eyes sit behind the lens)
+      const helm = new THREE.Group(); body.add(helm);
+      add(new THREE.SphereGeometry(0.138, 22, 14, 0, Math.PI * 2, 0, Math.PI * 0.6), mt.helmet, 0, 1.655, 0, 0, 0, 0, helm);
+      add(new THREE.TorusGeometry(0.133, 0.012, 6, 28, Math.PI * 1.5), mt.frame, 0, 1.585, 0, Math.PI / 2, 0, Math.PI * 0.25, helm);
+      const beanie = new THREE.Group(); body.add(beanie);
+      add(new THREE.SphereGeometry(0.122, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.56), mt.knit, 0, 1.655, 0, 0, 0, 0, beanie);
+      add(new THREE.TorusGeometry(0.118, 0.026, 8, 24), mt.knit, 0, 1.6, 0, Math.PI / 2, 0, 0, beanie);
+      add(new THREE.SphereGeometry(0.04, 10, 8), mt.pom, 0, 1.79, -0.01, 0, 0, 0, beanie);
+      const gog = new THREE.Group(); gog.position.set(0, 1.655, 0.0); body.add(gog); // goggles: strap + curved lens (flips up onto the helmet with [H])
+      mt.strap.side = THREE.DoubleSide; mt.frame.side = THREE.DoubleSide;
+      add(new THREE.CylinderGeometry(0.128, 0.128, 0.06, 24, 1, true, Math.PI * 0.62, Math.PI * 1.76), mt.strap, 0, 0, 0, 0, 0, 0, gog);
+      add(new THREE.CylinderGeometry(0.124, 0.124, 0.068, 24, 1, true, -0.95, 1.9), mt.lens, 0, 0, 0, 0, 0, 0, gog);
+      add(new THREE.TorusGeometry(0.124, 0.006, 6, 24, 1.9).rotateX(Math.PI / 2).rotateY(Math.PI / 2 - 0.95), mt.frame, 0, 0.034, 0, 0, 0, 0, gog);
+      add(new THREE.TorusGeometry(0.124, 0.006, 6, 24, 1.9).rotateX(Math.PI / 2).rotateY(Math.PI / 2 - 0.95), mt.frame, 0, -0.034, 0, 0, 0, 0, gog);
+      const skiGrp = new THREE.Group(); body.add(skiGrp);
+      const skis = [];
+      for (const sx of [-1, 1]) { const s = new THREE.Mesh(new THREE.BoxGeometry(1, 0.026, 1), mt.ski); s.castShadow = true; skiGrp.add(s); skis.push(s); }
+      const board = new THREE.Mesh(new THREE.BoxGeometry(0.27, 0.03, 1.52), mt.ski); board.castShadow = true; skiGrp.add(board);
+      const api = {
+        root, body, mt, boots, legs, arms, skis, board, head,
+        setLook(l) {
+          mt.jacket.color.setHex(l.jacket); mt.sleeve.color.setHex(l.jacket2); mt.bibs.color.setHex(l.bibs); mt.glove.color.setHex(l.gloves);
+          mt.helmet.color.setHex(l.helmet); mt.knit.color.setHex(l.beanie); mt.pom.color.setHex(0xf4f0e8);
+          const L = LENSES[l.lens] || LENSES.fire; mt.lens.color.setHex(L.c); mt.lens.metalness = L.m; mt.lens.roughness = L.r; mt.lens.opacity = L.o; mt.lens.transparent = L.o < 1; mt.lens.needsUpdate = true;
+          helm.visible = l.head !== "beanie"; beanie.visible = l.head === "beanie";
+          const gO = l.gogOn !== false; gog.position.set(0, gO ? 1.655 : 1.72, gO ? 0 : -0.012); gog.rotation.x = gO ? 0 : -0.95; gog.visible = true;
+          if (l.head === "beanie" && !gO) gog.visible = false;
+          const G = GEARS[l.gear] || GEARS.carver;
+          mt.ski.color.setHex(G.col);
+          skis.forEach((s, i) => { s.visible = !G.board; s.scale.set(G.w, 1, G.len); s.position.set((i ? 1 : -1) * 0.105, 0.013, 0.08 - 0.0); });
+          board.visible = G.board;
+          legs.forEach((lg, i) => { const sg = i ? 1 : -1; lg.position.set(G.board ? 0 : sg * 0.105, 0, G.board ? sg * 0.2 : 0); lg.rotation.y = G.board ? Math.PI / 2 : 0; });
+          arms.forEach((a) => { a.pole.visible = !G.board; });
+          root.userData.look = l;
+        },
+      };
+      root.scale.setScalar(1.75 / 1.79);
+      return api;
+    };
+    /* =================== BASE VILLAGE: Locker & Tuning Room (walk-in; also the Ski Locker camera set) =================== */
+    LOOK.name = (() => { try { return localStorage.getItem("alpine_name") || ""; } catch (e) { return ""; } })() || "Skier";
+    const buildLockerRoom = (o) => {
+      const sh = heroShell({ ...o, tint: 0xd2a977 }, [{ c: -4.9, w: 4.0, holes: [{ s: 0.45, t: 2.9 }] }, { c: 0, w: 3.0, holes: [{ s: 0, t: 2.9, door: true }] }, { c: 4.9, w: 4.0, holes: [{ s: 0.45, t: 2.9 }] }], [], "Locker & Tuning Room", 5.4);
+      const { f, hw, hd, H1 } = sh;
+      const CED = 0xb8743f; // warm cedar
+      // cedar-lined walls
+      f.box(timberMat, hw * 2 - 0.5, 3.5, 0.05, 0, 1.75, -hd + 0.24, 0, 0, 0, CED);
+      for (const sx of [-1, 1]) f.box(timberMat, 0.05, 3.5, hd * 2 - 0.9, sx * (hw - 0.24), 1.75, -0.1, 0, 0, 0, CED);
+      f.box(plankMat, hw * 2 - 0.5, 0.02, hd * 2 - 0.5, 0, 0.035, 0, 0, 0, 0, 0xc89a68);
+      // turntable: stone plinth, glowing LED ring, brushed deck (the display skier stands on it, 360 degree spin)
+      const TX = 0, TZ = -1.3;
+      f.box(stoneMat, 2.5, 0.12, 2.5, TX, 0.06, TZ, 0, 0, 0, 0x6a625a); // square base
+      f.iget("cyl", cylGeo, chromeMat, TX, 0.15, TZ, 0, 0, 0, 1.05, 0.06, 1.05);
+      f.iget("cyl", cylGeo, plain(0x2a2c30, 0.4, 0.6), TX, 0.19, TZ, 0, 0, 0, 0.95, 0.04, 0.95);
+      f.iget("ring", ringGeo, plain(0x9fe0ff, 0.3, 0, glow(0x6fd0ff, 2.4)), TX, 0.145, TZ, 0, Math.PI / 2, 0, 1.06, 1.06, 1.06, undefined, false);
+      f.collider(TX, TZ, 1.15, 1.15, -0.5, 0.4);
+      // back wall: lockers either side of a ski / board rack
+      lockers(f, -4.5, -hd + 0.3, 0, 7); lockers(f, 4.5, -hd + 0.3, 0, 7);
+      skiWall(f, 0, -hd + 0.22, 0, 3.4);
+      // left wall: glowing boot dryers + helmet cubbies
+      for (const z of [-3.2, -0.5, 2.2]) bootDryer(f, -hw + 0.5, z, Math.PI / 2, 2.4);
+      helmetCubbies(f, hw - 0.22, 2.6, -Math.PI / 2, 5, 3);
+      // right wall: Wasatch RFID Pass Printer showing the rider's name
+      const pf = f.sub(hw - 0.9, 0, -1.2, -Math.PI / 2);
+      pf.box(timberMat, 1.6, 0.08, 0.7, 0, 0.98, 0, 0, 0, 0, 0xa07a50); for (const sx of [-0.7, 0.7]) for (const sz of [-0.28, 0.28]) pf.ibox(darkWoodMat, 0.08, 0.96, 0.08, sx, 0.48, sz);
+      pf.ibox(ironMat, 0.55, 0.28, 0.4, -0.4, 1.16, 0); pf.ibox(plain(0xffd27a, 0.5, 0.1, glow(0xffb040, 1.4)), 0.34, 0.018, 0.06, -0.4, 1.2, 0.2); // pass slot
+      const passC = document.createElement("canvas"); passC.width = 512; passC.height = 256; const passTex = new THREE.CanvasTexture(passC); passTex.colorSpace = THREE.SRGBColorSpace;
+      const drawPass = () => {
+        const g = passC.getContext("2d"); g.fillStyle = "#0b1622"; g.fillRect(0, 0, 512, 256);
+        const gr = g.createLinearGradient(0, 0, 512, 0); gr.addColorStop(0, "#1b4f7a"); gr.addColorStop(1, "#0b2236"); g.fillStyle = gr; g.fillRect(14, 14, 484, 228);
+        g.fillStyle = "#ffd27a"; g.font = "700 22px system-ui, sans-serif"; g.fillText("WASATCH RFID PASS", 34, 52);
+        g.fillStyle = "#9fb3c8"; g.font = "600 16px system-ui, sans-serif"; g.fillText("SNOWLI VALLEY SKI RESORT", 34, 76);
+        g.fillStyle = "#fff"; g.font = "800 46px system-ui, sans-serif"; g.fillText(String(LOOK.name || "Skier").slice(0, 14), 34, 150, 440);
+        g.fillStyle = "#6fe0a0"; g.font = "700 18px system-ui, sans-serif"; g.fillText("ALL-LIFTS · SEASON · ACTIVE", 34, 190);
+        for (let i = 0; i < 46; i++) { g.fillStyle = "#e8eef6"; g.fillRect(34 + i * 9.6, 204, (i * 7) % 3 + 2, 24); }
+        passTex.needsUpdate = true;
+      };
+      drawPass();
+      const passMat = new THREE.MeshBasicMaterial({ map: passTex, toneMapped: false });
+      pf.iget("passScr", paneGeo, passMat, 0.35, 1.38, -0.12, 0, -0.3, 0, 0.82, 0.41, 1, undefined, false);
+      pf.ibox(ironMat, 0.9, 0.52, 0.05, 0.35, 1.38, -0.17);
+      pf.collider(0, 0, 0.95, 0.45, -0.5, 1.6);
+      label(f, "Wasatch RFID Pass Printer", hw - 0.27, 2.6, -1.2, -Math.PI / 2, 2.4, 0.26, false, 0);
+      // hot-wax / tuning bench (front-right) + a second bench for boots
+      tuneBench(f, 4.9, 3.7, Math.PI); tuneBench(f, -4.9, 3.9, Math.PI);
+      f.ibox(plain(0xff7a2a, 0.4, 0.2, glow(0xff5a10, 2.2)), 0.3, 0.06, 0.16, 5.4, 1.01, 3.3); // hot iron plate
+      { const w = f.world(5.4, 1.12, 3.3); addGlow(w.x, w.y, w.z, 0.7); }
+      label(f, "Hot Wax & Tuning Bench", 4.9, 2.9, 4.35, Math.PI, 2.6, 0.26, false, 0);
+      pegboard(f, 4.9, hd - 0.25, Math.PI, 4.2);
+      benchWood(f, -1.2, 3.1, 0, 2.2); benchWood(f, 1.8, 3.1, 0, 2.2);
+      label(f, "Ski Locker", 0, 3.05, -hd + 0.28, 0, 2.2, 0.28, false, 0);
+      for (const px of [-4.5, 0, 4.5]) pendant(f, px, H1, 0.4, 1.3);
+      plant(f, -hw + 0.8, hd - 0.8, 1.1); plant(f, hw - 0.8, hd - 0.9, 1.0);
+      poster(f, -hw + 0.27, 2.5, 3.6, Math.PI / 2, 0.9, 1.25);
+      addSpot(f, TX, 3.1, TZ, 34, 14); addSpot(f, -4.5, 2.6, 0.6, 20, 11); addSpot(f, 4.5, 2.6, 0.6, 20, 11);
+      addZone(f, -hw, hw, -hd, hd, -0.5, H1);
+      const disp = buildDisplaySkier(); disp.setLook(LOOK.cur); scene.add(disp.root);
+      const tw = f.world(TX, 0.215, TZ); disp.root.position.copy(tw); disp.root.rotation.y = o.rot;
+      sh.disp = disp; sh.turn = tw; sh.drawPass = drawPass; sh.TX = TX; sh.TZ = TZ;
+      // camera presets in the room's own frame: zoom 0 = full body, 1 = head, 2 = torso, 3 = boots & skis
+      sh.camFor = (zoom, yawOff = 0) => {
+        const P3 = [[0, 1.5, 4.4, 0, 0.95], [0, 1.66, 1.15, 0, 1.6], [0, 1.35, 2.1, 0, 1.2], [0.5, 0.55, 1.9, 0, 0.25]][zoom] || [0, 1.5, 4.4, 0, 0.95];
+        const cp = f.world(P3[0], P3[1], TZ + P3[2]), lk = f.world(P3[3], P3[4], TZ);
+        return { pos: cp, look: lk };
+      };
+      return sh;
+    };
     const buildSkiShop = (o) => {
       const sh = heroShell({ ...o, tint: 0xeadbc4 }, [{ c: -5.2, w: 4.6, holes: [{ s: 0.45, t: 2.9 }] }, { c: 0, w: 3.0, holes: [{ s: 0, t: 2.9, door: true }] }, { c: 5.2, w: 4.6, holes: [{ s: 0.45, t: 2.9 }] }], [], "Wasatch Powder Works", 5.6);
       const { f, hw, hd, H1 } = sh;
@@ -5438,6 +5986,10 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
       if (SHOPLOT) {
         const SS = buildSkiShop(SHOPLOT), sf = SS.f, inS = (lx, lz, yaw, pose, extra = {}) => { const w = sf.world(lx, 0, lz); person({ x: w.x, z: w.z, y: SS.Yf, yaw: SHOPLOT.rot + yaw, pose, ...extra }); };
         inS(6.2, 1.6, Math.PI / 2, "stand", { jacket: 0x1f6fd1, hatKind: "hair" }); inS(-3.0, 4.0, 0, "browse", { hatKind: "beanie" }); inS(-6.5, 1.4, -Math.PI / 2, "browse"); inS(-4.4, -3.7, Math.PI, "stand", { jacket: 0x2a2a2a, hatKind: "hair" }); inS(3.4, -3.3, 0, "sit", { hipH: 0.5, hatKind: "beanie" });
+      }
+      if (LOCKLOT) {
+        LOCKR = buildLockerRoom(LOCKLOT); const lf = LOCKR.f, inK = (lx, lz, yaw, pose, extra = {}) => { const w = lf.world(lx, 0, lz); person({ x: w.x, z: w.z, y: LOCKR.Yf, yaw: LOCKLOT.rot + yaw, pose, ...extra }); };
+        inK(-1.8, 4.6, Math.PI, "browse", { hatKind: "beanie" }); inK(5.2, 4.8, 0, "stand", { jacket: 0x1f6fd1, hatKind: "hair" });
       }
       if (RESTLOT) {
         const RR = buildRestaurant(RESTLOT), rf = RR.f, inR = (lx, lz, yaw, pose, extra = {}) => { const w = rf.world(lx, 0, lz); person({ x: w.x, z: w.z, y: RR.Yf, yaw: RESTLOT.rot + yaw, pose, ...extra }); };
@@ -6141,7 +6693,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
       const ropeMat = plain(0x2a2c30, 0.35, 0.9), rubberM = plain(0x161616, 0.85), stainless = plain(0xd4d9de, 0.18, 1), seatWood = plain(0x9a6a3a, 0.6);
       const roofMetal = plain(0x2f353c, 0.45, 0.6), deckYellow = plain(0xd8c27a, 0.6), floorDark = plain(0x2a2a2a, 0.8);
       const cabinPaint = plain(0xffffff, 0.22, 0.35, { envMapIntensity: 1.2 }), cabinGlass = plain(0x1c2a30, 0.04, 0.3, { transparent: true, opacity: 0.42, envMapIntensity: 2, depthWrite: false });
-      const cushionMat = plain(0xffffff, 0.75), bubbleMat = plain(0xff7a14, 0.06, 0, { transparent: true, opacity: 0.42, side: THREE.DoubleSide, depthWrite: false, envMapIntensity: 1.5 });
+      const cushionMat = plain(0xffffff, 0.75), bubbleMat = plain(0xdcecf4, 0.03, 0.1, { transparent: true, opacity: 0.2, side: THREE.FrontSide, depthWrite: false, envMapIntensity: 1.8 }); // optically clear polycarbonate
       const hzC = makeCanvas(128, 128), hg = hzC.getContext("2d"); hg.fillStyle = "#26414b"; hg.fillRect(0, 0, 128, 128); hg.fillStyle = "#8fa9b0";
       for (let i = -128; i < 256; i += 32) { hg.beginPath(); hg.moveTo(i, 0); hg.lineTo(i + 16, 0); hg.lineTo(i + 16 + 128, 128); hg.lineTo(i + 128, 128); hg.fill(); }
       const hazardMat = new THREE.MeshStandardMaterial({ map: tex(hzC, true), roughness: 0.8 }); hazardMat.map.repeat.set(4, 1);
@@ -6179,31 +6731,80 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
       const tx = (g, x, y, z, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1) => { g.applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), new THREE.Vector3(sx, sy, sz))); return g; };
 
       // ---------- carrier models (local: grip at origin, travel +z, hanging toward -y, outward side = -x) ----------
+      // ---------- CWA Omega V / Sigma Diamond style 8-passenger cabin (walk-in): grip at origin, travel +z, door side -x ----------
+      // floor top -3.40 (flush with the 0.22 m boarding platform), interior 2.05 m tall, two facing 4-seat benches, centre stanchion, straps, LED strip, vents, intercom, trail-map decal
+      const CAB = { W: 2.0, D: 2.2, fl: -3.40, bot: -3.52, ceil: -1.35, roof: -1.10, door: 0.575, seatY: -2.95, rowZ: 0.82, seatX: [-0.63, -0.21, 0.21, 0.63] };
+      const frostMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9, transparent: true, opacity: 0.38, depthWrite: false });
+      const doorPaint = plain(0x26292d, 0.3, 0.3), ledStrip = plain(0xfff0d8, 0.3, 0, glow(0xffe2b8, 2.6)), leatherM = plain(0x2a2b2e, 0.55, 0.05), slatRubber = plain(0x1a1b1d, 0.92), intercomM = plain(0x9aa3aa, 0.35, 0.6), redStripe = plain(0xb01c2c, 0.45, 0.1);
+      const cabMapMat = (() => { const c = makeCanvas(256, 128), g = c.getContext("2d"); g.fillStyle = "#f4f2ea"; g.fillRect(0, 0, 256, 128); g.fillStyle = "#1f4d36"; g.fillRect(0, 0, 256, 22);
+        g.fillStyle = "#fff"; g.font = "bold 15px Helvetica, Arial, sans-serif"; g.textAlign = "center"; g.fillText("SNOWLI VALLEY · TRAIL MAP", 128, 16);
+        g.fillStyle = "#cfd8de"; g.beginPath(); g.moveTo(10, 122); g.lineTo(70, 40); g.lineTo(120, 70); g.lineTo(170, 30); g.lineTo(246, 122); g.fill();
+        const runs = [["#1a9a3a", 40, 118, 80, 60], ["#1a5adc", 110, 118, 130, 68], ["#15171a", 170, 40, 200, 118], ["#1a5adc", 150, 60, 230, 118], ["#1a9a3a", 20, 100, 120, 110]];
+        for (const [col, x0, y0, x1, y1] of runs) { g.strokeStyle = col; g.lineWidth = 3; g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo((x0 + x1) / 2 + 12, (y0 + y1) / 2, x1, y1); g.stroke(); }
+        g.strokeStyle = "#b3202a"; g.lineWidth = 2; g.setLineDash([5, 3]); g.beginPath(); g.moveTo(60, 120); g.lineTo(170, 32); g.stroke(); g.setLineDash([]); g.fillStyle = "#b3202a"; g.fillRect(57, 116, 6, 6); g.fillRect(167, 28, 6, 6);
+        return new THREE.MeshStandardMaterial({ map: tex(c, true), roughness: 0.5 }); })();
       const gondolaParts = (() => {
-        const H = 3.65, top = -1.32, bot = -H, side = -1;
-        const shell = [tx(ring(1.98, 1.92, 0.22, 0.06, 0.92), 0, bot + 0.06, 0), tx(rbox(1.98, 0.14, 1.92, 0.065), 0, bot + 0.07, 0), tx(rbox(1.98, 0.26, 1.92, 0.13), 0, top - 0.13, 0), tx(new THREE.SphereGeometry(0.62, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), 0, top - 0.02, 0, 0, 0, 0, 1.35, 0.32, 1.25)];
-        for (const sx of [-1, 1]) for (const sz of [-1, 1]) shell.push(tx(rbox(0.09, 1.05, 0.09, 0.03), sx * 0.93, top - 0.75, sz * 0.9));
-        shell.push(tx(rbox(0.06, 1.0, 0.06, 0.02), side * 0.985, top - 0.76, 0)); // door split
-        const glass = [tx(ring(1.95, 1.89, 0.21, 0.02, 1.08), 0, bot + 0.96, 0)];
+        const { W, D, fl, bot, ceil, roof, door } = CAB, side = -1, r = 0.32, hw = W / 2, hd = D / 2, ySh = bot + 0.06, hLow = -2.62 - ySh, yG = -2.62, hG = ceil - 0.1 - yG;
+        const qcyl = (rad, h, y, cx, cz, a0) => tx(new THREE.CylinderGeometry(rad, rad, h, 10, 1, true, a0, Math.PI / 2), cx, y + h / 2, cz);
+        const panelSet = (y, h, t, glass) => { // straight wall panels + quarter-round corners; the door bay on -x stays open
+          const out = [];
+          for (const sz of [-1, 1]) out.push(tx(new THREE.BoxGeometry(W - 2 * r, h, t), 0, y + h / 2, sz * (hd - t / 2)));
+          out.push(tx(new THREE.BoxGeometry(t, h, D - 2 * r), hw - t / 2, y + h / 2, 0));
+          for (const sz of [-1, 1]) { const z0 = sz * door, z1 = sz * (hd - r); out.push(tx(new THREE.BoxGeometry(t, h, Math.abs(z1 - z0)), -hw + t / 2, y + h / 2, (z0 + z1) / 2)); }
+          for (const [sx, sz] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) out.push(qcyl(r, h, y, sx * (hw - r), sz * (hd - r), Math.atan2(sx, sz) - Math.PI / 4));
+          return out;
+        };
+        const shell = [...panelSet(ySh, hLow, 0.06), tx(rbox(W, 0.12, D, 0.05), 0, bot + 0.06, 0)];
+        const roofP = [tx(rbox(W + 0.04, 0.25, D + 0.04, 0.12), 0, roof - 0.125, 0), tx(new THREE.SphereGeometry(0.7, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), 0, roof - 0.02, 0, 0, 0, 0, 1.3, 0.28, 1.4)];
+        for (const [sx, sz] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) roofP.push(tx(rbox(0.08, hG + 0.1, 0.08, 0.03), sx * (hw - 0.07), yG + hG / 2, sz * (hd - 0.07))); // corner posts
+        const glass = panelSet(yG, hG, 0.022);
+        const frost = []; for (const y of [yG + 0.03, yG + hG - 0.03]) for (const sz of [-1, 1]) { frost.push(tx(new THREE.BoxGeometry(W - 0.2, 0.06, 0.01), 0, y, sz * (hd - 0.035))); } for (const y of [yG + 0.03, yG + hG - 0.03]) frost.push(tx(new THREE.BoxGeometry(0.01, 0.06, D - 0.2), hw - 0.035, y, 0)); // frost condensation along the rubber gaskets
+        const gasket = []; for (const y of [yG, yG + hG]) { for (const sz of [-1, 1]) gasket.push(tx(new THREE.BoxGeometry(W - 0.1, 0.035, 0.04), 0, y, sz * (hd - 0.02))); gasket.push(tx(new THREE.BoxGeometry(0.04, 0.035, D - 0.1), hw - 0.02, y, 0)); }
+        const stripe = [tx(new THREE.BoxGeometry(W - 2 * r + 0.01, 0.06, 0.012), 0, yG - 0.08, hd + 0.002), tx(new THREE.BoxGeometry(W - 2 * r + 0.01, 0.06, 0.012), 0, yG - 0.08, -hd - 0.002), tx(new THREE.BoxGeometry(0.012, 0.06, D - 2 * r), hw + 0.002, yG - 0.08, 0)];
         const steel = [];
-        for (const sz of [-1, 1]) { // stainless ski-holder baskets fore and aft
-          steel.push(tx(new THREE.BoxGeometry(1.2, 0.05, 0.05), 0, bot + 0.25, sz * 1.08), tx(new THREE.BoxGeometry(1.2, 0.05, 0.05), 0, bot + 0.95, sz * 1.08));
-          for (let k = 0; k < 9; k++) steel.push(tx(new THREE.CylinderGeometry(0.014, 0.014, 0.72, 6), -0.56 + k * 0.14, bot + 0.6, sz * 1.08));
-          for (const sx of [-0.6, 0.6]) steel.push(tx(new THREE.BoxGeometry(0.05, 0.05, 0.14), sx, bot + 0.25, sz * 1.02), tx(new THREE.BoxGeometry(0.05, 0.05, 0.14), sx, bot + 0.95, sz * 1.02));
+        for (const sz of [-1, 1]) { // exterior stainless ski / board quiver racks fore and aft
+          steel.push(tx(new THREE.BoxGeometry(1.3, 0.05, 0.05), 0, bot + 0.3, sz * (hd + 0.1)), tx(new THREE.BoxGeometry(1.3, 0.05, 0.05), 0, bot + 1.05, sz * (hd + 0.1)));
+          for (let k = 0; k < 10; k++) steel.push(tx(new THREE.CylinderGeometry(0.014, 0.014, 0.8, 6), -0.6 + k * 0.133, bot + 0.67, sz * (hd + 0.1)));
+          for (const sx of [-0.62, 0.62]) steel.push(tx(new THREE.BoxGeometry(0.05, 0.05, 0.14), sx, bot + 0.3, sz * (hd + 0.04)), tx(new THREE.BoxGeometry(0.05, 0.05, 0.14), sx, bot + 1.05, sz * (hd + 0.04)));
         }
-        steel.push(tx(new THREE.BoxGeometry(0.04, 0.04, 1.7), side * 1.02, bot + 1.02, 0)); // door rail
-        const wood = [];
-        for (const sz of [-1, 1]) { for (let k = 0; k < 4; k++) wood.push(tx(new THREE.BoxGeometry(1.7, 0.03, 0.09), 0, bot + 0.48, sz * (0.62 + k * 0.1))); for (let k = 0; k < 3; k++) wood.push(tx(new THREE.BoxGeometry(1.7, 0.08, 0.025), 0, bot + 0.65 + k * 0.12, sz * 0.88)); }
-        wood.push(tx(new THREE.BoxGeometry(1.84, 0.03, 1.78), 0, bot + 0.155, 0));
-        const hanger = [tubeAlong([[0, 0.05, 0], [side * 0.32, 0.16, 0], [side * 0.72, -0.18, 0], [side * 0.74, -0.75, 0], [side * 0.36, -1.12, 0], [0, -1.22, 0]], 0.07, 28), tx(new THREE.CylinderGeometry(0.12, 0.14, 0.14, 12), 0, -1.25, 0)];
+        steel.push(tx(new THREE.BoxGeometry(0.04, 0.04, 2.0), side * (hw + 0.06), ceil - 0.05, 0)); // door track
+        steel.push(tx(rbox(0.14, 0.16, 1.4, 0.04), side * (hw - 0.02), roof - 0.05, 0)); // rack-and-pinion door operator housing
+        steel.push(tx(new THREE.CylinderGeometry(0.025, 0.025, fl - ceil + 0.0, 12), 0, (fl + ceil) / 2, 0)); // centre stanchion pole
+        steel.push(tx(new THREE.CylinderGeometry(0.018, 0.018, 1.6, 8).rotateZ(Math.PI / 2), 0, ceil - 0.06, 0)); // strap rail
+        for (const sx of [-0.6, 0.6]) steel.push(tx(new THREE.BoxGeometry(0.03, 0.06, 0.03), sx, ceil - 0.03, 0));
+        const straps = []; for (const sx of [-0.5, -0.17, 0.17, 0.5]) { straps.push(tx(new THREE.BoxGeometry(0.03, 0.22, 0.01), sx, ceil - 0.18, 0)); straps.push(tx(new THREE.TorusGeometry(0.055, 0.012, 5, 12, Math.PI * 2), sx, ceil - 0.34, 0, 0, Math.PI / 2, 0)); }
+        const wood = [], seats = [], dividers = [];
+        for (const sz of [-1, 1]) {
+          const zc = sz * CAB.rowZ;
+          for (let k = 0; k < 5; k++) wood.push(tx(new THREE.BoxGeometry(1.76, 0.03, 0.07), 0, CAB.seatY - 0.06, zc - 0.17 + k * 0.085)); // wood-slat seat pan
+          for (let k = 0; k < 4; k++) wood.push(tx(new THREE.BoxGeometry(1.76, 0.07, 0.025), 0, CAB.seatY + 0.12 + k * 0.12, sz * (hd - 0.1))); // slatted back
+          for (const sx of CAB.seatX) { seats.push(tx(rbox(0.4, 0.06, 0.38, 0.025), sx, CAB.seatY - 0.02, zc)); seats.push(tx(rbox(0.38, 0.4, 0.05, 0.02), sx, CAB.seatY + 0.3, sz * (hd - 0.13), sz * 0.08)); } // contoured leatherette cushions
+          for (const sx of [-0.42, 0, 0.42]) dividers.push(tx(rbox(0.04, 0.16, 0.32, 0.015), sx, CAB.seatY + 0.07, zc + sz * 0.04)); // individual seat dividers
+          wood.push(tx(new THREE.BoxGeometry(1.7, 0.42, 0.06), 0, (fl + CAB.seatY - 0.08) / 2, zc - sz * 0.2)); // bench riser
+        }
+        const slats = []; for (let z = -hd + 0.15; z < hd - 0.1; z += 0.07) slats.push(tx(new THREE.BoxGeometry(W - 0.16, 0.012, 0.04), 0, fl + 0.006, z)); // rubber drainage floor slats
+        const vents = []; for (const sz of [-1, 1]) for (let k = 0; k < 6; k++) vents.push(tx(new THREE.BoxGeometry(0.5, 0.012, 0.025), 0, ceil + 0.005, sz * (0.55 + k * 0.05))); // overhead ventilation louvers
+        const leds = []; for (const sx of [-1, 1]) leds.push(tx(new THREE.BoxGeometry(0.035, 0.012, D - 0.5), sx * (hw - 0.14), ceil + 0.004, 0)); // warm recessed LED ceiling strips
+        const intercom = [tx(rbox(0.03, 0.22, 0.16, 0.01), hw - 0.08, yG - 0.18, 0.42)];
+        const mapDecal = [tx(new THREE.PlaneGeometry(0.72, 0.36), hw - 0.065, yG - 0.25, -0.12, 0, -Math.PI / 2, 0)];
+        const hanger = [tubeAlong([[0, 0.05, 0], [0.32, -0.08, 0], [0.48, -0.5, 0], [0.32, -0.92, 0], [0, roof + 0.05, 0]], 0.07, 28), tx(new THREE.CylinderGeometry(0.13, 0.16, 0.12, 14), 0, roof + 0.02, 0)];
         const grip = [tx(rbox(0.36, 0.24, 0.62, 0.05), 0, 0.04, 0), tx(new THREE.CylinderGeometry(0.05, 0.05, 0.34, 10), 0.12, 0.2, 0, 0, 0, Math.PI / 2), tx(new THREE.CylinderGeometry(0.05, 0.05, 0.34, 10), -0.12, 0.2, 0, 0, 0, Math.PI / 2)];
         for (const sz of [-0.22, 0.22]) grip.push(tx(new THREE.CylinderGeometry(0.06, 0.06, 0.16, 10), side * 0.22, 0.12, sz, 0, 0, Math.PI / 2));
-        for (const sz of [-0.15, 0.15]) grip.push(tx(new THREE.CylinderGeometry(0.035, 0.035, 0.2, 8), 0, 0.2, sz)); // springs
-        // sliding doors: two panels hanging on the door rail that part along the cabin side (open in the stations)
-        const dGlass = (za, zb) => tx(new THREE.BoxGeometry(0.022, 1.0, zb - za - 0.05), side * 1.035, bot + 1.5, (za + zb) / 2);
-        const dFrame = (za, zb) => [tx(new THREE.BoxGeometry(0.034, 0.05, zb - za), side * 1.035, bot + 2.03, (za + zb) / 2), tx(new THREE.BoxGeometry(0.034, 0.05, zb - za), side * 1.035, bot + 0.98, (za + zb) / 2), tx(new THREE.BoxGeometry(0.034, 1.1, 0.05), side * 1.035, bot + 1.5, za + 0.025), tx(new THREE.BoxGeometry(0.034, 1.1, 0.05), side * 1.035, bot + 1.5, zb - 0.025)];
-        return [[mergeG(shell), cabinPaint, true], [mergeG(glass), cabinGlass, false], [mergeG(steel), stainless, false], [mergeG(wood), seatWood, false], [mergeG(hanger), steelDark, false], [mergeG(grip), steelDark, false],
-          [mergeG([dGlass(-0.88, -0.02)]), cabinGlass, false, "doorA"], [mergeG(dFrame(-0.88, -0.02)), stainless, false, "doorA"], [mergeG([dGlass(0.02, 0.88)]), cabinGlass, false, "doorB"], [mergeG(dFrame(0.02, 0.88)), stainless, false, "doorB"]];
+        for (const sz of [-0.15, 0.15]) grip.push(tx(new THREE.CylinderGeometry(0.035, 0.035, 0.2, 8), 0, 0.2, sz)); // detachable grip springs
+        grip.push(tx(rbox(0.04, 0.16, 0.52, 0.015), 0.2, 0.1, 0)); for (const sz of [-0.2, 0.2]) grip.push(tx(new THREE.CylinderGeometry(0.07, 0.07, 0.06, 12).rotateZ(Math.PI / 2), -0.05, 0.34, sz)); // friction plate (tire banks drive it) + rail running wheels
+        // twin panoramic glass sliding doors on the -x side (1.15 m opening), each with its rack bar + operator arm riding the overhead track
+        const dGlass = (za, zb) => tx(new THREE.BoxGeometry(0.02, ceil - 0.15 - yG + 0.02, zb - za - 0.06), side * (hw + 0.035), (yG + ceil - 0.15) / 2, (za + zb) / 2);
+        const dLow = (za, zb) => tx(rbox(0.05, yG - fl - 0.02, zb - za - 0.01, 0.015), side * (hw + 0.035), (fl + yG) / 2, (za + zb) / 2);
+        const dFrame = (za, zb) => [tx(new THREE.BoxGeometry(0.034, 0.05, zb - za), side * (hw + 0.035), ceil - 0.13, (za + zb) / 2), tx(new THREE.BoxGeometry(0.034, 0.05, zb - za), side * (hw + 0.035), yG, (za + zb) / 2), tx(new THREE.BoxGeometry(0.034, ceil - 0.13 - fl, 0.04), side * (hw + 0.035), (fl + ceil - 0.13) / 2, za + 0.02), tx(new THREE.BoxGeometry(0.034, ceil - 0.13 - fl, 0.04), side * (hw + 0.035), (fl + ceil - 0.13) / 2, zb - 0.02),
+          tx(new THREE.BoxGeometry(0.03, 0.03, (zb - za) * 0.8), side * (hw + 0.07), ceil - 0.02, (za + zb) / 2), tx(new THREE.BoxGeometry(0.03, 0.16, 0.03), side * (hw + 0.05), ceil - 0.09, za + (zb - za) * 0.25), tx(new THREE.BoxGeometry(0.03, 0.16, 0.03), side * (hw + 0.05), ceil - 0.09, za + (zb - za) * 0.75)];
+        const dA = [-door, 0], dB = [0, door];
+        const rackSki = (k) => { const sx = -0.45 + k * 0.3, g2 = []; for (const o of [-0.045, 0.045]) { g2.push(tx(rbox(0.085, 1.62, 0.02, 0.009), sx + o, bot + 0.92, hd + 0.13)); g2.push(tx(new THREE.BoxGeometry(0.08, 0.1, 0.05), sx + o, bot + 0.98, hd + 0.16)); } return mergeG(g2); };
+        const RACKC = [0xd8342a, 0x1f6fe0, 0xf2c21a, 0x15171a];
+        return [[mergeG(shell), cabinPaint, true], [mergeG(roofP), plain(0x1f2226, 0.4, 0.3), false], [mergeG(glass), cabinGlass, false], [mergeG(frost), frostMat, false], [mergeG(gasket), rubberM, false], [mergeG(stripe), redStripe, false],
+          [mergeG(steel), stainless, false], [mergeG(straps), plain(0x2a2b2e, 0.7), false], [mergeG(wood), seatWood, false], [mergeG(seats), leatherM, false], [mergeG(dividers), stainless, false], [mergeG(slats), slatRubber, false], [mergeG(vents), plain(0x8a9298, 0.4, 0.6), false], [mergeG(leds), ledStrip, false],
+          [mergeG(intercom), intercomM, false], [mergeG(mapDecal), cabMapMat, false], [mergeG(hanger), steelDark, false], [mergeG(grip), steelDark, false],
+          [mergeG([dGlass(...dA)]), cabinGlass, false, "doorA"], [mergeG([dLow(...dA)]), doorPaint, false, "doorA"], [mergeG(dFrame(...dA)), stainless, false, "doorA"], [mergeG([dGlass(...dB)]), cabinGlass, false, "doorB"], [mergeG([dLow(...dB)]), doorPaint, false, "doorB"], [mergeG(dFrame(...dB)), stainless, false, "doorB"],
+          ...[0, 1, 2, 3].map((k) => [rackSki(k), plain(RACKC[k], 0.35, 0.1), false, "rack" + k])];
       })();
       const chairParts = (nSeat, withBubble) => {
         const side = -1, sy = -2.75, HW = nSeat === 4 ? 1.18 : 0.92, SX = nSeat === 4 ? [-0.84, -0.28, 0.28, 0.84] : [-0.58, 0, 0.58];
@@ -6223,8 +6824,9 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
         const grip = [tx(rbox(0.34, 0.24, 0.58, 0.05), 0, 0.04, 0)];
         for (const sz of [-0.2, 0.2]) grip.push(tx(new THREE.CylinderGeometry(0.06, 0.06, 0.16, 10), side * 0.2, 0.12, sz, 0, 0, Math.PI / 2));
         for (const sz of [-0.14, 0.14]) grip.push(tx(new THREE.CylinderGeometry(0.035, 0.035, 0.2, 8), 0, 0.2, sz));
-        const bubble = new THREE.SphereGeometry(1, 30, 14, -Math.PI / 2 - 1.2, 2.4, 0.15, 1.55); // polycarbonate hood, front + top
-        tx(bubble, 0, 0, 0, 0, 0, 0, 1.3, 0.92, 1.0); tx(bubble, 0, sy + 0.25, -0.05, 0, Math.PI, 0);
+        grip.push(tx(rbox(0.04, 0.16, 0.5, 0.015), 0.19, 0.1, 0)); for (const sz of [-0.19, 0.19]) grip.push(tx(new THREE.CylinderGeometry(0.07, 0.07, 0.06, 12).rotateZ(Math.PI / 2), -0.05, 0.34, sz)); // friction plate for the tire banks + rail running wheels
+        const bubble = new THREE.SphereGeometry(1, 34, 16, -Math.PI / 2 - 1.15, 2.3, 0.12, 1.5); // optically clear polycarbonate hood, front + top, cut back clear of the hanger arm
+        tx(bubble, 0, 0, 0, 0, 0, 0, HW + 0.24, 1.75, 1.35); tx(bubble, 0, sy + 0.12, -0.25, 0, Math.PI, 0);
         const out = [[mergeG(frame), steelDark, false], [mergeG(cushions), cushionMat, true], [mergeG(grip), steelDark, false], [mergeG(barP), steelDark, false, "bar", [0, sy + 0.62, -0.32]]];
         if (withBubble) out.push([bubble, bubbleMat, false, "bubble"]);
         return out;
@@ -6257,16 +6859,18 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
         if (sub === "arrows") { g.beginPath(); for (let i = -1; i <= 1; i++) { const cx = W2 / 2 + i * 70; g.moveTo(cx, H2 - 82); g.lineTo(cx + 34, H2 - 38); g.lineTo(cx - 34, H2 - 38); g.closePath(); } g.fill(); }
         if (sub === "stop") { g.font = "bold 44px Helvetica, Arial, sans-serif"; g.fillText("UNTIL CHAIR PASSES", W2 / 2, H2 - 54); }
       }, { roughness: 0.75 });
-      const rfidIdle = cvMat(128, 192, (g, w, h) => {
-        g.fillStyle = "#04120a"; g.fillRect(0, 0, w, h); g.strokeStyle = "#1fd35a"; g.lineWidth = 4; g.strokeRect(5, 5, w - 10, h - 10);
-        g.fillStyle = "#39ff7a"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = "bold 34px Helvetica, Arial, sans-serif"; g.fillText("SCAN", w / 2, 58); g.fillText("PASS", w / 2, 98);
-        g.strokeStyle = "#39ff7a"; g.lineWidth = 5; for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(w / 2, 168, 12 + i * 11, Math.PI * 1.2, Math.PI * 1.8); g.stroke(); }
-      }, { emissive: new THREE.Color(0x30ff70), emissiveIntensity: 0.9, roughness: 0.3 });
+      const rfidIdle = cvMat(128, 192, (g, w, h) => { // Axess LCD: READY - SCAN PASS (blue)
+        g.fillStyle = "#06213f"; g.fillRect(0, 0, w, h); g.strokeStyle = "#4aa8ff"; g.lineWidth = 4; g.strokeRect(5, 5, w - 10, h - 10);
+        g.fillStyle = "#ffffff"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = "bold 30px Helvetica, Arial, sans-serif"; g.fillText("READY", w / 2, 34);
+        g.fillStyle = "#8fd0ff"; g.font = "bold 22px Helvetica, Arial, sans-serif"; g.fillText("SCAN", w / 2, 72); g.fillText("PASS", w / 2, 98);
+        g.strokeStyle = "#8fd0ff"; g.lineWidth = 5; for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(w / 2, 168, 10 + i * 11, Math.PI * 1.2, Math.PI * 1.8); g.stroke(); }
+      }, { emissive: new THREE.Color(0x3a9cff), emissiveIntensity: 0.9, roughness: 0.3 });
       rfidIdle.emissiveMap = rfidIdle.map;
-      const rfidOk = cvMat(128, 192, (g, w, h) => {
-        g.fillStyle = "#0f9a3c"; g.fillRect(0, 0, w, h); g.strokeStyle = "#d8ffe4"; g.lineWidth = 4; g.strokeRect(5, 5, w - 10, h - 10);
-        g.strokeStyle = "#ffffff"; g.lineWidth = 14; g.lineCap = "round"; g.lineJoin = "round"; g.beginPath(); g.moveTo(32, 86); g.lineTo(55, 112); g.lineTo(98, 56); g.stroke();
-        g.fillStyle = "#ffffff"; g.textAlign = "center"; g.font = "bold 40px Helvetica, Arial, sans-serif"; g.fillText("GO", w / 2, 160);
+      const rfidOk = cvMat(128, 192, (g, w, h) => { // VALID PASS - WELCOME (emerald)
+        g.fillStyle = "#0b8a4a"; g.fillRect(0, 0, w, h); g.strokeStyle = "#d8ffe8"; g.lineWidth = 4; g.strokeRect(5, 5, w - 10, h - 10);
+        g.fillStyle = "#ffffff"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = "bold 22px Helvetica, Arial, sans-serif"; g.fillText("VALID", w / 2, 30); g.fillText("PASS", w / 2, 54);
+        g.strokeStyle = "#ffffff"; g.lineWidth = 12; g.lineCap = "round"; g.lineJoin = "round"; g.beginPath(); g.moveTo(36, 100); g.lineTo(56, 122); g.lineTo(94, 78); g.stroke();
+        g.font = "bold 20px Helvetica, Arial, sans-serif"; g.fillText("WELCOME", w / 2, 166);
       }, { emissive: new THREE.Color(0xffffff), emissiveIntensity: 1.2, roughness: 0.3 });
       rfidOk.emissiveMap = rfidOk.map;
       // ---- Wasatch queue-maze kit: packed ski-grooved snow tracks, orange / blue safety-mesh fence, ribbons along curves, green reader LEDs ----
@@ -6290,7 +6894,13 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
         const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = maxAniso;
         return new THREE.MeshStandardMaterial({ map: t, roughness: 0.6, transparent: true, alphaTest: 0.4, side: THREE.DoubleSide });
       };
-      const fenceOrange = meshFenceMat("#ff7a14"), fenceBlue = meshFenceMat("#1f6fe0"), capOrange = plain(0xff7a14, 0.5), capBlue = plain(0x1f6fe0, 0.5);
+      const webbingMat = (hex, edge) => { // Wasatch maze webbing: three stitched belt straps per panel, transparent between them
+        const c = makeCanvas(128, 128), g = c.getContext("2d");
+        for (const y of [14, 56, 98]) { g.fillStyle = hex; g.fillRect(0, y, 128, 20); g.fillStyle = edge; g.fillRect(0, y, 128, 2); g.fillRect(0, y + 18, 128, 2); g.fillStyle = "rgba(0,0,0,0.25)"; for (let x = 0; x < 128; x += 6) g.fillRect(x, y + 4, 3, 1); for (let x = 3; x < 128; x += 6) g.fillRect(x, y + 15, 3, 1); }
+        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = maxAniso;
+        return new THREE.MeshStandardMaterial({ map: t, roughness: 0.7, transparent: true, alphaTest: 0.4, side: THREE.DoubleSide });
+      };
+      const fenceOrange = webbingMat("#ff6a10", "#c84a00"), fenceBlue = webbingMat("#16181b", "#3a3d42"), capOrange = plain(0xff7a14, 0.5), capBlue = plain(0x1a1c1f, 0.45, 0.3); // orange outer lanes, black inner lanes; powder-coated post caps
       const ribbonGeo = (pts, wid, y, vScale = 3) => { // flat strip along a polyline of local [x, z] points: u across, v along
         const pos = [], uv = [], nor = [], idx = []; let acc = 0;
         for (let i = 0; i < pts.length; i++) {
@@ -6340,6 +6950,73 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
         g.font = "bold 26px Helvetica, Arial, sans-serif"; g.fillStyle = "#b01818"; g.fillText("14°F", 64, 354 + 18 - 22);
       }, { roughness: 0.35 });
 
+      // ---- Doppelmayr D-Line / Leitner style cowling kit: one curved skirt profile, extruded along the station and turned on a lathe for the nose ----
+      const cowlProfile = (hw, yb, yf) => { const pts = []; for (let k = 0; k <= 10; k++) { const th = (k / 10) * Math.PI / 2; pts.push([hw - 1.2 + 1.2 * Math.sin(th), yb + 0.9 - 0.9 * Math.cos(th)]); } pts.push([hw, yf]); return pts; };
+      const cowlSkirt = (sx, hw, yb, yf, z0, len) => {
+        const o = cowlProfile(hw, yb, yf), i = cowlProfile(hw - 0.1, yb + 0.06, yf).reverse(), sh = new THREE.Shape();
+        o.concat(i).forEach(([x, y], k) => (k ? sh.lineTo(sx * x, y) : sh.moveTo(sx * x, y))); sh.closePath();
+        const gg = new THREE.ExtrudeGeometry(sh, { depth: len, bevelEnabled: false, curveSegments: 4 }); gg.translate(0, 0, z0); return gg;
+      };
+      const cowlBand = (sx, hw, yf, z0, len) => new THREE.CylinderGeometry(0.075, 0.075, len, 10).rotateX(Math.PI / 2).translate(sx * (hw + 0.02), yf - 0.08, z0 + len / 2);
+      // ---- rounded panoramic glass liftie control house: stone plinth, frameless curved glazing (no shadows), slim mullions, dished roof with a warm LED soffit ring ----
+      const ctlGlass = new THREE.MeshStandardMaterial({ color: 0xa8c8d8, roughness: 0.04, metalness: 0.35, transparent: true, opacity: 0.26, depthWrite: false, side: THREE.DoubleSide, envMapIntensity: 1.8 });
+      const ledWarm = plain(0xfff1d6, 0.3, 0, glow(0xffe2b0, 2.4)), statusG = plain(0x0a1a10, 0.2, 0, glow(0x34ff7a, 1.8)), statusA = plain(0x1a1408, 0.2, 0, glow(0xffb52a, 1.8));
+      const glassHouse = (f2, R, o = {}) => {
+        const H = o.H ?? 2.6, door = o.door ?? 0, gap = 0.95 / R, base = 0.62;
+        const plinth = new THREE.CylinderGeometry(R + 0.08, R + 0.14, base, 40, 1, true, door + gap / 2, Math.PI * 2 - gap); f2.geo(stoneMat, plinth, 0, base / 2, 0);
+        f2.geo(steelDark, new THREE.TorusGeometry(R + 0.06, 0.06, 6, 48, Math.PI * 2 - gap).rotateX(Math.PI / 2).rotateY(-(door + gap / 2) + Math.PI / 2), 0, base + 0.02, 0); // sill
+        { const w = f2.world(0, 0, 0), gl = new THREE.Mesh(new THREE.CylinderGeometry(R, R, H - base - 0.1, 48, 1, true, door + gap / 2, Math.PI * 2 - gap), ctlGlass);
+          gl.position.set(w.x, w.y + (H + base) / 2 - 0.05, w.z); gl.rotation.y = f2.rot; gl.castShadow = false; gl.receiveShadow = false; gl.renderOrder = 2; scene.add(gl); }
+        for (let k = 0; k < 14; k++) { const a = door + gap / 2 + (k / 13) * (Math.PI * 2 - gap); f2.ibox(steelDark, 0.05, H - base, 0.07, Math.sin(a) * R, (H + base) / 2, Math.cos(a) * R, undefined, a); } // slim mullions
+        for (const a of [door - gap / 2, door + gap / 2]) f2.ibox(steelDark, 0.09, H, 0.09, Math.sin(a) * R, H / 2, Math.cos(a) * R, undefined, a); // door jambs
+        f2.ibox(steelDark, 0.95, 0.1, 0.09, Math.sin(door) * R, H - 0.05, Math.cos(door) * R, undefined, door);
+        f2.geo(seamMat, new THREE.CylinderGeometry(R + 0.35, R + 0.25, 0.2, 48), 0, H + 0.1, 0);                       // roof ring
+        f2.geo(seamMat, new THREE.CylinderGeometry(0.4, R + 0.3, 0.45, 48), 0, H + 0.42, 0);                           // shallow dished cone
+        f2.geo(roofSnowMat, new THREE.CylinderGeometry(0.3, R + 0.22, 0.3, 40), 0, H + 0.56, 0, 0, 0, 0, 1, 1, 1);     // snow cap
+        f2.geo(ledWarm, new THREE.TorusGeometry(R + 0.2, 0.025, 4, 48).rotateX(Math.PI / 2), 0, H - 0.02, 0);         // warm LED soffit strip
+        f2.geo(plankMat, new THREE.CylinderGeometry(R - 0.05, R - 0.05, 0.06, 40), 0, 0.05, 0);                        // floor
+        for (let k = 0; k < 26; k++) { const a = (k / 26) * Math.PI * 2; f2.iget("icicle", icicleGeo, iceMat, Math.sin(a) * (R + 0.3), H, Math.cos(a) * (R + 0.3), 0, 0, 0, 0.6, 0.3 + ((k * 37) % 11) / 14, 0.6, undefined, false); }
+        for (let k = 0; k < 16; k++) { const a = (k / 16) * Math.PI * 2, da = Math.atan2(Math.sin(a - door), Math.cos(a - door)); if (Math.abs(da) < gap * 0.7) continue; f2.collider(Math.sin(a) * R, Math.cos(a) * R, R * 0.22, 0.12, -0.5, H + 0.6, a); }
+        addSpot(f2, 0, H - 0.3, 0, 9, 7, 0);
+        if (o.console) { // curved control console with three status screens, a glowing button deck and two e-stops, facing the windows
+          const fa = o.face ?? Math.PI, cf = f2.sub(Math.sin(fa) * (R - 0.6), 0, Math.cos(fa) * (R - 0.6), fa + Math.PI);
+          for (let k = -1; k <= 1; k++) { const s2 = cf.sub(k * 0.72, 0, -Math.abs(k) * 0.16, -k * 0.38);
+            s2.box(steelDark, 0.72, 0.95, 0.55, 0, 0.475, 0); s2.ibox(ironMat, 0.74, 0.05, 0.62, 0, 0.98, 0.05, undefined, 0, 0.25);
+            s2.ibox(ironMat, 0.56, 0.36, 0.05, 0, 1.36, -0.12, undefined, 0, -0.16); s2.iget("screen", paneGeo, k ? screenMat : statusG, 0, 1.36, -0.093, 0, -0.16, 0, 0.5, 0.3, 1, undefined, false);
+            for (let i = 0; i < 6; i++) s2.iget("cyl", cylGeo, [btnG, btnA, btnW, btnG, btnR, statusA][(i + k + 1) % 6], -0.25 + i * 0.1, 1.02, 0.12, 0, 0.25, 0, 0.026, 0.02, 0.026);
+          }
+          for (const ex of [-1.0, 1.0]) { cf.iget("cyl", cylGeo, eStopBase, ex, 0.99, 0.1, 0, 0.25, 0, 0.1, 0.025, 0.1); cf.iget("cyl", cylGeo, eStopCap, ex, 1.03, 0.1, 0, 0.25, 0, 0.06, 0.05, 0.06); }
+          cf.iget("cyl", cylGeo, steelDark, 0.55, 0.32, 0.8, 0, 0, 0, 0.04, 0.6, 0.04); cf.iget("cyl", cylGeo, plain(0x1d1f22, 0.6), 0.55, 0.64, 0.8, 0, 0, 0, 0.22, 0.07, 0.22); // operator stool
+          if (o.operator) { const w = cf.world(0, 0, 0.62); o.op = person({ x: w.x, z: w.z, y: f2.y + 0.08, yaw: fa + f2.rot, pose: "stand", jacket: 0x15324f, pants: 0x15171a, hatKind: "helmet", hat: 0xf2f2f2, boot: 0x111111, scale: 1.0 }); }
+        }
+        return o;
+      };
+      const boardConc = (() => { const c = makeCanvas(256, 256), g2 = c.getContext("2d"); g2.fillStyle = "#a9a69e"; g2.fillRect(0, 0, 256, 256);
+        for (let y = 0; y < 256; y += 21) { g2.fillStyle = `rgba(${150 + (y % 3) * 6},${146 + (y % 5) * 3},${138},0.35)`; g2.fillRect(0, y, 256, 20); g2.fillStyle = "rgba(60,58,54,0.35)"; g2.fillRect(0, y + 20, 256, 1.5); }
+        for (let i = 0; i < 1800; i++) { g2.fillStyle = `rgba(${90 + Math.random() * 90 | 0},${88 + Math.random() * 80 | 0},${82 + Math.random() * 70 | 0},0.12)`; g2.fillRect(Math.random() * 256, Math.random() * 256, 1 + Math.random() * 3, 1 + Math.random() * 2); }
+        for (let x = 0; x < 256; x += 64) { g2.fillStyle = "rgba(50,48,44,0.5)"; g2.beginPath(); g2.arc(x + 32, 64, 2.5, 0, 7); g2.arc(x + 32, 192, 2.5, 0, 7); g2.fill(); } // form-tie holes
+        const m = new THREE.MeshStandardMaterial({ map: tex(c, true), roughness: 0.9 }); m.userData.tile = 2.5; return m; })();
+      const cribTimber = plain(0xffffff, 0.85, 0, { vertexColors: true });
+      const driveCowl = new THREE.LatheGeometry([[0, -1.05], [0.32, -0.98], [0.52, -0.78], [0.63, -0.45], [0.66, 0], [0.64, 0.5], [0.56, 0.8], [0.4, 0.95], [0, 1.0]].map(([x, y]) => new THREE.Vector2(x, y)), 32);
+      const fasMDrive = plain(0xf3f5f4, 0.3, 0.15, { envMapIntensity: 1.1 }), strMDrive = plain(0x1f4d36, 0.4, 0.15);
+      const inspGlass = new THREE.MeshStandardMaterial({ color: 0x0c1418, roughness: 0.08, metalness: 0.7, envMapIntensity: 1.6 }), louverMat = plain(0xb9c2c9, 0.3, 0.9);
+      // numbered yellow tower plates: one 8 x 8 atlas texture, each plate's UVs pick its number
+      const towerNumMat = (() => { const c = makeCanvas(512, 512), g2 = c.getContext("2d");
+        for (let n = 0; n < 64; n++) { const x = (n % 8) * 64, y = Math.floor(n / 8) * 64; g2.fillStyle = "#f5c518"; g2.fillRect(x + 1, y + 1, 62, 62); g2.strokeStyle = "#111"; g2.lineWidth = 3; g2.strokeRect(x + 4, y + 4, 56, 56);
+          g2.fillStyle = "#111"; g2.textAlign = "center"; g2.textBaseline = "middle"; g2.font = `bold ${n > 9 ? 34 : 40}px Helvetica, Arial, sans-serif`; g2.fillText(String(n), x + 32, y + 35); }
+        return new THREE.MeshStandardMaterial({ map: tex(c, true), roughness: 0.45, metalness: 0.1 }); })();
+      const towerNumGeo = (n) => { n = Math.min(63, n); const gq = new THREE.PlaneGeometry(0.46, 0.46), uv = gq.attributes.uv, cx = (n % 8) / 8, cy = 1 - (Math.floor(n / 8) + 1) / 8;
+        for (let i = 0; i < uv.count; i++) uv.setXY(i, cx + uv.getX(i) / 8, cy + uv.getY(i) / 8); return gq; };
+      // ---- deterministic carrier clock: carrier i of a lift sits at d(t + i * gap) on its loop, t = synchronized world time ----
+      const CLK = { off: 0, frozen: 0, last: performance.now(), n: 0, hum: null };
+      const clockNow = () => Date.now() / 1000 + CLK.off - CLK.frozen;
+      const dAtT = (l, t) => {
+        const T = l.Tl, tt = ((t % T) + T) % T, ta = l.tT, da = l.tD, n = ta.length;
+        if (tt >= ta[n - 1]) return da[n - 1] + (l.LOOP - da[n - 1]) * clamp((tt - ta[n - 1]) / Math.max(1e-6, T - ta[n - 1]), 0, 1);
+        let lo = 0, hi = n - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (ta[m] <= tt) lo = m; else hi = m; }
+        return da[lo] + (da[hi] - da[lo]) * clamp((tt - ta[lo]) / Math.max(1e-6, ta[hi] - ta[lo]), 0, 1);
+      };
+      const ZERO4 = new THREE.Matrix4().makeScale(0, 0, 0);
       const lifts = LIFTS.map((D, li) => {
         const A = new THREE.Vector3(D.a[0], 0, D.a[1]), B = new THREE.Vector3(D.b[0], 0, D.b[1]);
         A.y = sampleHeight(A.x, A.z); B.y = sampleHeight(B.x, B.z);
@@ -6355,7 +7032,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
         const supports = () => [{ s: 0, y: yA }, { s: TL, y: yA }, ...towers.map((t) => ({ s: t.s, y: t.gy + t.h + 0.9, t })), { s: L - TL, y: yB }, { s: L, y: yB }];
         const sagOf = (span) => span * 0.014;
         // carriers may sit low near the stations and need the full clearance only out on the line
-        const reqRope = (s) => groundAt(s) + D.hang + 0.35 + 0.9 + (D.clear - 0.9) * smoothstep(TL + 6, TL + 100, Math.min(s, L - s));
+        const reqRope = (s) => groundAt(s) + lerp(Math.min(hb - 0.15, D.hang + 1.25), D.hang + 0.35 + D.clear, smoothstep(TL + 2, TL + 70, Math.min(s, L - s))); // seats sit at knee height (0.52 m) in the stations and climb to full clearance out on the line
         for (let it = 0; it < 40; it++) {
           const sp = supports(); let moved = 0;
           for (let i = 0; i < sp.length - 1; i++) {
@@ -6373,7 +7050,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
           for (let i = 0; i < 6; i++) { /* re-satisfy clearance after trimming */ const sp2 = supports(); for (let j = 0; j < sp2.length - 1; j++) { const a2 = sp2[j], b2 = sp2[j + 1], span = b2.s - a2.s; if (span < 1) continue; let worst = 0; for (let s = a2.s + 2; s < b2.s - 1; s += 3) { const uu = (s - a2.s) / span, ry = lerp(a2.y, b2.y, uu) - 4 * sagOf(span) * uu * (1 - uu); worst = Math.max(worst, reqRope(s) - ry); } if (worst > 0.02) { if (a2.t) a2.t.h = Math.min(34, a2.t.h + worst * 0.7 + 0.02); if (b2.t) b2.t.h = Math.min(34, b2.t.h + worst * 0.7 + 0.02); } } }
         }
         const SP = supports();
-        const ropeY = (s) => { for (let i = 0; i < SP.length - 1; i++) { const a = SP[i], b = SP[i + 1]; if (s <= b.s) { const span = b.s - a.s, uu = span > 0 ? (s - a.s) / span : 0; return lerp(a.y, b.y, uu) - 4 * sagOf(span) * uu * (1 - uu); } } return yB; };
+        const ropeY = (s) => { for (let i = 0; i < SP.length - 1; i++) { const a = SP[i], b = SP[i + 1]; if (s <= b.s) { const span = b.s - a.s, uu = span > 0 ? (s - a.s) / span : 0; return lerp(a.y, b.y, uu) - (a.s === 0 || b.s === L ? 0 : 4 * sagOf(span) * uu * (1 - uu)); } } return yB; }; // detached carriers run level on the station rails (no sag inside the terminals)
         // ---- the closed loop the carriers travel: up line (+lat), around the top bullwheel, down line, around the bottom ----
         const C = Math.PI * g, LOOP = 2 * L + 2 * C;
         const path = (d, out) => {
@@ -6388,55 +7065,62 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
         const tbl = []; let T = 0; const tmp = { p: new THREE.Vector3() };
         for (let d = 0; d < LOOP; d += 0.5) { tbl.push([d, T]); T += 0.5 / speedAt(path(d, tmp).dist); }
         const N = Math.max(8, Math.round(T / D.gap)), carriers = [];
-        for (let i = 0; i < N; i++) { const tt = (i / N) * T; let j = 0; while (j < tbl.length - 1 && tbl[j + 1][1] < tt) j++; carriers.push({ d: tbl[j][0], v: D.v, pitch: 0, pw: 0, roll: 0, rw: 0, bubble: 0, col: i, lastS: -1 }); }
+        for (let i = 0; i < N; i++) { const tt = (i / N) * T; let j = 0; while (j < tbl.length - 1 && tbl[j + 1][1] < tt) j++; carriers.push({ d: tbl[j][0], v: D.v, pitch: 0, pw: 0, roll: 0, rw: 0, bubble: 0, col: i, idx: i, lastS: -1, rack: 0 }); }
         const loadD = TL * 0.42, unloadD = L - TL * 0.5;
-        const lift = { D, li, A, B, u, lat, g, L, TL, hb, yA, yB, towers, ropeY, path, speedAt, LOOP, carriers, loadD, unloadD, yawUp, gapT: T / N, phase: 0, wheels: [], tires: [], gates: [], bull: [], hum: [] };
+        const lift = { D, li, A, B, u, lat, g, L, TL, hb, yA, yB, towers, ropeY, path, speedAt, LOOP, carriers, loadD, unloadD, yawUp, gapT: T / N, phase: 0, wheels: [], tires: [], gates: [], bull: [], hum: [], Tl: T, tT: Float64Array.from(tbl, (q) => q[1]), tD: Float64Array.from(tbl, (q) => q[0]) };
         lift.loadPt = path(loadD, { p: new THREE.Vector3() }).p.clone(); lift.loadPt.y = A.y;
         // ---------- static kit: towers ----------
         towers.forEach((t, k) => {
           const c = new THREE.Vector3(A.x + u.x * t.s, t.gy, A.z + u.z * t.s), f = frame(c.x, t.gy, c.z, yawUp), h = t.h;
-          f.box(concreteMat, 3.4, 3.2, 3.4, 0, -1.1, 0); f.geo(concreteMat, new THREE.CylinderGeometry(1.15, 1.9, 0.5, 4).rotateY(Math.PI / 4), 0, 0.6, 0);
-          const b0 = 1.25, b1 = 0.42, P = (sx, sz, y) => { const w = lerp(b0, b1, y / h); return [sx * w, y, sz * w]; };
-          for (const sx of [-1, 1]) for (const sz of [-1, 1]) beam(f, galvMat, P(sx, sz, 0.85), P(sx, sz, h), 0.16);
-          const rings = Math.max(3, Math.round(h / 2.6));
-          for (let r = 0; r <= rings; r++) {
-            const y = 0.85 + ((h - 0.85) * r) / rings, y2 = 0.85 + ((h - 0.85) * (r + 1)) / rings;
-            for (const [a, b] of [[[-1, -1], [1, -1]], [[1, -1], [1, 1]], [[1, 1], [-1, 1]], [[-1, 1], [-1, -1]]]) {
-              beam(f, galvMat, P(a[0], a[1], y), P(b[0], b[1], y), 0.08);
-              if (r < rings) { beam(f, galvMat, P(a[0], a[1], y), P(b[0], b[1], y2), 0.06); beam(f, galvMat, P(b[0], b[1], y), P(a[0], a[1], y2), 0.06); }
-            }
+          // ---- Doppelmayr-style tubular tower: beveled octagonal concrete footer, tapered 0.45 m tubular steel column, curved cross-arm yoke ----
+          f.box(concreteMat, 2.8, 2.6, 2.8, 0, -1.55, 0);                                                    // buried footing block
+          f.geo(concreteMat, new THREE.CylinderGeometry(0.95, 1.3, 1.0, 8).rotateY(Math.PI / 8), 0, 0.0, 0);  // beveled octagonal pier, 0.5 m proud of the snow
+          f.geo(steelDark, new THREE.CylinderGeometry(0.6, 0.62, 0.06, 24), 0, 0.53, 0);                     // base plate
+          for (let k2 = 0; k2 < 8; k2++) { const a2 = (k2 / 8) * Math.PI * 2 + 0.39; f.iget("cyl", cylGeo, steelDark, Math.cos(a2) * 0.5, 0.6, Math.sin(a2) * 0.5, 0, 0, 0, 0.035, 0.1, 0.035); } // anchor bolts
+          const colR = (y) => lerp(0.31, 0.225, clamp(y / h, 0, 1));                                         // 0.62 m at the base, 0.45 m at the head
+          f.geo(galvMat, new THREE.CylinderGeometry(0.225, 0.31, h - 0.55, 28), 0, (h + 0.55) / 2, 0);
+          for (let y = 0.55 + 5.5; y < h - 1.2; y += 5.5) f.geo(galvMat, new THREE.TorusGeometry(colR(y) + 0.02, 0.035, 6, 24).rotateX(Math.PI / 2), 0, y, 0); // bolted splice flanges
+          // maintenance ladder with safety-cage hoops on the downhill face
+          { const lz = (y) => -(colR(y) + 0.32);
+            for (const sx of [-0.2, 0.2]) beam(f, galvMat, [sx, 1.0, lz(1.0)], [sx, h - 0.3, lz(h - 0.3)], 0.045);
+            for (let y = 1.2; y < h - 0.4; y += 0.3) f.ibox(galvMat, 0.42, 0.028, 0.028, 0, y, lz(y));
+            for (let y = 1.6; y < h - 0.8; y += 2.2) f.ibox(galvMat, 0.05, 0.05, 0.36, 0, y, lz(y) * 0.6); // stand-off brackets
+            for (let y = 2.6; y < h - 0.6; y += 0.9) f.geo(galvMat, new THREE.TorusGeometry(0.36, 0.016, 4, 16, Math.PI).rotateX(Math.PI / 2).rotateY(Math.PI), 0, y, lz(y));
           }
-          for (let y = 1.2; y < h - 0.4; y += 0.32) f.ibox(galvMat, 0.44, 0.03, 0.03, 0, y, -lerp(b0, b1, y / h) - 0.18); // ladder rungs
-          for (const sx of [-0.22, 0.22]) beam(f, galvMat, [sx, 1.0, -b0 - 0.18], [sx, h - 0.3, -b1 - 0.18], 0.04);
-          // crossarm, catwalk grating + handrails
+          // curved cross-arm yoke (arched box-section tube) with sculpted gussets down to the column head
           const ca = g + 1.1;
-          f.box(galvMat, ca * 2, 0.34, 0.34, 0, h, 0);
-          f.box(steelDark, ca * 2, 0.04, 0.7, 0, h - 0.19, 0.55);
+          kitAdd(galvMat, tubeAlong([[-ca, h + 0.02, 0], [-ca * 0.55, h + 0.24, 0], [0, h + 0.36, 0], [ca * 0.55, h + 0.24, 0], [ca, h + 0.02, 0]], 0.17, 32), f.L(0, 0, 0));
+          for (const sx of [-1, 1]) kitAdd(galvMat, tubeAlong([[0, h - 1.7, 0], [sx * ca * 0.22, h - 0.6, 0], [sx * ca * 0.6, h + 0.18, 0]], 0.1, 16), f.L(0, 0, 0));
+          f.geo(galvMat, new THREE.SphereGeometry(0.3, 18, 10), 0, h + 0.3, 0, 0, 0, 0, 1, 0.7, 1);
+          f.box(steelDark, ca * 2, 0.04, 0.7, 0, h - 0.19, 0.55); // catwalk grating + handrails
           for (const rz of [0.9]) { f.box(galvMat, ca * 2, 0.04, 0.04, 0, h + 0.85, rz); f.box(galvMat, ca * 2, 0.04, 0.04, 0, h + 0.45, rz); for (let x = -ca; x <= ca + 0.01; x += ca / 3) f.box(galvMat, 0.04, 1.05, 0.04, x, h + 0.33, rz); }
-          // hazard padding wrapped round the base
-          f.geo(hazardMat, new THREE.CylinderGeometry(1.25, 1.45, 2.3, 20, 1, true), 0, 2.0, 0);
-          f.geo(yellowMat, new THREE.TorusGeometry(1.35, 0.08, 6, 20).rotateX(Math.PI / 2), 0, 3.15, 0);
-          addObstacle({ x: c.x, z: c.z, y: t.gy, h: 3.2, r: 1.55 });
+          // hazard padding wrapped round the column base + numbered yellow tower signs (front and back)
+          f.geo(hazardMat, new THREE.CylinderGeometry(0.52, 0.56, 2.3, 24, 1, true), 0, 1.75, 0);
+          f.geo(yellowMat, new THREE.TorusGeometry(0.56, 0.06, 6, 24).rotateX(Math.PI / 2), 0, 2.9, 0);
+          for (const fz of [-1, 1]) { const gN = towerNumGeo(k + 1); kitAdd(towerNumMat, gN, f.L(0, 3.55, fz * (colR(3.55) + 0.03), fz < 0 ? Math.PI : 0)); f.box(steelDark, 0.06, 0.06, 0.1, 0, 3.55, fz * (colR(3.55) - 0.02)); }
+          addObstacle({ x: c.x, z: c.z, y: t.gy, h: 3.2, r: 0.75 });
+          t.osc = [0, 0]; t.ow = [0, 0];
           // sheave trains: a rocker beam with two 4-wheel bogies under each rope
           const ry = t.gy + h + 0.9;
           for (const sd of [1, -1]) { // +1 = up line side (world +lat). In this frame local x = -lat
             const lx = -sd * g;
             f.box(steelDark, 0.16, 0.7, 0.16, lx, h + 0.18, 0);
             f.box(steelDark, 0.12, 0.16, 2.7, lx + 0.14, h + 0.55, 0); f.box(steelDark, 0.12, 0.16, 2.7, lx - 0.14, h + 0.55, 0);
-            for (let w = 0; w < 8; w++) { const lz = -1.05 + w * 0.3; const wp = f.world(lx, h + 0.66, lz); lift.wheels.push({ x: wp.x, y: wp.y, z: wp.z, yaw: yawUp, sd }); }
+            const rc0 = f.world(lx, h + 0.66, 0);
+            for (let w = 0; w < 8; w++) { const lz = -1.05 + w * 0.3; const wp = f.world(lx, h + 0.66, lz); lift.wheels.push({ x: wp.x, y: wp.y, z: wp.z, yaw: yawUp, sd, tw: t, si: sd > 0 ? 0 : 1, cx: rc0.x, cy: rc0.y, cz: rc0.z, ux: u.x, uz: u.z, lz }); }
           }
           t.ry = ry;
         });
         // ---------- BASE TERMINAL LOADING PLAZA: corral lanes, RFID gates, auto loading gates, conveyor carpet, load deck, liftie hut ----------
         const plaza = (f) => {
-          const XL = -g, lz = TL * 0.42, rot = f.rot, LW = 3.6, LN = [XL - LW, XL, XL + LW], DX = [XL - 1.5 * LW, XL - 0.5 * LW, XL + 0.5 * LW, XL + 1.5 * LW]; // wide 3.6 m ski-through lanes
+          const XL = -g, lz = TL * 0.42, rot = f.rot, LW = 4.5, ks = LW / 3.6, LN = [XL - LW, XL, XL + LW], DX = [XL - 1.5 * LW, XL - 0.5 * LW, XL + 0.5 * LW, XL + 1.5 * LW]; // wide 4.5 m straight-through lanes
           const zG = -13.5, zL = -6.4, zA = -35.4, slotZ = (i) => zG - 1.7 - 1.3 * i;
           const W = (lx, lz2, ly = 0) => f.world(lx, ly, lz2);
-          const pz = { rfid: [], lgates: [], carpet: null, lanes: [[], [], []], f, XL, lz, LN, zG, zL, zA, slotZ, W, tw: 10.6, assigned: new Set(), hidden: [[], [], []] };
+          const pz = { rfid: [], lgates: [], carpet: null, lanes: [[], [], []], f, XL, lz, LN, zG, zL, zA, slotZ, W, tw: 3 * LW - 0.2, assigned: new Set(), hidden: [[], [], []] };
           lift.plaza = pz;
           const planeAt = (mat, w, d, lx, lz2, ly, ryExtra = 0, flat = true) => { const geo = new THREE.PlaneGeometry(w, d); if (flat) geo.rotateX(-Math.PI / 2); const m = new THREE.Mesh(geo, mat); m.position.copy(W(lx, lz2, ly)); m.rotation.y = rot + ryExtra; m.receiveShadow = true; scene.add(m); return m; };
           // ---- rubber mats + corral floor
-          f.box(matGrey, 12.4, 0.03, 3.4, XL, 0.012, zG);
+          f.box(matGrey, 12.4 * ks, 0.03, 3.4, XL, 0.012, zG);
           f.box(matGrey, 9.2, 0.03, 2.6, XL, 0.012, zL - 1.2);
           // ---- rope-and-post queuing lanes (colour-coded) ----
           const ropeMats = [ropeBlue, ropeGreen, ropeRed, ropeRed];
@@ -6448,7 +7132,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
           { const o0 = W(0, 0, 0), ex = W(1, 0, 0), ez = W(0, 0, 1); const exx = ex.x - o0.x, exz = ex.z - o0.z, ezx = ez.x - o0.x, ezz = ez.z - o0.z; pz.toLocal = (wx, wz) => { const dx = wx - o0.x, dz = wz - o0.z; return { x: dx * exx + dz * exz, z: dx * ezx + dz * ezz }; }; }
           const hProbe = (lx, lz2) => { const w = W(lx, 0, lz2); return sampleHeight(w.x, w.z); };
           const flank = hProbe(XL + 30, zA + 6) - hProbe(XL - 30, zA + 6); // terrain tilt across the plaza: a ridge / cliff on one side
-          const lMode = Math.abs(flank) > 6.5, es = flank > 0 ? 1 : -1; // entry chute opens toward the higher (run) side; the drop-off / bank side gets the wall
+          const LEGACY_L_QUEUE = false, lMode = LEGACY_L_QUEUE && Math.abs(flank) > 6.5, es = flank > 0 ? 1 : -1; // the old L-turn bay (cross walls) is retired: every queue is a straight-through funnel on a leveled plaza
           pz.mode = lMode ? "L" : "straight"; pz.flank = flank;
           const cap0 = [capOrange, capBlue];
           const fenceRun = (x0, z0, x1, z1, outer) => { // a straight run of mesh fence with top / bottom rails, posts every 2 m and colliders
@@ -6468,7 +7152,8 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
           if (!lMode) {
             const zFrom = zA + 0.8;
             [0, 1, 2, 3].forEach((j) => fenceRun(xe(j), zFrom, xe(j), zTo, j === 0 || j === 3));
-            [0, 1, 2].forEach((k) => kitAdd(snowTrackMat, ribbonGeo([[laneX(k), zFrom - 2], [laneX(k), zG + 1.4]], 3.0, 0.05, 3.2), f.L(0, 0, 0)));
+            for (const sx of [-1, 1]) fenceRun(XL + sx * W4, zFrom, XL + sx * (W4 + 5.5), zFrom - 12, true); // flared funnel wings: mouth opens to ~24 m facing the incoming run, no cross fence
+            [0, 1, 2].forEach((k) => kitAdd(snowTrackMat, ribbonGeo([[laneX(k), zFrom - 2], [laneX(k), zG + 1.4]], 3.0 * ks, 0.05, 3.2), f.L(0, 0, 0)));
           } else {
             const zBack = zA - 2 * W4 - 0.6, xc = XL - es * W4, xo = XL + es * W4, chute = 10; // closed side (cliff / bank), open entry side
             fenceRun(xc, zBack, xc, zTo, true);                          // closed-side wall running the full length
@@ -6482,7 +7167,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
           }
           // funnel from the RFID row to the loading-gate posts (angled mesh panels)
           for (const sx of [-1, 1]) {
-            const x0 = XL + sx * W4, x1 = XL + sx * 1.95, zf = [zG + 0.9, zG + 2.8, zG + 4.9, zL - 0.2], xf = [x0, x0 - sx * 1.0, x0 - sx * 2.4, x1], fp = zf.map((z, k) => [xf[k], z]);
+            const x0 = XL + sx * W4, x1 = XL + sx * 1.95, zf = [zG + 0.9, zG + 2.8, zG + 4.9, zL - 0.2], dxf = W4 - 1.95, xf = [x0, x0 - sx * 0.29 * dxf, x0 - sx * 0.70 * dxf, x1], fp = zf.map((z, k) => [xf[k], z]);
             kitAdd(sx < 0 ? fenceOrange : fenceBlue, fenceGeo(fp, 0.16, 1.08), f.L(0, 0, 0)); kitAdd(sx < 0 ? capOrange : capBlue, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(fp.map((q) => new THREE.Vector3(q[0], 1.1, q[1]))), 12, 0.026, 6), f.L(0, 0, 0));
             fp.forEach((q) => { f.iget("cyl", cylGeo, steelDark, q[0], 0.58, q[1], 0, 0, 0, 0.034, 1.16, 0.034); f.iget("sphere", sphereGeo, sx < 0 ? capOrange : capBlue, q[0], 1.18, q[1], 0, 0, 0, 0.06, 0.06, 0.06); });
             f.collider(x0 - sx * 1.2, zG + 3.4, 0.1, 2.6, 0, 1.0);
@@ -6490,23 +7175,23 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
           // ---- timber-and-steel arch signs over each lane: SINGLES / DOUBLES / QUAD / GONDOLA ----
           const laneNames = ["SINGLES", "DOUBLES", "QUAD / GONDOLA"], laneBg = ["#2468b4", "#2a8a4a", "#c23a2e"], laneIcons = [1, 2, 4];
           LN.forEach((c, k) => {
-            const xa = c - 1.68, xb = c + 1.68, tint = 0x9a7650;
+            const xa = c - 1.68 * ks, xb = c + 1.68 * ks, tint = 0x9a7650;
             for (const x of [xa, xb]) { f.box(timberMat, 0.18, 3.25, 0.18, x, 1.62, zA, 0, 0, 0, tint); f.box(arch1, 0.26, 0.12, 0.26, x, 0.06, zA); f.collider(x, zA, 0.12, 0.12, 0, 3.3); }
-            f.box(timberMat, 3.5, 0.2, 0.2, c, 3.0, zA, 0, 0, 0, tint);
+            f.box(timberMat, 3.5 * ks, 0.2, 0.2, c, 3.0, zA, 0, 0, 0, tint);
             // steel arch + king posts
-            const pts = []; for (let i = 0; i <= 12; i++) { const a = (i / 12) * Math.PI; pts.push(new THREE.Vector3(c - Math.cos(a) * 1.76, 3.1 + Math.sin(a) * 0.82, zA)); }
+            const pts = []; for (let i = 0; i <= 12; i++) { const a = (i / 12) * Math.PI; pts.push(new THREE.Vector3(c - Math.cos(a) * 1.76 * ks, 3.1 + Math.sin(a) * 0.82, zA)); }
             kitAdd(arch1, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 0.032, 6), f.L(0, 0, 0));
-            for (const dx of [-0.9, 0.9]) f.box(arch1, 0.04, 0.55, 0.04, c + dx, 3.3, zA);
-            f.box(timberMat, 3.2, 0.8, 0.08, c, 3.66, zA, 0, 0, 0, 0x4a3426);
+            for (const dx of [-0.9 * ks, 0.9 * ks]) f.box(arch1, 0.04, 0.55, 0.04, c + dx, 3.3, zA);
+            f.box(timberMat, 3.2 * ks, 0.8, 0.08, c, 3.66, zA, 0, 0, 0, 0x4a3426);
             const lm = laneSign(laneNames[k], laneBg[k], laneIcons[k]);
-            for (const sg2 of [-1, 1]) planeAt(lm, 3.0, 0.75, c, zA + sg2 * 0.045, 3.66, sg2 < 0 ? Math.PI : 0, false);
+            for (const sg2 of [-1, 1]) planeAt(lm, 3.0 * ks, 0.75, c, zA + sg2 * 0.045, 3.66, sg2 < 0 ? Math.PI : 0, false);
           });
           // ---- RFID ticket scanner gates ----
           const screens = [];
-          const arm = (px, dir, lane) => { // clear plastic paddle on a pivot beside the pedestal; swings along the lane when open
+          const PL = 1.5 * ks, arm = (px, dir, lane) => { // clear plastic paddle on a pivot beside the pedestal; swings along the lane when open
             const pv = new THREE.Group(); pv.position.copy(W(px + dir * 0.15, 0.8, zG)); pv.rotation.y = rot; scene.add(pv);
-            const pl = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.4, 0.014), plasticM); pl.position.set(dir * 0.77, 0, 0); pv.add(pl);
-            const ed = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.035, 0.03), plasticEdge); ed.position.set(dir * 0.77, -0.2, 0); pv.add(ed);
+            const pl = new THREE.Mesh(new THREE.BoxGeometry(PL, 0.4, 0.014), plasticM); pl.position.set(dir * (PL / 2 + 0.02), 0, 0); pv.add(pl);
+            const ed = new THREE.Mesh(new THREE.BoxGeometry(PL, 0.035, 0.03), plasticEdge); ed.position.set(dir * (PL / 2 + 0.02), -0.2, 0); pv.add(ed);
             return { pv, dir, lane };
           };
           const rfCells = [[], [], []], leds = [];
@@ -6535,38 +7220,61 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
             const flag = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.28, 0.02), plain(0xc2362a, 0.7)); flag.position.set(-sx * 0.5, 0.88, 0); gm.add(flag);
             pz.lgates.push({ gm, sx, bc, open: 0 });
           }
-          // ---- moving rubber conveyor carpet + load deck ----
-          const cLen = 11.0, cz0 = zL + 0.6, cp = mkCarpet(); cp.m.repeat.set(1, cLen / 0.8); cp.b.repeat.set(1, cLen / 0.8); pz.carpet = cp;
-          planeAt(cp.mat, 2.7, cLen, XL, cz0 + cLen / 2, 0.075, 0);
-          f.box(rubberBlk, 0.14, 0.12, cLen, XL - 1.46, 0.08, cz0 + cLen / 2); f.box(rubberBlk, 0.14, 0.12, cLen, XL + 1.46, 0.08, cz0 + cLen / 2);
-          f.box(matGrey, 3.3, 0.06, cLen + 0.2, XL, 0.03, cz0 + cLen / 2);
-          const dz0 = lz - 3.6, dz1 = lz + 3.3, dzc = (dz0 + dz1) / 2;
-          f.box(plankMat, 4.6, 0.1, dz1 - dz0, XL, 0.07, dzc, 0, 0, 0, 0xb09070);
-          for (const sx of [-1, 1]) f.box(rubberBlk, 0.18, 0.17, dz1 - dz0, XL + sx * 2.4, 0.11, dzc);
-          f.box(rubberBlk, 4.98, 0.17, 0.18, XL, 0.11, dz1 + 0.05);
-          planeAt(paintBlock("WAIT HERE", "#a8252a", "arrows"), 3.7, 1.55, XL, lz - 2.75, 0.126, Math.PI);
-          planeAt(paintBlock("LOAD HERE", "#1f8a3e", "stop"), 3.7, 2.2, XL, lz - 0.1, 0.126, Math.PI);
+          if (D.kind !== "gondola") {
+            // ---- moving rubber conveyor carpet + load deck ----
+            const cLen = 11.0, cz0 = zL + 0.6, cp = mkCarpet(); cp.m.repeat.set(1, cLen / 0.8); cp.b.repeat.set(1, cLen / 0.8); pz.carpet = cp; pz.cz0 = cz0; pz.cz1 = cz0 + cLen; // hydraulic loading carpet: 1.8 m/s
+            planeAt(cp.mat, 2.7, cLen, XL, cz0 + cLen / 2, 0.075, 0);
+            f.box(rubberBlk, 0.14, 0.12, cLen, XL - 1.46, 0.08, cz0 + cLen / 2); f.box(rubberBlk, 0.14, 0.12, cLen, XL + 1.46, 0.08, cz0 + cLen / 2);
+            f.box(matGrey, 3.3, 0.06, cLen + 0.2, XL, 0.03, cz0 + cLen / 2);
+            const dz0 = lz - 3.6, dz1 = lz + 3.3, dzc = (dz0 + dz1) / 2;
+            f.box(plankMat, 4.6, 0.1, dz1 - dz0, XL, 0.07, dzc, 0, 0, 0, 0xb09070);
+            for (const sx of [-1, 1]) f.box(rubberBlk, 0.18, 0.17, dz1 - dz0, XL + sx * 2.4, 0.11, dzc);
+            f.box(rubberBlk, 4.98, 0.17, 0.18, XL, 0.11, dz1 + 0.05);
+            planeAt(paintBlock("WAIT HERE", "#a8252a", "arrows"), 3.7, 1.55, XL, lz - 2.75, 0.126, Math.PI);
+            planeAt(paintBlock("LOAD HERE", "#1f8a3e", "stop"), 3.7, 2.2, XL, lz - 0.1, 0.126, Math.PI);
+            // ---- Doppelmayr / Leitner LED sequence light bar on its post at the head of the carpet: RED WAIT HERE -> AMBER READY -> GREEN ADVANCE, timed to the next chair ----
+            const lb = f.sub(XL + 1.85, 0, cz0 + cLen - 0.4, 0);
+            lb.box(steelDark, 0.1, 1.75, 0.1, 0, 0.875, 0); lb.collider(0, 0, 0.08, 0.08, 0, 1.8);
+            lb.geo(steelDark, rbox(0.22, 0.86, 0.16, 0.04), 0, 1.55, 0); lb.geo(pedCap, rbox(0.62, 0.2, 0.06, 0.03), 0, 2.08, -0.02);
+            const lamps = [], LMAT = [[0xff2a1a, 0x3a0a06], [0xffb020, 0x3a2606], [0x2aff5a, 0x06300f]].map(([on, off]) => [plain(on, 0.3, 0, glow(on, 3.2)), plain(off, 0.4)]);
+            for (let k = 0; k < 3; k++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.075, 16, 10), LMAT[k][1]); m.position.copy(lb.world(0, 1.82 - k * 0.27, -0.085)); scene.add(m); lamps.push(m); lb.geo(steelDark, new THREE.CylinderGeometry(0.1, 0.1, 0.06, 16, 1, true, 0, Math.PI).rotateX(Math.PI / 2), 0, 1.86 - k * 0.27, -0.1); }
+            const lbTxt = ["WAIT HERE", "READY", "ADVANCE"].map((t2, k) => cvMat(256, 80, (g2, w2, h2) => { g2.fillStyle = "#050607"; g2.fillRect(0, 0, w2, h2); g2.fillStyle = ["#ff4a3a", "#ffc040", "#4aff7a"][k]; g2.textAlign = "center"; g2.textBaseline = "middle"; fitText(g2, t2, w2 - 20, 52); g2.fillText(t2, w2 / 2, h2 / 2 + 2); }, { emissive: new THREE.Color(0xffffff), emissiveIntensity: 1.1 }));
+            lbTxt.forEach((m) => (m.emissiveMap = m.map));
+            const lbScr = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.17), lbTxt[0]); lbScr.position.copy(lb.world(0, 2.08, -0.055)); lbScr.rotation.y = rot + Math.PI; scene.add(lbScr);
+            pz.lightBar = { lamps, LMAT, lbTxt, lbScr, st: -1 };
+          } else {
+            // ---- gondola: flush rubber-matted level boarding platform beside the slow-moving cabins (cabin floor at platform height: zero step) ----
+            const PH = 0.22, pz0 = lz - 9, pz1 = lz + 7, xo0 = XL - 1.12, xo1 = XL - 4.6;
+            pz.plat = { PH, pz0, pz1, xo0, xo1 };
+            f.box(rubberBlk, xo0 - xo1, PH, pz1 - pz0, (xo0 + xo1) / 2, PH / 2, (pz0 + pz1) / 2);
+            f.box(matGrey, xo0 - xo1 - 0.1, 0.012, pz1 - pz0 - 0.1, (xo0 + xo1) / 2, PH + 0.006, (pz0 + pz1) / 2);
+            for (let z = pz0 + 0.4; z < pz1; z += 0.5) f.ibox(rubberBlk, xo0 - xo1 - 0.2, 0.01, 0.06, (xo0 + xo1) / 2, PH + 0.017, z); // ribbed mat
+            f.ibox(paintMat, 0.12, 0.012, pz1 - pz0, xo0 - 0.1, PH + 0.013, (pz0 + pz1) / 2, 0xffd400); // yellow safety edge
+            f.collider((xo0 + xo1) / 2, (pz0 + pz1) / 2, (xo0 - xo1) / 2, (pz1 - pz0) / 2, -1, PH); // walkable
+            f.box(rubberBlk, 0.9, PH, pz1 - pz0, XL + 1.6, PH / 2, (pz0 + pz1) / 2); f.collider(XL + 1.6, (pz0 + pz1) / 2, 0.45, (pz1 - pz0) / 2, -1, PH); // inboard curb
+            for (let z = pz0 + 1; z < pz1; z += 2) { f.iget("cyl", cylGeo, steelDark, xo1 + 0.1, 0.55 + PH, z, 0, 0, 0, 0.03, 1.1, 0.03); } // outer handrail
+            kitAdd(capBlue, new THREE.CylinderGeometry(0.03, 0.03, pz1 - pz0 - 2, 8).rotateX(Math.PI / 2), f.L(xo1 + 0.1, 1.1 + PH, (pz0 + pz1) / 2));
+            planeAt(paintBlock("BOARD HERE", "#1f8a3e", "arrows"), 2.6, 1.3, (xo0 + xo1) / 2, lz - 0.5, PH + 0.02, Math.PI);
+            planeAt(paintBlock("WATCH THE GAP", "#a8252a"), 2.6, 1.0, (xo0 + xo1) / 2, pz0 + 1.2, PH + 0.02, Math.PI);
+          }
           // ---- overhead sign boards: TIPS UP / LOWER RESTRAINT BAR ----
-          const sgz = lz - 3.9;
+          const sgz = lz - 3.9, sH = Math.min(3.9, hb - 0.78); // posts stop under the terminal cowling
           for (const sx of [-1, 1]) {
             const px = XL + sx * 2.85;
-            f.box(steelDark, 0.14, 3.9, 0.14, px, 1.95, sgz); f.collider(px, sgz, 0.1, 0.1, 0, 3.9);
-            f.box(steelDark, 1.35, 0.08, 0.08, XL + sx * 2.15, 3.75, sgz);
-            f.box(steelDark, 0.05, 0.5, 0.05, XL + sx * 1.55, 3.5, sgz); f.box(steelDark, 0.05, 0.5, 0.05, XL + sx * 2.75, 3.5, sgz);
+            f.box(steelDark, 0.14, sH, 0.14, px, sH / 2, sgz); f.collider(px, sgz, 0.1, 0.1, 0, sH);
+            f.box(steelDark, 1.35, 0.08, 0.08, XL + sx * 2.15, sH - 0.15, sgz);
+            f.box(steelDark, 0.05, 0.5, 0.05, XL + sx * 1.55, sH - 0.4, sgz); f.box(steelDark, 0.05, 0.5, 0.05, XL + sx * 2.75, sH - 0.4, sgz);
           }
-          const sm1 = warnSign("TIPS UP", "", "up"), sm2 = D.kind === "gondola" ? warnSign("SKIS IN RACK", "PACKS OFF", "") : warnSign("LOWER", "RESTRAINT BAR", "");
-          for (const [mm, sx] of [[sm1, -1], [sm2, 1]]) for (const o2 of [0, Math.PI]) planeAt(mm, 1.34, 0.67, XL + sx * 2.15, sgz + (o2 ? -0.05 : 0.05), 3.16, o2, false);
-          for (const sx of [-1, 1]) f.box(timberMat, 1.4, 0.74, 0.07, XL + sx * 2.15, 3.16, sgz, 0, 0, 0, 0x4a3426);
+          const sm1 = D.kind === "gondola" ? warnSign("SKIS & BOARDS", "IN EXTERIOR RACKS", "") : warnSign("TIPS UP", "", "up"), sm2 = D.kind === "gondola" ? warnSign("WATCH YOUR STEP", "PACKS OFF", "") : warnSign("LOWER", "RESTRAINT BAR", "");
+          for (const [mm, sx] of [[sm1, -1], [sm2, 1]]) for (const o2 of [0, Math.PI]) planeAt(mm, 1.34, 0.67, XL + sx * 2.15, sgz + (o2 ? -0.05 : 0.05), sH - 0.74, o2, false);
+          for (const sx of [-1, 1]) f.box(timberMat, 1.4, 0.74, 0.07, XL + sx * 2.15, sH - 0.74, sgz, 0, 0, 0, 0x4a3426);
+          { // Wasatch reminder plaques under the middle lane arch: REMOVE POLE STRAPS (+ TIPS UP for the chairs at the corral mouth)
+            const ps = warnSign("REMOVE", "POLE STRAPS", ""), pk = D.kind === "gondola" ? warnSign("SKIS & BOARDS", "IN EXTERIOR RACKS", "") : warnSign("TIPS UP", "", "up");
+            for (const [mm, dx] of [[ps, -0.82], [pk, 0.82]]) { for (const o2 of [0, Math.PI]) planeAt(mm, 1.5, 0.75, XL + dx, zA + (o2 ? -0.13 : 0.13), 2.58, o2, false); f.box(timberMat, 1.56, 0.8, 0.18, XL + dx, 2.58, zA, 0, 0, 0, 0x4a3426); f.box(steelDark, 0.04, 0.12, 0.04, XL + dx, 2.95, zA); }
+          }
           // ---- heated glass-walled lift operator shack (liftie hut) ----
-          const hx = XL - 6.5, hz = lz + 1.6, hf = f.sub(hx, 0, hz, 0);
-          const gw = { outMat: timberMat, outTint: 0x6a4a34, baseMat: stoneMat, baseH: 0.55, t: 0.2 }, gcol = (c, w) => ({ c, w, holes: [{ s: 0.45, t: 2.35 }] });
-          sWall(hf, "z", 1.95, -1.95, 1.95, 2.7, [gcol(-1.1, 1.3), gcol(0, 0.9), gcol(1.1, 1.3)], { ...gw, n: -1 });
-          sWall(hf, "z", -1.95, -1.95, 1.95, 2.7, [gcol(0, 2.6)], { ...gw, n: 1 });
-          sWall(hf, "x", 1.95, -1.95, 1.95, 2.7, [gcol(0, 2.9)], { ...gw, n: -1 });
-          sWall(hf, "x", -1.95, -1.95, 1.95, 2.7, [{ c: -1.15, w: 0.95, holes: [{ s: 0, t: 2.15, door: true }] }], { ...gw, n: 1 });
-          hf.box(seamMat, 4.5, 0.14, 4.5, 0, 2.77, 0); hf.box(roofSnowMat, 4.3, 0.16, 4.3, 0, 2.93, 0);
-          hf.box(plankMat, 3.8, 0.04, 3.8, 0, 0.04, 0);
-          for (const sx of [-1, 1]) for (let q = 0; q < 6; q++) hf.iget("icicle", icicleGeo, iceMat, sx * 2.2, 2.7, -1.8 + q * 0.7, 0, 0, 0, 0.6, 0.3 + Math.random() * 0.7, 0.6, undefined, false);
+          const hx = XL - (D.kind === "gondola" ? 8.6 : 8.0), hz = lz + 1.6, hf = f.sub(hx, 0, hz, 0); // clear of the lowered terminal cowling
+          glassHouse(hf, 2.4, { H: 2.75, door: Math.PI * 0.73 }); // rounded panoramic glass liftie house (the console below faces the load deck)
           // console + monitors + glowing buttons + e-stops against the back wall, facing the deck windows
           const con = hf.sub(-1.5, 0, 0, Math.PI / 2);
           con.box(steelDark, 3.0, 0.95, 0.7, 0, 0.475, 0); con.ibox(ironMat, 3.0, 0.05, 0.78, 0, 0.99, 0.1, undefined, 0, 0.28);
@@ -6579,9 +7287,10 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
           addSpot(hf, 0, 2.3, 0, 10, 8, 0);
           { const lamp = plain(0xfff2d0, 0.3, 0, glow(0xfff0c8, 2.2)); hf.iget("sphere", sphereGeo, lamp, 0, 2.62, 0, 0, 0, 0, 0.12, 0.05, 0.12); }
           // outside: trail-status whiteboard, thermometer, loudspeaker horn, "Lift Ops" board, exhaust flue
-          planeAt(trailBoard, 1.3, 0.82, hx + 0.35, hz - 2.115, 1.65, Math.PI, false); hf.box(darkWoodMat, 1.42, 0.94, 0.05, 0.35, 1.65, -2.08);
-          planeAt(thermoMat, 0.26, 0.78, hx + 1.5, hz - 2.115, 1.55, Math.PI, false); hf.box(darkWoodMat, 0.34, 0.86, 0.05, 1.5, 1.55, -2.08);
-          label(hf, "Lift Ops", 0, 2.45, -2.07, Math.PI, 1.5, 0.3, false, 0.04);
+          planeAt(trailBoard, 1.3, 0.82, hx + 0.35, hz - 2.875, 1.65, Math.PI, false); hf.box(darkWoodMat, 1.42, 0.94, 0.05, 0.35, 1.65, -2.84);
+          planeAt(thermoMat, 0.26, 0.78, hx + 1.5, hz - 2.875, 1.55, Math.PI, false); hf.box(darkWoodMat, 0.34, 0.86, 0.05, 1.5, 1.55, -2.84);
+          for (const px of [-0.25, 0.95, 1.5]) hf.box(timberMat, 0.09, px === 1.5 ? 1.15 : 1.2, 0.09, px, px === 1.5 ? 0.58 : 0.6, -2.8, 0, 0, 0, 0x4a3426); // posts under the notice boards
+          label(hf, "Lift Ops", 0, 2.95, -2.73, Math.PI, 1.5, 0.3, false, 0.04);
           hf.box(steelDark, 0.07, 1.3, 0.07, -1.7, 3.55, -1.7);
           hf.geo(gateBar, hornGeo, -1.7, 4.12, -1.7, Math.PI / 2); hf.geo(gateBar, hornGeo, -1.7, 3.78, -1.7, 0);
           hf.box(steelDark, 0.16, 0.12, 0.3, -1.7, 4.0, -1.7);
@@ -6615,7 +7324,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
           if (top) {
             f.box(deckYellow, 2.6, 0.012, 0.18, sideUp * g, 0.05, lz);
             const post = f.sub(sideUp * (g + 2.3), 0, lz, 0);
-            post.iget("cyl", cylGeo, steelDark, 0, 1.3, 0, 0, 0, 0, 0.05, 2.6, 0.05); post.box(timberMat, 1.9, 0.42, 0.06, 0, 2.5, 0, 0, 0, 0, 0x3a2414); label(post, "Unload Here", 0, 2.5, 0, 0, 1.8, 0.38, true, 0.08);
+            const pH = Math.min(2.6, hb - 0.85); post.iget("cyl", cylGeo, steelDark, 0, pH / 2, 0, 0, 0, 0, 0.05, pH, 0.05); post.box(timberMat, 1.9, 0.42, 0.06, 0, pH - 0.1, 0, 0, 0, 0, 0x3a2414); label(post, "Unload Here", 0, pH - 0.1, 0, 0, 1.8, 0.38, true, 0.08);
           }
           // ---------- enclosed station hull: a glazed Doppelmayr-style house on concrete piers, one design per lift, in the resort's colours ----------
           {
@@ -6629,21 +7338,27 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
               { kind: "facet", fas: 0x4a4f57, str: 0xc9a24a, glass: 0x1a1e24, roof: 0x3a3d42, txt: "#f4ecd6" },  // Canyon Connector: slate + brass, faceted
             ][li];
             const hw = W / 2 + 0.8, yb = hb - 0.7, yf = hb + 0.9, y2 = hb + 2.7, zA = -g - 1.2, zB = TL + 0.5, len = zB - zA, zc = (zA + zB) / 2;
-            const fasM = plain(ST.fas, 0.5, 0.15), strM = plain(ST.str, 0.45, 0.1), roofM = plain(ST.roof, 0.55, 0.2), soffM = plain(0x252a2f, 0.7, 0.3), ribM = plain(ST.kind === "facet" ? 0x20262c : ST.fas, 0.5, 0.3);
+            const fasM = plain(0xf3f5f4, 0.32, 0.12, { envMapIntensity: 1.1 }), strM = plain(0x1f4d36, 0.4, 0.15), roofM = plain(ST.roof, 0.55, 0.2), soffM = plain(0x252a2f, 0.7, 0.3), ribM = plain(ST.kind === "facet" ? 0x20262c : ST.fas, 0.5, 0.3); // D-Line cowlings: crisp alpine white with a Wasatch forest-green band; roof / glass keep each lift's own colours
+            ST.txt = "#1f4d36"; const fasMD = fasM.clone(); fasMD.side = THREE.DoubleSide;
             const glassM = new THREE.MeshStandardMaterial({ color: ST.glass, roughness: 0.1, metalness: 0.65, transparent: true, opacity: 0.6, depthWrite: false });
             const slab = (m, w, h, d, x, y, z, rz = 0) => kitAdd(m, new THREE.BoxGeometry(w, h, d), f.L(x, y, z, 0, 0, rz));
             // fascia: chamfered skirt + vertical band, closed nose, uphill end with notches where the rope and carriers leave
             for (const sx of [-1, 1]) {
-              slab(fasM, 0.1, 1.13, len, sx * (hw - 0.4), yb + 0.4, zc, -sx * 0.785);
-              slab(fasM, 0.1, yf - yb - 0.8, len, sx * hw, (yb + 0.8 + yf) / 2, zc);
-              slab(strM, 0.14, 0.14, len + 0.04, sx * (hw + 0.03), yf - 0.08, zc);
+              kitAdd(fasM, cowlSkirt(sx, hw, yb, yf, zA, len), f.L(0, 0, 0)); // sculpted, curved D-Line skirt (no flat chamfer slabs)
+              kitAdd(strM, cowlBand(sx, hw, yf, zA, len), f.L(0, 0, 0));        // rounded forest-green band along the crown of the skirt
+              for (let k2 = 0; k2 < 3; k2++) { const wz = zA + len * (0.22 + k2 * 0.2); kitAdd(inspGlass, rbox(0.03, 0.42, 1.1, 0.012), f.L(sx * (hw + 0.012), yb + 1.18, wz)); kitAdd(steelDark, rbox(0.03, 0.5, 1.18, 0.014), f.L(sx * (hw + 0.004), yb + 1.18, wz)); } // dark tinted inspection windows in gasketed frames
+              for (let k2 = 0; k2 < 9; k2++) f.ibox(louverMat, 0.05, 0.05, 1.3, sx * (hw + 0.03), yb + 0.98 + k2 * 0.07, zB - 1.4, undefined, 0, sx * 0.5);           // metallic drive-room louvers
               for (let z = zA + 0.7; z < zB - 0.3; z += 1.35) slab(ribM, 0.13, y2 - yf, 0.1, sx * (hw - 0.15 - (ST.kind === "arch" ? 0.1 : ST.kind === "facet" ? 0.4 : 0.1)), (yf + y2) / 2, z, sx * (ST.kind === "facet" ? 0.36 : ST.kind === "arch" ? 0.16 : 0.1));
               slab(ribM, 0.1, 0.1, len, sx * (hw - 0.15), yf + 0.05, zc);
               for (const [a, b] of [[-hw, -g - 0.5], [g + 0.5, hw]]) { const [x0, x1] = sx < 0 ? [a, b] : [a, b]; if ((sx < 0) === (a < 0)) slab(fasM, x1 - x0, yf - yb, 0.12, (x0 + x1) / 2, (yb + yf) / 2, zB); }
             }
             slab(fasM, 2 * g - 1, yf - yb, 0.12, 0, (yb + yf) / 2, zB); // between the two rope lines
-            slab(fasM, 2 * hw - 1.6, yf - yb, 0.12, 0, (yb + yf) / 2, zA);
-            slab(strM, 2 * hw - 0.8, 0.14, 0.16, 0, yf - 0.08, zA - 0.02);
+            { // aerodynamic nose: the skirt profile turned on a lathe round the bullwheel end (elliptical in plan), soffit closed under it
+              const nose = new THREE.LatheGeometry(cowlProfile(hw, yb, yf).map(([x, y]) => new THREE.Vector2(x, y)), 40, Math.PI / 2, Math.PI);
+              nose.scale(1, 1, 1.7 / hw); kitAdd(fasMD, nose, f.L(0, 0, zA));
+              const band = new THREE.TorusGeometry(hw + 0.02, 0.075, 8, 40, Math.PI); band.rotateX(Math.PI / 2); band.rotateY(Math.PI); band.scale(1, 1, 1.7 / hw); kitAdd(strM, band, f.L(0, yf - 0.08, zA));
+              const cap = new THREE.CircleGeometry(1, 40, Math.PI, Math.PI); cap.rotateX(Math.PI / 2); cap.scale(hw - 1.15, 1, (1.7 / hw) * (hw - 1.15)); kitAdd(soffM, cap, f.L(0, yb + 0.01, zA));
+            }
             // soffit: closed under the bullwheel, slotted along each rope line so hangers pass through
             slab(soffM, 2 * hw - 1.6, 0.08, -zA, 0, yb, zA / 2);
             for (const [a, b] of [[-(hw - 0.8), -g - 0.4], [-g + 0.4, g - 0.4], [g + 0.4, hw - 0.8]]) slab(soffM, b - a, 0.08, zB, (a + b) / 2, yb, zB / 2);
@@ -6690,33 +7405,49 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
           const wm = (geo, m) => { const k = new THREE.Mesh(geo, m); k.castShadow = true; bw.add(k); return k; };
           wm(new THREE.TorusGeometry(g, 0.16, 10, 48).rotateX(Math.PI / 2), steelDark);
           wm(new THREE.TorusGeometry(g + 0.05, 0.07, 6, 48).rotateX(Math.PI / 2), rubberM);
-          wm(new THREE.CylinderGeometry(0.5, 0.5, 0.5, 18), steelDark);
-          for (let k = 0; k < 10; k++) { const a = (k / 10) * Math.PI * 2, sp = wm(new THREE.BoxGeometry(g, 0.12, 0.16), yellowMat); sp.position.set(Math.cos(a) * g / 2, 0, Math.sin(a) * g / 2); sp.rotation.y = -a; }
+          wm(new THREE.CylinderGeometry(0.5, 0.5, 0.5, 24), steelDark);
+          for (const fy of [-0.27, 0.27]) wm(new THREE.CylinderGeometry(0.72, 0.72, 0.05, 24), steelDark).position.y = fy;                  // hub flanges
+          wm(new THREE.TorusGeometry(g - 0.12, 0.06, 6, 48).rotateX(Math.PI / 2), yellowMat);                                              // inner rim web
+          for (let k = 0; k < 12; k++) for (const fy of [-0.2, 0.2]) { const a = (k / 12) * Math.PI * 2 + (fy > 0 ? 0.13 : 0), sp = wm(new THREE.CylinderGeometry(0.045, 0.055, g - 0.75, 8).rotateZ(Math.PI / 2), yellowMat); sp.position.set(Math.cos(a) * (g + 0.6) / 2, fy * 0.6, Math.sin(a) * (g + 0.6) / 2); sp.rotation.y = -a; } // tubular spokes, two staggered planes
           lift.bull.push(bw);
           f.geo(yellowMat, new THREE.RingGeometry(g * 0.3, g + 0.5, 40, 1).rotateX(-Math.PI / 2), 0, hb - 0.45, 0);
           f.geo(new THREE.MeshStandardMaterial({ color: 0x7f9aa6, roughness: 0.5, side: THREE.DoubleSide, wireframe: true }), new THREE.CylinderGeometry(g + 0.55, g + 0.55, 0.5, 40, 2, true), 0, hb - 0.2, 0);
           f.iget("cyl", cylGeo, steelDark, 0, hb + 1.1, 0, 0, 0, 0, 0.18, 2.2, 0.18);
-          if (top || D.kind === "gondola") { f.box(galvMat, 1.8, 1.2, 1.4, 0, hb + 1.9, -0.6); f.geo(galvMat, new THREE.CylinderGeometry(0.42, 0.42, 1.6, 16).rotateZ(Math.PI / 2), 1.5, hb + 1.9, -0.6);
+          { // open-truss bullwheel carriage frame: a square top chord, diagonals down to the axle head, and a longitudinal strongback to the drive / tension carriage
+            const q = g * 0.62, yt = hb + 1.95, yh = hb + 0.45;
+            for (const [a, b] of [[[-q, -q], [q, -q]], [[q, -q], [q, q]], [[q, q], [-q, q]], [[-q, q], [-q, -q]]]) beam(f, steelDark, [a[0], yt, a[1]], [b[0], yt, b[1]], 0.16);
+            for (const [x, z] of [[-q, -q], [q, -q], [q, q], [-q, q]]) { beam(f, steelDark, [x, yt, z], [0, yh, 0], 0.1); beam(f, steelDark, [x, yt, z], [x * 0.35, yt + 0.55, z * 0.35], 0.08); }
+            beam(f, steelDark, [-q, yt, 0], [q, yt, 0], 0.12); beam(f, steelDark, [0, yt, -q], [0, yt, q], 0.12);
+            beam(f, steelDark, [0, yt + 0.2, 0], [0, yt + 0.2, TL * 0.6], 0.3, 0.42);
+          }
+          if (top || D.kind === "gondola") { f.geo(fasMDrive, driveCowl.clone(), 0, hb + 1.9, -0.6, 0, 0, Math.PI / 2); f.geo(strMDrive, new THREE.TorusGeometry(0.64, 0.04, 6, 28), -0.15, hb + 1.9, -0.6, Math.PI / 2); // sculpted drive cowl (lathe nose cone) instead of a box f.geo(galvMat, new THREE.CylinderGeometry(0.42, 0.42, 1.6, 16).rotateZ(Math.PI / 2), 1.5, hb + 1.9, -0.6);
             f.iget("sphere", sphereGeo, roofSnowMat, 0, hb + 2.52, -0.6, 0, 0, 0, 1.0, 0.2, 0.8, undefined, false); f.iget("sphere", sphereGeo, roofSnowMat, 1.5, hb + 2.3, -0.6, 0, 0, 0, 0.9, 0.16, 0.42, undefined, false); } // snow dusting on the drive cowlings
           // tire conveyor rails along the carrier path through the station
           for (const sd of [1, -1]) { const lx = sd * g; f.box(steelDark, 0.14, 0.12, TL + 2, lx, hb + 0.62, TL / 2); f.box(steelDark, 0.06, 0.6, 0.06, lx, hb + 0.95, TL / 2); }
           if (top) { // (bottom stations get the full loading plaza + liftie hut instead)
-          // glass-walled lift operator shack with a control console
-          const sx0 = sideUp * (g + 6.2), sf = f.sub(sx0, 0, lz + 1.5, 0);
-          const gw = { outMat: timberMat, outTint: 0x8a5a3a, baseMat: stoneMat, baseH: 0.8, t: 0.2 };
-          const wcol = (c, w) => ({ c, w, holes: [{ s: 0.95, t: 2.2 }] });
-          sWall(sf, "x", 1.5, -1.6, 1.6, 2.6, [wcol(-0.7, 1.2), wcol(0.7, 1.2)], { ...gw, n: -1 });
-          sWall(sf, "x", -1.5, -1.6, 1.6, 2.6, [wcol(0, 2.2)], { ...gw, n: 1 });
-          sWall(sf, "z", 1.6 * sideUp, -1.3, 1.3, 2.6, [wcol(0, 1.8)], { ...gw, n: -sideUp });
-          sWall(sf, "z", -1.6 * sideUp, -1.3, 1.3, 2.6, [{ c: 0.4, w: 0.95, holes: [{ s: 0, t: 2.1, door: true }] }], { ...gw, n: sideUp });
-          sf.box(seamMat, 3.8, 0.12, 3.6, 0, 2.7, 0); sf.box(roofSnowMat, 3.6, 0.12, 3.4, 0, 2.8, 0);
-          sf.box(plankMat, 3.0, 0.03, 2.8, 0, 0.06, 0);
-          const con = sf.sub(sideUp * 0.9, 0, 0, sideUp * Math.PI / 2);
-          con.box(steelDark, 2.2, 0.95, 0.6, 0, 0.47, 0); con.ibox(steelDark, 2.2, 0.05, 0.75, 0, 0.98, 0.05, undefined, 0, -0.3);
-          for (let i = 0; i < 3; i++) { con.ibox(ironMat, 0.5, 0.34, 0.04, -0.7 + i * 0.7, 1.3, -0.22, undefined, 0, -0.15); con.iget("screen", paneGeo, screenMat, -0.7 + i * 0.7, 1.3, -0.195, 0, -0.15, 0, 0.46, 0.3, 1, undefined, false); }
-          for (let i = 0; i < 12; i++) con.iget("sphere", sphereGeo, i % 3 ? plain(0x1a8a2a, 0.4, 0, glow(0x2aff4a, 1.5)) : plain(0x8a1a1a, 0.4, 0, glow(0xff3a2a, 1.5)), -0.9 + (i % 6) * 0.36, 1.02, 0.12 + Math.floor(i / 6) * 0.12, 0, 0, 0, 0.03, 0.02, 0.03);
-          con.ibox(stoneMat, 0.4, 0.45, 0.4, 0.2, 0.22, 0.6); // stool
-          label(sf, "Lift Ops", 0, 2.35, 1.6, 0, 1.4, 0.28, false, 0);
+          // rounded panoramic glass control house beside the unload ramp, with the operator at the console watching the incoming chairs
+          const sf = f.sub(sideUp * (g + 7.4), 0, lz + 1.5, 0);
+          glassHouse(sf, 1.9, { H: 2.55, door: sideUp > 0 ? 0 : Math.PI, face: sideUp > 0 ? -Math.PI / 2 : Math.PI / 2, console: true, operator: true });
+          label(sf, "Lift Ops", 0, 2.38, -sideUp * 1.97, sideUp > 0 ? Math.PI : 0, 1.3, 0.26, false, 0);
+          // board-formed concrete + heavy timber crib retaining wall wherever the ground falls away from the unload deck; footings run 3 m below grade so no corner ever overhangs
+          { const deckY = E.y, edges = [];
+            for (let z = -7; z <= 21; z += 2) for (const sx of [-1, 1]) edges.push([sx * 12.9, z, 0, sx]);
+            for (let x = -11.5; x <= 11.5; x += 2.3) edges.push([x, -8.4, 1, -1]);
+            for (let x = -11.5; x <= 11.5; x += 2.3) if (Math.abs(x) > 7.2) edges.push([x, 22.4, 1, 1]); // 14.4 m open mouth on the exit side
+            lift.walls = 0;
+            for (const [x, z, along, sg] of edges) {
+              if (D.chute) { const w0 = f.world(x, 0, z), cq = D.chute, cdx = w0.x - cq.x0, cdz = w0.z - cq.z0, csp = cdx * cq.ux + cdz * cq.uz, clp = cdz * cq.ux - cdx * cq.uz; if (csp > -3 && csp < cq.len + 6 && Math.abs(clp) < cq.hw + 4) continue; } // no wall across the exit apron
+              const probe = (d) => { const w = along ? f.world(x, 0, z + sg * d) : f.world(x + sg * d, 0, z); return sampleHeight(w.x, w.z); };
+              const gl = Math.min(probe(0), probe(2.5), probe(5)), gh = Math.max(probe(0.5), probe(2.5)), drop = deckY - gl, rise = gh - deckY; if (drop < 1.0 && rise < 1.2) continue;
+              const bot = drop >= 1.0 ? gl - deckY - 3.0 : -3.0, tp = drop >= 1.0 ? 0.45 : rise + 0.25, hh = tp - bot, len2 = along ? 2.35 : 2.05; // fill side: footing 3 m below grade; cut side: holds the bank back, keyed 3 m under the deck
+              f.box(boardConc, along ? len2 : 0.42, hh, along ? 0.42 : len2, x, (tp + bot) / 2, z);
+              f.collider(x, z, along ? len2 / 2 : 0.21, along ? 0.21 : len2 / 2, bot, tp);
+              const ox = along ? 0 : sg * 0.33, oz = along ? sg * 0.33 : 0, ny = Math.max(2, Math.min(7, Math.ceil(Math.min(drop, 3.2) / 0.3))); // timber crib face: stacked stretchers + header ends
+              for (let k = 0; k < ny; k++) { const y = tp - 0.16 - k * 0.3; f.box(cribTimber, along ? len2 : 0.24, 0.24, along ? 0.24 : len2, x + ox, y, z + oz, 0, 0, 0, k % 2 ? 0x8a6a48 : 0x7a5a3a); if (k % 2) for (const e of [-0.8, 0, 0.8]) f.box(cribTimber, along ? 0.24 : 0.5, 0.22, along ? 0.5 : 0.24, x + ox + (along ? e : sg * 0.12), y + 0.01, z + oz + (along ? sg * 0.12 : e), 0, 0, 0, 0x6a4a2e); }
+              f.box(boardConc, along ? len2 : 0.5, 0.12, along ? 0.5 : len2, x, tp + 0.06, z); // cast cap
+              lift.walls++;
+            }
+          }
           }
           lift.hum.push({ p: f.world(0, hb, 0), node: null });
           if (!top) plaza(f);
@@ -6736,8 +7467,8 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
         for (const [d0, d1] of [[0, TL - 1], [L - TL + 1, L + C + TL - 1], [2 * L + C - TL + 1, LOOP + TL - 1]]) for (let d = d0; d < d1; d += 0.6) { path(d, tmp); lift.tires.push({ p: tmp.p.clone().setY(tmp.p.y + 0.42), yaw: tmp.yaw, d, a: Math.random() * 6 }); }
         // ---------- carriers: instanced parts ----------
         const parts = (D.kind === "gondola" ? gondolaParts : D.kind === "triple" ? tripleParts : D.bubble === false ? quadOpenParts : quadParts).map(([geo, mat, colored, tag, pivot]) => {
-          const im = new THREE.InstancedMesh(geo, mat, N); im.castShadow = mat !== cabinGlass && mat !== bubbleMat; im.receiveShadow = true; im.frustumCulled = false; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-          if (colored) { const PAL = D.pal || (D.kind === "gondola" ? [0xc8102e, 0xd8dde2, 0x111214, 0xc8102e] : [0x1d3a6b, 0x2a2e36, 0x1d3a6b, 0x7a1e22]); for (let i = 0; i < N; i++) im.setColorAt(i, new THREE.Color(PAL[i % PAL.length])); }
+          const im = new THREE.InstancedMesh(geo, mat, N); im.castShadow = mat !== cabinGlass && mat !== bubbleMat && mat !== frostMat && mat !== ledStrip; im.receiveShadow = true; im.frustumCulled = false; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+          if (colored) { const PAL = D.pal || (D.kind === "gondola" ? [0x26292d, 0x2c3035, 0x232528, 0x2e3237] : [0x1d3a6b, 0x2a2e36, 0x1d3a6b, 0x7a1e22]); for (let i = 0; i < N; i++) im.setColorAt(i, new THREE.Color(PAL[i % PAL.length])); }
           scene.add(im); return { im, tag, pivot };
         });
         lift.parts = parts;
@@ -6754,7 +7485,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
       // ---------- plaza animation: scanner gates, loading gates, carpet, queue guests ----------
       const beep = (pos, hi) => {
         const ctx = audio.ctx; if (!ctx) return;
-        const d = pos.distanceTo(P.pos), amp = 0.15 / (1 + (d * d) / 45); if (amp < 0.004) return;
+        const d = pos.distanceTo(P.pos), amp = (0.15 * CFG.vLift / 100) / (1 + (d * d) / 45); if (amp < 0.004) return;
         const t0 = ctx.currentTime;
         // Axess / SKIDATA gate chime: a crisp two-tone beep, ~1046 Hz then ~1318 Hz (C6 -> E6), with a faint octave shimmer
         [[1046.5, 0], [1318.5, 0.12]].forEach(([fr, dl]) => { for (const [mul, gk] of [[1, 1], [2, 0.16]]) { const o = ctx.createOscillator(), gn = ctx.createGain(); o.type = "sine"; o.frequency.value = fr * mul; gn.gain.setValueAtTime(0.0001, t0 + dl); gn.gain.linearRampToValueAtTime(amp * 1.5 * gk, t0 + dl + 0.006); gn.gain.setValueAtTime(amp * 1.5 * gk, t0 + dl + 0.085); gn.gain.exponentialRampToValueAtTime(0.0005, t0 + dl + 0.13); o.connect(gn).connect(ctx.destination); o.start(t0 + dl); o.stop(t0 + dl + 0.15); } });
@@ -6765,7 +7496,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
         for (let i = 0; i < 1400; i++) dd[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / 1400, 4); b.buffer = buf; f2.type = "lowpass"; f2.frequency.value = 900; gg.gain.value = amp; b.connect(f2).connect(gg).connect(ctx.destination); b.start();
       };
       const latchSnd = (pos) => { // chair safety bar / cabin door latch: a dry metallic clack and a soft thunk
-        const ctx = audio.ctx; if (!ctx) return; const d = pos ? pos.distanceTo(P.pos) : 0, amp = 0.2 / (1 + (d * d) / 40); if (amp < 0.004) return;
+        const ctx = audio.ctx; if (!ctx) return; const d = pos ? pos.distanceTo(P.pos) : 0, amp = (0.2 * CFG.vLift / 100) / (1 + (d * d) / 40); if (amp < 0.004) return;
         const t0 = ctx.currentTime;
         [[2300, 0, 0.05], [980, 0.045, 0.09]].forEach(([fr, dl, du]) => { const o = ctx.createOscillator(), gn = ctx.createGain(); o.type = "triangle"; o.frequency.setValueAtTime(fr, t0 + dl); o.frequency.exponentialRampToValueAtTime(fr * 0.6, t0 + dl + du); gn.gain.setValueAtTime(amp, t0 + dl); gn.gain.exponentialRampToValueAtTime(0.0005, t0 + dl + du); o.connect(gn).connect(ctx.destination); o.start(t0 + dl); o.stop(t0 + dl + du + 0.02); });
       };
@@ -6781,10 +7512,17 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
         return d - Math.min(d, spd * dt) < 0.04;
       };
       const _pw = new THREE.Vector3();
+      const liftSysSeat = (l, k) => seatAnchor(l, k);
+      const guestSeat = (l, c) => { // a free seat slot for a queue guest: never one a real player sits in or is about to take
+        const used = new Set(c.netSlots || []); if (P.riding && P.riding.c === c && P.riding.slot !== undefined) used.add(P.riding.slot);
+        for (const p of c.riders || []) if (p.rider && p.rider.c === c && p.rider.st > 0) used.add(p.rider.slot);
+        const n = capOf(l), order = l.D.kind === "gondola" ? [3, 7, 2, 6, 1, 5, 0, 4] : [0, 3, 2, 1].filter((k) => k < n);
+        for (const k of order) if (!used.has(k)) return k; return null;
+      };
       const plazaUpdate = (l, dt) => {
         const pz = l.plaza, D2 = l.D, f = pz.f, rot = f.rot;
         if (Math.hypot(P.pos.x - f.x, P.pos.z - f.z) > 320) return;
-        const cm = pz.carpet.m; cm.offset.y = (cm.offset.y + (dt * 0.95) / 0.8) % 1; pz.carpet.b.offset.y = cm.offset.y;
+        if (pz.carpet) { const cm = pz.carpet.m; cm.offset.y = (cm.offset.y + (dt * 1.8) / 0.8) % 1; pz.carpet.b.offset.y = cm.offset.y; }
         // where is the nearest chair / cabin relative to the load line?
         let past = 1e9;
         const eta = [];
@@ -6798,10 +7536,20 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
           const trig = nearAny(o.pos.x, o.pos.z, 1.7);
           if (trig) { if (o.hold <= 0 && o.beepCool <= 0) { beep(o.pos, true); o.beepCool = 0.8; for (const s2 of o.scr) s2.material = rfidOk; } o.hold = 1.3; }
           else o.hold -= dt; o.beepCool -= dt;
-          const tgt = o.hold > 0 ? 1 : 0; o.open = damp(o.open, tgt, 9, dt);
+          const tgt = o.hold > 0 ? 1 : 0; o.ov = (o.ov || 0) + ((tgt - o.open) * 140 - (o.ov || 0) * 15) * Math.min(dt, 0.05); o.open = clamp(o.open + o.ov * Math.min(dt, 0.05), -0.04, 1.06); // sprung paddle wings: snap open with a slight overshoot, settle at 85 deg
           if (o.hold <= 0 && o.scr[0].material !== rfidIdle) for (const s2 of o.scr) s2.material = rfidIdle;
           { const on = o.hold > 0, pulse = 1 + 0.25 * Math.sin(o.hold * 24); for (const q of o.leds) { q.ld.visible = q.hl.visible = on; if (on) { q.ld.scale.setScalar(pulse); q.hl.scale.setScalar(pulse * (0.8 + 0.6 * clamp(o.hold / 1.3, 0, 1))); } } }
-          for (const a of o.arms) a.pv.rotation.y = rot - a.dir * 1.45 * o.open;
+          for (const a of o.arms) a.pv.rotation.y = rot - a.dir * 1.4835 * o.open;
+        }
+        // hydraulic loading carpet: carries you (skis or boots) toward the load line at 1.8 m/s
+        if (pz.carpet && !P.riding && Math.abs(P.pos.y - f.y) < 1.2) { const lp2 = pz.toLocal(P.pos.x, P.pos.z); if (Math.abs(lp2.x - pz.XL) < 1.35 && lp2.z > pz.cz0 && lp2.z < pz.cz1) { const s1 = Math.sin(rot), c1 = Math.cos(rot); P.pos.x += s1 * 1.8 * dt; P.pos.z += c1 * 1.8 * dt; P.onCarpet = true; } }
+        // LED sequence light bar: RED wait -> AMBER ready -> GREEN advance, timed to the next chair's arrival at the load line
+        if (pz.lightBar) {
+          let ahead = 1e9; for (const c of l.carriers) { const a2 = (l.loadD - c.d + l.LOOP) % l.LOOP; if (a2 < ahead) ahead = a2; }
+          const tt = ahead / Math.max(0.3, D2.vs), st = tt < 2.6 ? 2 : tt < 4.6 ? 1 : 0, lbz = pz.lightBar;
+          if (st !== lbz.st) { lbz.st = st; lbz.lamps.forEach((m, k) => (m.material = lbz.LMAT[k][k === st ? 0 : 1])); lbz.lbScr.material = lbz.lbTxt[st]; }
+          const lp3 = pz.toLocal(P.pos.x, P.pos.z), onDeck = !P.riding && Math.abs(lp3.x - pz.XL) < 1.6 && lp3.z > pz.cz0 && lp3.z < pz.lz + 1.5 && Math.abs(P.pos.y - f.y) < 1.2;
+          P.liftGlanceT = onDeck && st === 2 && lp3.z > pz.lz - 3 ? 0.35 : 0; // 20 deg over the shoulder as the chair scoops in behind you
         }
         // loading gates: open in step with the chairs, or for anyone walking up to them
         for (const gt of pz.lgates) {
@@ -6810,7 +7558,8 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
           const now = gt.open > 0.5; if (now !== was) { gt.bc.material = now ? beaconG : beaconR; _pw.copy(wp); clack(_pw); }
         }
         // queue guests
-        const wp0 = (lane) => [pz.W(pz.LN[lane], pz.zG + 0.2), pz.W(pz.LN[lane], pz.zG + 3.2), pz.W(pz.XL, pz.zL - 0.4), pz.W(pz.XL, pz.lz - 0.7)];
+        const wp0 = (lane) => D2.kind === "gondola" ? [pz.W(pz.LN[lane], pz.zG + 0.2), pz.W(pz.LN[lane], pz.zG + 3.2), pz.W(pz.XL, pz.zL - 0.4), pz.W(pz.XL - 2.9, pz.zL + 2.4), pz.W(pz.XL - 2.4, pz.lz - 1.2), pz.W(pz.XL - 1.45, pz.lz - 0.2)] // gondola: across onto the platform, up to the cabin door
+          : [pz.W(pz.LN[lane], pz.zG + 0.2), pz.W(pz.LN[lane], pz.zG + 3.2), pz.W(pz.XL, pz.zL - 0.4), pz.W(pz.XL, pz.lz - 0.7)];
         pz.lanes.forEach((arr, lane) => {
           let idx = 0;
           for (const p of arr) {
@@ -6823,15 +7572,20 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
               const lx = pz.laneX(lane, q.lz) + jx, w = pz.W(lx, q.lz), w2 = pz.W(pz.laneX(lane, q.lz + 0.6) + jx, q.lz + 0.6);
               p.x = w.x; p.z = w.z; { const ty = Math.atan2(w2.x - w.x, w2.z - w.z); let dy = ty - p.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); p.yaw += dy * Math.min(1, dt * 5); }
             } else if (q.state === "go") {
-              const w = q.wps[q.wp]; if (stepTo(p, w.x, w.z, 2.3, dt)) { q.wp++; if (q.wp >= q.wps.length) { q.state = "gone"; q.t = 4 + Math.random() * 5; q.s0 = p.scale || 1; p.scale = 0.001; } }
-              if (q.wp >= 2) p.y = f.y + 0.1;
+              const w = q.wps[q.wp], gond = D2.kind === "gondola"; if (stepTo(p, w.x, w.z, gond && q.wp >= 3 ? 1.3 : 2.3, dt)) { q.wp++; if (gond && q.wp === 3) p.pose = "walk"; // gondola guests click out of their skis at the gate and walk on in boots
+                if (q.wp >= q.wps.length) { // full lifecycle: the guest becomes the rider of the carrier it was timed to
+                  const c = q.c, seat = c && guestSeat(l, c);
+                  if (seat !== null && seat !== undefined && Math.abs(((c.d - l.loadD + l.LOOP / 2) % l.LOOP) - l.LOOP / 2) < 3.5) { const an = liftSysSeat(l, seat); c.riders = c.riders || []; if (!c.riders.includes(p)) c.riders.push(p); p.rider = { l, c, sx: an.sx, sy: an.sy, sz: an.sz, face: an.face, slot: seat, st: 0, t: 0, q: true, ch: !gond }; q.state = "ride"; q.s0 = p.scale || 1; if (gond) c.rack = (c.rack | 0) + 1; }
+                  else { q.state = "gone"; q.t = 4 + Math.random() * 5; q.s0 = p.scale || 1; p.scale = 0.001; }
+                } }
+              if (q.wp >= 2) p.y = f.y + (gond && q.wp >= 4 ? 0.22 + 0.05 : 0.1); if (gond && q.wp >= 3) p.wph = (p.wph || 0) + dt * 2.2;
             }
           }
         });
         for (let lane = 0; lane < 3; lane++) { // boarded guests leave the lane; later, new ones queue up at the back
           const arr = pz.lanes[lane], hold = pz.hidden[lane];
           for (let i = arr.length - 1; i >= 0; i--) if (arr[i].q.state === "gone") { hold.push(arr[i]); arr.splice(i, 1); }
-          for (let i = hold.length - 1; i >= 0; i--) { const p = hold[i]; p.q.t -= dt; if (p.q.t <= 0) { const zr = pz.zA - 2.5 - Math.random() * 2, w = pz.W(pz.laneX(lane, zr) + (Math.random() - 0.5) * 0.3, zr); p.q.lz = zr; p.x = w.x; p.z = w.z; p.y = f.y + 0.05; p.yaw = rot; p.scale = p.q.s0; p.q.state = "wait"; p.q.wp = 0; hold.splice(i, 1); arr.push(p); } }
+          for (let i = hold.length - 1; i >= 0; i--) { const p = hold[i]; p.q.t -= dt; if (p.q.t <= 0) { const zr = pz.zA - 2.5 - Math.random() * 2, w = pz.W(pz.laneX(lane, zr) + (Math.random() - 0.5) * 0.3, zr); p.q.lz = zr; p.x = w.x; p.z = w.z; p.y = f.y + 0.05; p.yaw = rot; p.scale = p.q.s0; p.q.state = "wait"; p.q.wp = 0; p.q.c = null; p.pose = "glide"; p.rider = null; hold.splice(i, 1); arr.push(p); } }
         }
         // send the head of a lane forward so it reaches the load line as the next chair arrives
         for (const [c, e] of eta) {
@@ -6839,33 +7593,40 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
           const head = (k) => pz.lanes[k].find((p2) => p2.q.state === "wait");
           const lanes = [0, 1, 2].filter((k) => { const h = head(k); if (!h) return false; const sw = pz.W(pz.LN[k], pz.slotZ(0)); return Math.hypot(h.x - sw.x, h.z - sw.z) < 0.9; });
           if (!lanes.length) break;
-          const k = lanes[Math.floor(Math.random() * lanes.length)], p = head(k); p.q.state = "go"; p.q.wp = 0; p.q.wps = wp0(k); pz.assigned.add(c);
+          const k = lanes[Math.floor(Math.random() * lanes.length)], p = head(k); p.q.state = "go"; p.q.wp = 0; p.q.wps = wp0(k); p.q.c = c; pz.assigned.add(c);
         }
       };
       const update = (dt, now) => {
+        // deterministic world clock: every client computes every carrier from the same synchronized time (wall clock + host offset - local photo-mode freeze)
+        { const nowMs = performance.now(), real = Math.min(1, (nowMs - CLK.last) / 1000); CLK.last = nowMs; if (dt <= 0) CLK.frozen += real; }
+        const wt = clockNow(), wdt = clamp(wt - (CLK.prevWt ?? wt), 0, 0.25); CLK.prevWt = wt;
         for (const l of lifts) {
-          l.phase += l.D.v * dt; // rope travel
+          l.phase = (wt % 3600) * l.D.v; // rope travel (deterministic)
           l.bull.forEach((b, i) => { b.rotation.y = (l.yawUp + (i ? Math.PI : 0)) + (i ? -1 : 1) * l.phase / l.g; });
           // carriers
           const near = Math.hypot(P.pos.x - (l.A.x + l.B.x) / 2, P.pos.z - (l.A.z + l.B.z) / 2) < l.L / 2 + 400;
           l.carriers.forEach((c, i) => {
-            l.path(c.d, prevOut); const vOld = c.v;
-            c.v = l.speedAt(prevOut.dist); c.d = (c.d + c.v * dt) % l.LOOP;
-            l.path(c.d, out);
+            c.d = dAtT(l, wt + c.idx * l.gapT); // (worldTime + carrierIndex * spacing) mod loop, through the station speed profile
+            l.path(c.d, out); const vNew = l.speedAt(out.dist), vOld = c.init ? c.v : vNew; c.v = vNew; c.init = true;
             // pendulum: deceleration/acceleration pitches the carrier, crosswind + sheave trains rock it
-            const acc2 = (c.v - vOld) / Math.max(dt, 1e-4), Lh = l.D.hang, w2 = 9.81 / Lh;
-            c.pw += (-w2 * c.pitch - 1.1 * c.pw - acc2 / Lh) * dt; c.pitch += c.pw * dt;
+            const acc2 = wdt > 1e-4 ? clamp((c.v - vOld) / wdt, -2.5, 2.5) : 0, Lh = l.D.hang, w2 = 9.81 / Lh;
             const wind = 0.035 * Math.sin(now * 0.37 + i * 1.7) + 0.02 * Math.sin(now * 1.3 + i) * Math.sin(now * 0.21);
-            c.rw += (-w2 * (c.roll - (out.up === null ? 0 : wind)) - 0.9 * c.rw) * dt; c.roll += c.rw * dt;
-            if (out.up !== null) for (const t of l.towers) if ((c.lastS - t.s) * (out.s - t.s) < 0) { c.pw += (out.up ? -0.22 : 0.22); c.rw += (Math.random() - 0.5) * 0.12; if (Math.hypot(out.p.x - P.pos.x, out.p.z - P.pos.z) < 70) clickQ.push(Math.hypot(out.p.x - P.pos.x, out.p.y - P.pos.y, out.p.z - P.pos.z)); }
+            { const ns = Math.max(1, Math.ceil(wdt / 0.02)), hh = wdt / ns; // pendulum integrated on the same world clock as the carriers (sub-stepped, unconditionally stable)
+              for (let k = 0; k < ns; k++) { c.pw += (-w2 * c.pitch - 1.1 * c.pw - acc2 / Lh) * hh; c.pitch += c.pw * hh; c.rw += (-w2 * (c.roll - (out.up === null ? 0 : wind)) - 0.9 * c.rw) * hh; c.roll += c.rw * hh; }
+              c.pitch = clamp(c.pitch, -0.35, 0.35); c.roll = clamp(c.roll, -0.25, 0.25); }
+            if (out.up !== null) for (const t of l.towers) if ((c.lastS - t.s) * (out.s - t.s) < 0) { t.ow[out.up ? 0 : 1] += (out.up ? 0.35 : -0.35); c.pw += (out.up ? -0.22 : 0.22); c.rw += (Math.random() - 0.5) * 0.12; if (Math.hypot(out.p.x - P.pos.x, out.p.z - P.pos.z) < 70) clickQ.push(Math.hypot(out.p.x - P.pos.x, out.p.y - P.pos.y, out.p.z - P.pos.z)); }
             c.lastS = out.up === null ? -1 : out.s;
-            c.bubble = damp(c.bubble, (c.hold || out.dist > l.TL + 4) ? 1 : 0, c.fast ? 3.4 : 1.2, dt); // hoods come down on the line, go up in the station
+            // restraint bar / bubble / cabin doors: down (closed) just past the terminal exit on the up line, up (open) 10 m before the unload point and on the return through the stations
+            const want = out.up === true ? (out.s > l.TL + 2 && out.s < l.unloadD - 10 ? 1 : 0) : out.up === false ? (out.dist > l.TL + 4 ? 1 : 0) : 0, wasB = c.bubble;
+            c.bubble = damp(c.bubble, want, l.D.kind === "gondola" ? 2.2 : 2.6, Math.max(dt, 1e-3));
+            if (wasB < 0.85 && c.bubble >= 0.85 && out.up && P.riding && P.riding.c === c) latchSnd(c.pos || out.p); // metallic latch clunk as the bar locks / the doors seal
             c.yaw = out.yaw; c.pos = c.pos || new THREE.Vector3(); c.pos.copy(out.p);
             if (!near) return;
             e1.set(c.pitch, out.yaw, c.roll); qq.setFromEuler(e1); M.compose(out.p, qq, one);
             for (const pt of l.parts) {
               if (pt.tag === "bubble") { Mq.copy(M).multiply(Mb1.makeTranslation(0, -2.0, -0.5)).multiply(Mb2.makeRotationX(-(1 - c.bubble) * 1.35)).multiply(Mb3); pt.im.setMatrixAt(i, Mq); }
-              else if (pt.tag === "doorA" || pt.tag === "doorB") { Mq.copy(M).multiply(Mb1.makeTranslation(0, 0, (pt.tag === "doorA" ? -1 : 1) * (1 - c.bubble) * 0.8)); pt.im.setMatrixAt(i, Mq); }
+              else if (pt.tag === "doorA" || pt.tag === "doorB") { Mq.copy(M).multiply(Mb1.makeTranslation(0, 0, (pt.tag === "doorA" ? -1 : 1) * (1 - c.bubble) * CAB.door)); pt.im.setMatrixAt(i, Mq); } // rack-and-pinion slide: 1.15 m clear opening
+              else if (pt.tag && pt.tag.startsWith("rack")) pt.im.setMatrixAt(i, (c.rack | 0) > +pt.tag[4] ? M : ZERO4); // skis / boards slotted in the exterior quiver
               else if (pt.tag === "bar") { const pv2 = pt.pivot; Mq.copy(M).multiply(Mb1.makeTranslation(pv2[0], pv2[1], pv2[2])).multiply(Mb2.makeRotationX(-(1 - c.bubble) * 1.25)).multiply(Mb4.makeTranslation(-pv2[0], -pv2[1], -pv2[2])); pt.im.setMatrixAt(i, Mq); }
               else pt.im.setMatrixAt(i, M);
             }
@@ -6873,11 +7634,13 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
           if (near) for (const pt of l.parts) pt.im.instanceMatrix.needsUpdate = true;
           // gates swing open as a chair/cabin arrives at the load line
           const arriving = l.carriers.some((c) => c.d > l.loadD - 5 && c.d < l.loadD + 1.5);
+          if (l.walls === undefined) l.walls = 0;
           for (const gt of l.gates) gt.pv.rotation.z = damp(gt.pv.rotation.z, arriving ? gt.k * 1.45 : 0, 4, dt);
           if (l.plaza) plazaUpdate(l, dt);
         }
         acc += dt; if (acc < 1 / 30) return; const st2 = acc; acc = 0;
-        allW.forEach((w, i) => { const a = (w.l.phase / 0.22) * (w.sd > 0 ? 1 : -1); e1.set(a, w.yaw, 0); qq.setFromEuler(e1); pp.set(w.x, w.y, w.z); M.compose(pp, qq, one); wheelIM.setMatrixAt(i, M); linerIM.setMatrixAt(i, M); });
+        for (const l of lifts) for (const t of l.towers) for (let k = 0; k < 2; k++) { t.ow[k] += (-90 * t.osc[k] - 5 * t.ow[k]) * st2; t.osc[k] += t.ow[k] * st2; } // sheave-train rockers oscillate as each grip rolls through
+        allW.forEach((w, i) => { const tilt = w.tw.osc[w.si], a = (w.l.phase / 0.22) * (w.sd > 0 ? 1 : -1) + tilt, ct = Math.cos(tilt), st = Math.sin(tilt); e1.set(a, w.yaw, 0); qq.setFromEuler(e1); pp.set(w.cx + w.ux * w.lz * ct, w.cy - w.lz * st, w.cz + w.uz * w.lz * ct); M.compose(pp, qq, one); wheelIM.setMatrixAt(i, M); linerIM.setMatrixAt(i, M); });
         allT.forEach((t, i) => { t.a += (t.l.speedAt(Math.min(t.d, Math.abs(t.l.LOOP - t.d), Math.abs(t.l.L - t.d))) / 0.19) * st2; e1.set(t.a, t.yaw, 0); qq.setFromEuler(e1); M.compose(t.p, qq, one); tireIM.setMatrixAt(i, M); });
         wheelIM.instanceMatrix.needsUpdate = linerIM.instanceMatrix.needsUpdate = tireIM.instanceMatrix.needsUpdate = true;
         liftAudio(st2);
@@ -6887,127 +7650,204 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
         const ctx = audio.ctx; if (!ctx) { clickQ = []; return; }
         for (const l of lifts) for (const h of l.hum) {
           if (!h.node) { const o = ctx.createOscillator(), o2 = ctx.createOscillator(), lp = ctx.createBiquadFilter(), gn = ctx.createGain(); o.type = "sawtooth"; o.frequency.value = 48 + l.li * 3; o2.type = "triangle"; o2.frequency.value = 96 + l.li * 5; lp.type = "lowpass"; lp.frequency.value = 220; gn.gain.value = 0; o.connect(lp); o2.connect(lp); lp.connect(gn).connect(ctx.destination); o.start(); o2.start(); h.node = gn; }
-          const d = h.p.distanceTo(P.pos); h.node.gain.setTargetAtTime(0.09 / (1 + (d * d) / 120), ctx.currentTime, 0.3);
+          const d = h.p.distanceTo(P.pos); h.node.gain.setTargetAtTime(0.09 / (1 + (d * d) / 120) * (1 - 0.7 * (P.cabinShut || 0)), ctx.currentTime, 0.3);
         }
-        for (const dist of clickQ.slice(0, 4)) {
+        if (!CLK.hum && P.riding) { const o = ctx.createOscillator(), o2 = ctx.createOscillator(), lp = ctx.createBiquadFilter(), gn = ctx.createGain(); o.type = "sawtooth"; o.frequency.value = 62; o2.type = "sine"; o2.frequency.value = 124; lp.type = "lowpass"; lp.frequency.value = 180; gn.gain.value = 0; o.connect(lp); o2.connect(lp); lp.connect(gn).connect(ctx.destination); o.start(); o2.start(); CLK.hum = gn; }
+        if (CLK.hum) CLK.hum.gain.setTargetAtTime(0.05 * (P.cabinShut || 0), ctx.currentTime, 0.4); // cozy cabin hum once the doors seal
+        for (const dist0 of clickQ.slice(0, 4)) {
+          const dist = P.cabinShut > 0.5 && dist0 < 30 ? 0 : dist0; // inside the sealed cabin every tower is a clear sheave-wheel rhythm
           const t = ctx.currentTime, amp = 0.25 / (1 + (dist * dist) / 200);
           for (let k = 0; k < 2; k++) { const b = ctx.createBufferSource(), f2 = ctx.createBiquadFilter(), gg = ctx.createGain(); const buf = ctx.createBuffer(1, 900, ctx.sampleRate), dd = buf.getChannelData(0); for (let i = 0; i < 900; i++) dd[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / 900, 5); b.buffer = buf; f2.type = "bandpass"; f2.frequency.value = 2200 + k * 900; f2.Q.value = 6; gg.gain.value = amp; b.connect(f2).connect(gg).connect(ctx.destination); b.start(t + k * 0.11); }
         }
         clickQ = [];
       };
+      // ---- seat slots: discrete anchors per carrier (chairs 0..2 / 0..3, gondola 0..7), shared by the player, NPC riders and remote players ----
+      const seatAnchor = (l, slot) => {
+        const k = l.D.kind;
+        if (k === "gondola") { const row = slot < 4 ? -1 : 1, sx = CAB.seatX[slot % 4], sz = row * (CAB.rowZ + 0.04); return { sx, sy: CAB.seatY + 0.235, sz, face: row < 0 ? 0 : Math.PI, eye: new THREE.Vector3(sx, CAB.seatY + 0.8, row * (CAB.rowZ - 0.06)) }; }
+        const SX = k === "triple" ? [-0.58, 0, 0.58] : [-0.84, -0.28, 0.28, 0.84], sx = SX[Math.min(slot, SX.length - 1)];
+        return { sx, sy: -2.41, sz: 0, face: 0, eye: new THREE.Vector3(sx, -1.84, 0.16) };
+      };
+      const capOf = (l) => (l.D.kind === "gondola" ? 8 : l.D.kind === "triple" ? 3 : 4);
+      const freeSlot = (l, c, pref) => { const taken = new Set(c.netSlots || []); for (const q of c.riders || []) if (q.rider && q.rider.c === c && q.rider.st > 0) taken.add(q.rider.slot); if (taken.size >= capOf(l)) { taken.clear(); for (const k of c.netSlots || []) taken.add(k); } // prefer seats no NPC is sitting in; NPCs yield if the carrier is full
+        const order = l.D.kind === "gondola" ? [0, 4, 1, 5, 2, 6, 3, 7] : l.D.kind === "triple" ? [1, 0, 2] : [1, 2, 0, 3]; if (pref !== undefined && !taken.has(pref)) return pref; for (const s2 of order) if (!taken.has(s2)) return s2; return order[0]; };
       // ---- riding ----
       const nearLoad = (R = 6.5) => { if (P.riding) return null; for (const l of lifts) if (Math.hypot(P.pos.x - l.loadPt.x, P.pos.z - l.loadPt.z) < R && Math.abs(P.pos.y - l.loadPt.y) < 3.2) return l; return null; };
-      let boardDwell = 0, boardCool = 0;
-      const autoBoard = (dt) => { // skiing or walking into the loading zone is enough: a short dwell picks you up
+      let boardDwell = 0, boardCool = 0, readyL = null;
+      const nextCarrier = (l) => { let best = null, bd = 1e9; for (const c of l.carriers) { const ahead = (l.loadD - c.d + l.LOOP) % l.LOOP; if (ahead < bd) { bd = ahead; best = c; } } return [best, bd]; };
+      const autoBoard = (dt) => { // chairs: glide (or walk) onto the load line and the next chair scoops you as it arrives; gondola: step through an open cabin door
         boardCool -= dt;
-        if (P.riding || P.inside || boardCool > 0 || P.airborne) { boardDwell = 0; return; }
+        if (P.riding || P.inside || boardCool > 0 || P.airborne) { boardDwell = 0; readyL = null; return; }
+        for (const l of lifts) if (l.D.kind === "gondola" && cabinStep(l)) return;
         const l = nearLoad(3.4), spd = Math.hypot(P.vel.x, P.vel.z);
-        if (l && (P.onFoot || spd < 8)) { boardDwell += dt; if (boardDwell > 0.4) { boardDwell = 0; board(l); } } else boardDwell = 0;
+        if (l && l.D.kind !== "gondola" && (P.onFoot || spd < 8)) {
+          boardDwell += dt; readyL = l;
+          const [c, ahead] = nextCarrier(l);
+          if (boardDwell > 0.25 && (ahead < 0.45 || ahead > l.LOOP - 0.6)) { boardDwell = 0; board(l, c); } // the chair arrives behind your legs: sit
+        } else { boardDwell = 0; readyL = null; }
       };
       const hopOff = () => { // instant exit: allowed while the chair is low (stations + gentle sections)
         const r = P.riding; if (!r) return false;
+        if (r.cabin) return cabinUse();
         const gy = sampleHeight(P.pos.x, P.pos.z), clr = P.pos.y + 1.2 - gy;
         if (clr > 7.5) { popup("Too high to jump", "Stay seated: you can hop off near the stations or low sections (E)", "#ffb86b"); return true; }
-        P.pos.y = gy; P.riding = null; P.onFoot = r.wasFoot; P.airborne = false; boardCool = 4; r.c.hold = false; r.c.fast = false;
+        P.pos.y = gy; P.riding = null; P.onFoot = r.wasFoot; P.airborne = false; boardCool = 4; r.c.hold = false; r.c.fast = false; P.cabinShut = 0;
         P.vel.set(0, 0, 0); popup("Hopped off", clr > 2.5 ? "Soft landing" : "Easy exit", "#ffffff");
         return true;
       };
-      const board = (l) => {
-        let best = null, bd = 1e9;
-        for (const c of l.carriers) { const ahead = (l.loadD - c.d + l.LOOP) % l.LOOP; if (ahead < bd) { bd = ahead; best = c; } }
-        best.hold = true; best.fast = false; // the bar comes down / the doors close behind you
-        P.riding = { l, c: best, seat: l.D.kind === "gondola" ? new THREE.Vector3(0.45, -2.42, -0.68) : new THREE.Vector3(-0.28, -1.84, 0.16), wasFoot: P.onFoot, t0: performance.now(), fromP: camera.position.clone(), fromQ: camera.quaternion.clone() };
-        P.vel.set(0, 0, 0); P.airborne = false; P.yaw = 0; P.lookPitch = -0.12; P.camPitch = -0.12;
-        popup(`Riding the ${l.D.name}`, "Drag / click + mouse to look around · unloads automatically at the top", "#ffffff");
+      const board = (l, cc, force) => {
+        if (l.D.kind === "gondola" && !cc) { const [c0] = nextCarrier(l); return boardCabin(l, c0, true); }
+        if (!cc && !force) { const [c1, ah] = nextCarrier(l); if (ah > 3.2 && ah < l.LOOP - 0.6) { popup("Wait for GREEN", "Stand on the load line: the next chair scoops you up as it arrives", "#ffd27a"); return false; } cc = c1; }
+        const best = cc || nextCarrier(l)[0];
+        best.hold = true; best.fast = false;
+        const slot = freeSlot(l, best), an = seatAnchor(l, slot);
+        P.riding = { l, c: best, slot, face: an.face, seat: an.eye.clone(), wasFoot: P.onFoot, t0: performance.now(), fromP: camera.position.clone(), fromQ: camera.quaternion.clone(), phase: 1 };
+        P.vel.set(0, 0, 0); P.airborne = false; P.yaw = 0; P.lookPitch = -0.12; P.camPitch = -0.12; P.liftGlance = 0;
+        popup(`Riding the ${l.D.name}`, "Bar comes down past the terminal · drag / click + mouse to look · unloads automatically at the top", "#ffffff");
+      };
+      // ---- gondola walk-in: doors open on the slow boarding platform; stepping across the threshold unclips your skis into the exterior quiver and puts you inside ----
+      const _cl = new THREE.Vector3(), _cq = new THREE.Quaternion(), _ce = new THREE.Euler(0, 0, 0, "YXZ");
+      const toCab = (c, wp, outV) => { _ce.set(c.pitch, c.yaw, c.roll); _cq.setFromEuler(_ce).invert(); return outV.copy(wp).sub(c.pos).applyQuaternion(_cq); };
+      const cabinStep = (l) => {
+        if (!l.plaza || Math.hypot(P.pos.x - l.loadPt.x, P.pos.z - l.loadPt.z) > 26) return false;
+        for (const c of l.carriers) {
+          if (!c.pos || c.bubble > 0.35 || Math.abs(c.d - l.loadD) > 12) continue;
+          toCab(c, P.pos, _cl); const flY = CAB.fl, dy = _cl.y - flY;
+          if (Math.abs(dy) < 0.6 && _cl.x > -CAB.W / 2 - 0.45 && _cl.x < -CAB.W / 2 + 0.2 && Math.abs(_cl.z) < CAB.door - 0.08) { boardCabin(l, c, false, _cl.z); return true; }
+        }
+        return false;
+      };
+      const boardCabin = (l, c, auto, lz0 = 0) => {
+        c.rack = (c.rack | 0) + (P.onFoot ? 0 : 1);
+        P.riding = { l, c, cabin: true, lx: -CAB.W / 2 + 0.35, lz: clamp(lz0, -0.38, 0.38), sit: null, wasFoot: P.onFoot, racked: !P.onFoot, t0: performance.now(), fromP: camera.position.clone(), fromQ: camera.quaternion.clone(), phase: 1 };
+        P.onFoot = true; P.vel.set(0, 0, 0); P.airborne = false; P.yaw = Math.PI / 2; P.lookPitch = -0.05; P.camPitch = -0.05; P.liftGlance = 0;
+        if (auto) { const sl = freeSlot(l, c); P.riding.sit = sl; P.riding.slot = sl; P.yaw = 0; }
+        popup(`Aboard the ${l.D.name}`, (P.riding.racked ? "Skis clipped into the exterior quiver · " : "") + "WASD walk · E sit / stand at a strap", "#ffffff");
+        clack(c.pos);
+      };
+      const cabinUse = () => { // E inside the cabin: sit on the nearest free seat, or stand up and hold a strap
+        const r = P.riding; if (!r || !r.cabin) return false;
+        if (r.sit !== null) { const an = seatAnchor(r.l, r.sit); r.lx = an.sx; r.lz = clamp(an.sz * 0.4, -0.38, 0.38); r.sit = null; r.slot = undefined; r.st0 = performance.now(); popup("Standing", "Holding an overhead strap", "#ffffff"); return true; }
+        let best = -1, bd = 1e9; const taken = new Set(r.c.netSlots || []); for (const q of r.c.riders || []) if (q.rider && q.rider.c === r.c && q.rider.st > 0) taken.add(q.rider.slot);
+        for (let k = 0; k < 8; k++) { if (taken.has(k)) continue; const an = seatAnchor(r.l, k), d = Math.hypot(an.sx - r.lx, an.sz - r.lz); if (d < bd) { bd = d; best = k; } }
+        if (best >= 0 && bd < 1.4) { r.sit = best; r.slot = best; r.st0 = performance.now(); P.yaw = 0; popup("Seated", "Enjoy the ride", "#ffffff"); }
+        return true;
+      };
+      const cabinWalk = (r, dt) => { // walking in ski boots on the cabin floor, relative to the carrier
+        if (r.sit !== null) return;
+        const fwd = (keys.tuck ? 1 : 0) - (keys.plow ? 1 : 0), str = (keys.right ? 1 : 0) - (keys.left ? 1 : 0); if (!fwd && !str) return;
+        const yy = P.yaw + Math.PI, fx = -Math.sin(yy), fz = -Math.cos(yy), rx = Math.cos(yy), rz = -Math.sin(yy);
+        let mx = fx * fwd + rx * str, mz = fz * fwd + rz * str; const ml = Math.hypot(mx, mz) || 1; mx /= ml; mz /= ml;
+        r.lx += mx * 1.1 * dt; r.lz += mz * 1.1 * dt;
+        const doorOpen = r.c.bubble < 0.3, inDoor = Math.abs(r.lz) < CAB.door - 0.12;
+        r.lz = clamp(r.lz, -0.4, 0.4); r.lx = clamp(r.lx, doorOpen && inDoor ? -CAB.W / 2 - 0.6 : -CAB.W / 2 + 0.25, CAB.W / 2 - 0.25);
+        if (Math.hypot(r.lx, r.lz) < 0.2) { const k = 0.2 / (Math.hypot(r.lx, r.lz) || 1); r.lx *= k; r.lz *= k; } // centre stanchion
+        if (r.lx < -CAB.W / 2 - 0.4) cabinExit(r); // stepped back out onto a platform through the open doors
+      };
+      const cabinExit = (r) => {
+        const c = r.c; _cl.set(-CAB.W / 2 - 0.7, CAB.fl, r.lz); e1.set(c.pitch, c.yaw, c.roll); qq.setFromEuler(e1); _cl.applyQuaternion(qq).add(c.pos);
+        P.pos.set(_cl.x, Math.max(_cl.y, sampleHeight(_cl.x, _cl.z)), _cl.z); P.riding = null; P.onFoot = r.wasFoot; if (r.racked) c.rack = Math.max(0, (c.rack | 0) - 1); P.cabinShut = 0; boardCool = 3; P.vel.set(0, 0, 0); P.yaw += c.yaw;
+        popup("Off the gondola", r.racked ? "Skis back on" : "", "#ffffff");
       };
       const camQ = new THREE.Quaternion(), camE = new THREE.Euler(0, 0, 0, "YXZ"), seatW = new THREE.Vector3();
-      // where the unloading ramp meets the nearest connected groomer: landing point + glide heading (cached per lift)
+      const _fo = { p: new THREE.Vector3() };
+      const freshPose = (r) => { const l = r.l, c = r.c; l.path(dAtT(l, clockNow() + c.idx * l.gapT), _fo); return _fo; }; // the carrier exactly where this frame will draw it (no one-frame camera lag)
       const exitInfo = (l) => {
         if (l._exit) return l._exit;
         const off = l.lat.clone().multiplyScalar(l.g + 2.2), pnt = l.path(l.unloadD, { p: new THREE.Vector3() }).p.clone().add(off);
         let gx = l.u.x, gz = l.u.z, bd = 1e9;
         for (const ru of RUNS) { const q0 = ru.pts[0], d0 = Math.hypot(q0[0] - pnt.x, q0[1] - pnt.z); if (d0 < 120 && d0 < bd && ru.groomed) { const q1 = ru.pts[Math.min(2, ru.pts.length - 1)]; const dx = q1[0] - pnt.x, dz = q1[1] - pnt.z, dl = Math.hypot(dx, dz) || 1; bd = d0; gx = dx / dl; gz = dz / dl; } }
+        if (l.D.chute) { gx = l.D.chute.ux; gz = l.D.chute.uz; } // the skier is handed the heading of the graded exit apron
         const gy = sampleHeight(pnt.x, pnt.z), dk = sampleHeight(l.B.x, l.B.z) + 0.05, hang = dk - gy > 1.5; // a station perched on a ledge: unload onto the deck level, then drop naturally under gravity
         return (l._exit = { pnt: new THREE.Vector3(pnt.x, hang ? dk : gy, pnt.z), gx, gz, hang });
       };
       const UNLOAD_T = 1.5, ease01 = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
       const finishUnload = (r) => { // released onto the ramp at ~6 mph: the pose, position and heading already match the normal on-snow view, so nothing snaps
         const ex = exitInfo(r.l);
-        r.c.hold = false; r.c.fast = false;
+        r.c.hold = false; r.c.fast = false; if (r.racked) r.c.rack = Math.max(0, (r.c.rack | 0) - 1); P.cabinShut = 0;
         P.pos.copy(ex.pnt); P.riding = null; P.onFoot = r.wasFoot; P.airborne = !!ex.hang; P.vel.set(0, 0, 0); boardCool = 5;
         P.yaw = Math.atan2(-ex.gx, -ex.gz); P.lookPitch = -0.05; P.camPitch = -0.1;
         if (!r.wasFoot) P.vel.set(ex.gx * 2.7, 0, ex.gz * 2.7); // ~6 mph
         popup("Unload", r.wasFoot ? "Walk off the ramp" : "Gliding off the ramp to the trailhead", "#ffffff");
       };
       const unloadNow = (r) => {
-        const l = r.l, c = r.c; c.hold = false; c.fast = false;
+        const l = r.l, c = r.c; c.hold = false; c.fast = false; if (r.racked) c.rack = Math.max(0, (c.rack | 0) - 1); P.cabinShut = 0;
         const off = l.lat.clone().multiplyScalar(l.g + 2.2), pnt = l.path(Math.max(c.d, l.unloadD), { p: new THREE.Vector3() }).p.clone().add(off);
         P.pos.set(pnt.x, sampleHeight(pnt.x, pnt.z), pnt.z); P.riding = null; P.onFoot = r.wasFoot; P.vel.set(0, 0, 0); boardCool = 5;
         let gx = l.u.x, gz = l.u.z, bd = 1e9;
         for (const ru of RUNS) { const q0 = ru.pts[0], d0 = Math.hypot(q0[0] - pnt.x, q0[1] - pnt.z); if (d0 < 120 && d0 < bd && ru.groomed) { const q1 = ru.pts[Math.min(2, ru.pts.length - 1)]; const dx = q1[0] - pnt.x, dz = q1[1] - pnt.z, dl = Math.hypot(dx, dz) || 1; bd = d0; gx = dx / dl; gz = dz / dl; } }
+        if (l.D.chute) { gx = l.D.chute.ux; gz = l.D.chute.uz; }
         P.yaw = Math.atan2(-gx, -gz); P.lookPitch = -0.05; P.camPitch = -0.1;
         if (!r.wasFoot) P.vel.set(gx * 2.3, 0, gz * 2.3);
         popup("Unload", r.wasFoot ? "Walk off the ramp" : "Ski off the ramp, gliding to the trailhead", "#ffffff");
       };
       const skipToTop = () => { const r = P.riding; if (!r) return false; unloadNow(r); return true; };
-      const rideUpdate = (dt = 1 / 60) => { // keep the player on the chair; staged unload at the top
+      const rideUpdate = (dt = 1 / 60) => { // keep the player on the chair / in the cabin; staged unload at the top
         const r = P.riding; if (!r) return false;
         const c = r.c, l = r.l;
-        if (!r.un && c.d >= l.unloadD - 8 && c.d < l.L + 2) { // ~8 m before the top bullwheel: safety bar swings up / cabin doors slide open, latch click
+        r.ph = !r.un ? (c.bubble > 0.85 ? 2 : 1) : 3; // ridePhase for multiplayer: 1 seated / boarding, 2 bar down (riding), 3 unloading
+        if (r.cabin) { cabinWalk(r, dt); if (!P.riding) return false; P.cabinShut = clamp((c.bubble - 0.6) / 0.4, 0, 1); }
+        const passed = r.dPrev !== undefined && r.dPrev < l.unloadD && (c.d >= l.unloadD || c.d < r.dPrev - 1); r.dPrev = c.d; // robust to long frames: never ride past the unload point
+        if (!r.un && c.d >= l.unloadD - 10 && (c.d < l.unloadD || passed)) { // 10 m before the unload point: safety bar + bubble swing up / cabin doors slide open, latch click
           r.un = { st: 0, t: 0 }; c.hold = false; c.fast = true; latchSnd(c.pos);
-          popup(l.D.kind === "gondola" ? "Doors opening" : "Bar up", "Skis down: get ready to unload", "#ffffff");
+          popup(l.D.kind === "gondola" ? "Doors opening" : "Bar up", l.D.kind === "gondola" ? "Step out onto the platform: skis come back on" : "Tips up, skis down: get ready to unload", "#ffffff");
         }
-        if (r.un && r.un.st === 0 && c.d >= l.unloadD) { r.un.st = 1; r.un.t = 0; scrapeSnd(0.16, 1.5); } // skis touch the snowy unloading ramp
+        if (r.un && r.un.st === 0 && (c.d >= l.unloadD || passed)) { r.un.st = 1; r.un.t = 0; if (!r.cabin) scrapeSnd(0.16, 1.5); } // skis touch the snowy unloading ramp
         if (r.un && r.un.st === 1) { r.un.t += dt; if (r.un.t >= UNLOAD_T) { finishUnload(r); return false; } }
-        if (!r.un && c.d >= l.unloadD && c.d < l.L + 2) { unloadNow(r); return false; }
-        if (false) {
-          const off = l.lat.clone().multiplyScalar(l.g + 2.2), pnt = l.path(c.d, { p: new THREE.Vector3() }).p.clone().add(off);
-          P.pos.set(pnt.x, sampleHeight(pnt.x, pnt.z), pnt.z); P.riding = null; P.onFoot = r.wasFoot; P.vel.set(0, 0, 0); boardCool = 5;
-          // the gate lifts you off the chair and you glide (about 5 mph) down the exit ramp toward the nearest connected trailhead
-          let gx = l.u.x, gz = l.u.z, bd = 1e9;
-          for (const ru of RUNS) { const q0 = ru.pts[0], d0 = Math.hypot(q0[0] - pnt.x, q0[1] - pnt.z); if (d0 < 120 && d0 < bd && ru.groomed) { const q1 = ru.pts[Math.min(2, ru.pts.length - 1)]; const dx = q1[0] - pnt.x, dz = q1[1] - pnt.z, dl = Math.hypot(dx, dz) || 1; bd = d0; gx = dx / dl; gz = dz / dl; } }
-          P.yaw = Math.atan2(-gx, -gz); P.lookPitch = -0.05; P.camPitch = -0.1;
-          if (!r.wasFoot) { P.vel.set(gx * 2.3, 0, gz * 2.3); P.exitGlide = 2.2; }
-          popup("Unload", r.wasFoot ? "Walk off the ramp" : "Ski off the ramp, gliding to the trailhead", "#ffffff");
-          return false;
-        }
-        e1.set(c.pitch, c.yaw, c.roll); qq.setFromEuler(e1);
-        seatW.copy(r.seat).applyQuaternion(qq).add(c.pos);
-        P.pos.set(seatW.x, seatW.y - 1.2, seatW.z);
-        if (r.un && r.un.st === 1) { const e = ease01(r.un.t / UNLOAD_T), ex = exitInfo(l); P.pos.set(lerp(seatW.x, ex.pnt.x, e), lerp(seatW.y - 1.2, ex.pnt.y, e), lerp(seatW.z, ex.pnt.z, e)); }
+        if (!r.un && passed) { unloadNow(r); return false; }
+        { const fp = freshPose(r); e1.set(c.pitch, fp.yaw, c.roll); qq.setFromEuler(e1); seatW.copy(riderEye(r)).applyQuaternion(qq).add(fp.p); }
+        P.pos.set(seatW.x, seatW.y - (r.cabin && r.sit === null ? 1.75 : 1.2), seatW.z);
+        if (r.un && r.un.st === 1) { const e = ease01(r.un.t / UNLOAD_T), ex = exitInfo(l); P.pos.set(lerp(P.pos.x, ex.pnt.x, e), lerp(P.pos.y, ex.pnt.y, e), lerp(P.pos.z, ex.pnt.z, e)); }
         return true;
       };
+      const _eye = new THREE.Vector3();
+      const riderEye = (r) => {
+        if (!r.cabin) return r.seat;
+        if (r.sit !== null) return seatAnchor(r.l, r.sit).eye;
+        return _eye.set(r.lx, CAB.fl + 1.75 - 0.02 * Math.sin(performance.now() * 0.0021), r.lz); // standing at 1.75 m eye height, a slow sway on the strap
+      };
       const _sq = new THREE.Quaternion(), _stq = new THREE.Quaternion(), _stE = new THREE.Euler(0, 0, 0, "YXZ"), _sp = new THREE.Vector3(), _stp = new THREE.Vector3();
-      const rigState = () => { const r = P.riding; if (!r) return null; const e = r.un && r.un.st === 1 ? ease01(r.un.t / UNLOAD_T) : 0; return { k: 1 - e, e, barUp: !!r.un }; };
+      const SIT_T = 0.45;
+      const rigState = () => { // seated-leg blend: knees fold to 90 deg over the 0.45 s sit (with a small cushion bounce), unfold on the stand-up
+        const r = P.riding; if (!r) return null;
+        if (r.cabin) return r.sit !== null ? { k: clamp((performance.now() - (r.st0 || r.t0)) / 450, 0, 1), e: 0, barUp: true, foot: 0, cabin: true } : null;
+        const e = r.un && r.un.st === 1 ? ease01(r.un.t / UNLOAD_T) : 0, s0 = ease01((performance.now() - r.t0) / (SIT_T * 1000));
+        return { k: Math.min(s0, 1 - e), e, barUp: !!r.un, foot: r.un ? 0 : r.c.bubble };
+      };
       const applyCamera = () => {
         const r = P.riding; if (!r) return false;
-        const c = r.c;
-        e1.set(c.pitch, c.yaw, c.roll); qq.setFromEuler(e1);
-        seatW.copy(r.seat).applyQuaternion(qq).add(c.pos);
+        const c = r.c, fp = freshPose(r);
+        e1.set(c.pitch, fp.yaw, c.roll); qq.setFromEuler(e1);
+        seatW.copy(riderEye(r)).applyQuaternion(qq).add(fp.p);
         camera.position.copy(seatW);
-        camE.set(P.lookPitch, Math.PI + P.yaw, 0); camQ.setFromEuler(camE); // look around relative to the seat
+        const face = r.cabin ? (r.sit !== null ? seatAnchor(r.l, r.sit).face : 0) : r.face || 0;
+        camE.set(P.lookPitch, Math.PI + P.yaw + face, 0); camQ.setFromEuler(camE); // look around relative to the seat (cabin camera rides the carrier: zero shake)
         camera.quaternion.copy(qq).multiply(camQ);
-        if (r.un && r.un.st === 1) { // zero-snap stand-up: eye eases from the chair seat down onto the ramp and turns toward the glide heading
+        if (r.un && r.un.st === 1) { // zero-snap stand-up: eye rises from the 0.52 m seat to standing height on the ramp and turns toward the glide heading
           const ex = exitInfo(r.l), e = ease01(r.un.t / UNLOAD_T);
           _sp.copy(camera.position); _sq.copy(camera.quaternion);
-          _stp.set(ex.pnt.x, ex.pnt.y + (r.wasFoot ? 1.74 : 1.68) - 0.05 * Math.sin(Math.PI * Math.min(1, r.un.t / 0.55)) * (1 - e), ex.pnt.z);
+          _stp.set(ex.pnt.x, ex.pnt.y + (r.wasFoot || r.cabin ? 1.74 : 1.68) - 0.05 * Math.sin(Math.PI * Math.min(1, r.un.t / 0.55)) * (1 - e), ex.pnt.z);
           _stq.setFromEuler(_stE.set(-0.1, Math.atan2(-ex.gx, -ex.gz), 0));
           camera.position.lerpVectors(_sp, _stp, e); camera.quaternion.slerpQuaternions(_sq, _stq, e);
           return true;
         }
-        const k = clamp((performance.now() - r.t0) / 700, 0, 1);
-        if (k < 1) { const ek = 1 - Math.pow(1 - k, 3); camera.position.lerpVectors(r.fromP, seatW, ek); camera.quaternion.slerpQuaternions(r.fromQ, camera.quaternion.clone(), ek); } // carried up onto the chair, no snap
+        const ms = performance.now() - r.t0, k = clamp(ms / (r.cabin ? 600 : SIT_T * 1000), 0, 1);
+        if (!r.cabin && ms < 1100) camera.position.y -= 0.035 * Math.sin(Math.min(1, Math.max(0, (ms - SIT_T * 1000) / 650)) * Math.PI) * Math.exp(-Math.max(0, ms - SIT_T * 1000) / 400); // weight settles on the cushion: a small suspension bounce
+        if (k < 1) { const ek = 1 - Math.pow(1 - k, 3); camera.position.lerpVectors(r.fromP, camera.position, ek); camera.quaternion.slerpQuaternions(r.fromQ, camera.quaternion.clone(), ek); } // lerp onto the exact seat slot, no snap
         return true;
       };
-      const _spo = { p: new THREE.Vector3() };
-      const syncPhase = (li, hp) => { // multiplayer: line the chairs up with the room host's (chairs are identical, so only the phase modulo the chair gap matters)
-        const l = lifts[li]; if (!l || (P.riding && P.riding.l === l)) return false;
-        const gap = l.gapT, v = l.D.v; let dt = (((hp - l.phase) / v) % gap + gap) % gap;
-        if (dt < 0.35 || dt > gap - 0.35) return false;
-        for (let t = 0; t < dt; t += 0.1) { const h2 = Math.min(0.1, dt - t); for (const c of l.carriers) { l.path(c.d, _spo); c.v = l.speedAt(_spo.dist); c.d = (c.d + c.v * h2) % l.LOOP; } }
-        return true;
+      const syncPhase = () => false; // (superseded: carriers are a pure function of the synchronized world clock)
+      const setClock = (hostT) => { const est = hostT - Date.now() / 1000 + CLK.frozen; CLK.off = CLK.n ? Math.max(CLK.off - 0.01, est) : est; CLK.n = (CLK.n || 0) + 1; }; // max-filtered one-way estimate (latency only ever makes it smaller)
+      const glance = () => { // approach cue for the light bar + over-the-shoulder glance as the chair comes round behind you
+        if (!readyL || P.riding) return 0; const [, ahead] = nextCarrier(readyL); const tt = ahead / Math.max(0.3, readyL.D.vs); return tt < 2.6 ? 0.35 : 0;
       };
-      return { lifts, update, nearLoad, board, rideUpdate, applyCamera, autoBoard, hopOff, skipToTop, exitInfo, rigState, syncPhase };
+      return { lifts, update, nearLoad, board, rideUpdate, applyCamera, autoBoard, hopOff, skipToTop, exitInfo, rigState, syncPhase, seatAnchor, capOf, setClock, clockNow, cabinUse, glance, freeSlot, CAB, lastT: () => CLK.prevWt, clockOff: () => CLK.off,
+        qaBoardGuest: (li) => { // QA: hand the head of a queue straight to the carrier at the load line (the same conversion the plaza does when a guest arrives in time)
+          const l = lifts[li], pz = l.plaza; if (!pz) return null; const p = [].concat(...pz.lanes).find((q) => q.q.state === "wait"); if (!p) return "no guest";
+          let c = l.carriers[0]; for (const c2 of l.carriers) if (Math.abs(c2.d - l.loadD) < Math.abs(c.d - l.loadD)) c = c2;
+          const seat = guestSeat(l, c); if (seat === null) return "full"; const an = seatAnchor(l, seat); c.riders = c.riders || []; if (!c.riders.includes(p)) c.riders.push(p);
+          p.rider = { l, c, sx: an.sx, sy: an.sy, sz: an.sz, face: an.face, slot: seat, st: 0, t: 0, q: true, ch: l.D.kind !== "gondola" }; p.q.state = "ride"; p.q.s0 = p.scale || 1; if (l.D.kind === "gondola") c.rack = (c.rack | 0) + 1;
+          return { carrier: c.idx, d: +c.d.toFixed(1), seat }; } };
     })();
 
     const patrolMat = plain(0xc8102e, 0.6), whiteM = plain(0xf2f2f2, 0.6), bambooMat = plain(0xd8b46a, 0.6), orangeM = plain(0xff6a00, 0.5), snowcatRed = plain(0xd0181e, 0.35, 0.3);
@@ -7579,7 +8419,6 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
           const x2 = t.x(z + 14) + side * (t.hw + 9), y2 = sampleHeight(x2, z + 14), len = Math.hypot(x2 - x, 14, y2 - y);
           f.iget("ropeL", cylGeo, orangeM, (x2 - x) / 2, 1.3 + (y2 - y) / 2, 7, Math.atan2(x2 - x, 14), Math.PI / 2 - Math.atan2(y2 - y, Math.hypot(x2 - x, 14)), 0, 0.012, len, 0.012, undefined, false);
           if (Math.floor(z) % 210 < 14) { f.box(timberMat, 1.6, 0.4, 0.05, 0, 1.15, 0.05, side * 0.5, 0, 0, 0x2a1a10); label(f.sub(0, 0, 0.05, side * 0.5), "Area Boundary", 0, 1.15, 0, 0, 1.5, 0.32, true, 0.06); }
-          addObstacle({ x, z, y, h: 1.8, r: 0.12 });
         }
       }
     }
@@ -7693,17 +8532,15 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
     {
       const rg = mulberry32(777);
       for (const l of liftSys.lifts) {
-        const kind = l.D.kind, cap = kind === "gondola" ? 6 : kind === "triple" ? 3 : 4;
+        const kind = l.D.kind, cap = liftSys.capOf(l);
         l.carriers.forEach((c, ci) => {
-          const occ = rg() < 0.62 ? 1 + Math.floor(rg() * Math.min(cap, kind === "gondola" ? 5 : cap)) : 0;
+          c.riders = c.riders || [];
+          const occ = rg() < 0.62 ? 1 + Math.floor(rg() * Math.min(cap, kind === "gondola" ? 5 : cap - 1)) : 0; // always leave seats free for players and queue guests
           const seats = []; for (let k = 0; k < cap; k++) seats.push(k);
           for (let k = seats.length - 1; k > 0; k--) { const j = Math.floor(rg() * (k + 1)); [seats[k], seats[j]] = [seats[j], seats[k]]; }
           for (let k = 0; k < occ; k++) {
-            const sk = seats[k]; let sx, sz = 0, face = 0;
-            if (kind === "gondola") { const row = sk < 3 ? 0 : 1, col = sk % 3; sx = (col - 1) * 0.45; sz = row ? 0.68 : -0.68; face = row ? Math.PI : 0; }
-            else sx = (sk - (cap - 1) / 2) * 0.56;
-            const sy = -l.D.hang + (kind === "gondola" ? 0.5 : 0.2) + 0.14;
-            person({ x: 0, z: 0, y: -500, pose: "sit", rider: { l, c, sx, sy, sz, face, st: 0, t: 0 }, scale: 0.95 + rg() * 0.1, hatKind: rg() < 0.4 ? "helmet" : undefined });
+            const sk = seats[k], an = liftSys.seatAnchor(l, sk);
+            c.riders.push(person({ x: 0, z: 0, y: -500, pose: "sit", rider: { l, c, sx: an.sx, sy: an.sy, sz: an.sz, face: an.face, slot: sk, st: 0, t: 0, ch: kind !== "gondola" }, scale: 0.95 + rg() * 0.1, hatKind: rg() < 0.4 ? "helmet" : undefined }));
           }
         });
       }
@@ -7753,6 +8590,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
       mk("hat", beanieG, knitMat, N); mk("helm", helmetG, bootM, N); mk("pom", pomG, knitMat, N); mk("scarf", scarfG, knitMat, N);
       mk("uArm", uArmG, puffMat, N * 2); mk("fArm", fArmG, puffMat, N * 2); mk("hand", handG, skinMat, N * 2);
       mk("thigh", thighG, clothM, N * 2); mk("shin", shinG, clothM, N * 2); mk("boot", bootG, bootM, N * 2);
+      const mugG = new THREE.CylinderGeometry(0.034, 0.029, 0.085, 10).translate(0, 0.012, 0.012); mk("mug", mugG, plain(0xffffff, 0.35, 0.02), N); parts.mug.castShadow = false; // hot drinks held by lodge patrons and baristas
       const skiG = new THREE.BoxGeometry(0.09, 0.025, 1.7); { const pa = skiG.attributes.position; for (let k = 0; k < pa.count; k++) { const zz = pa.getZ(k); if (zz > 0.7) pa.setY(k, pa.getY(k) + (zz - 0.7) * 0.12); } skiG.computeVertexNormals(); }
       const boardG = new THREE.BoxGeometry(1.5, 0.03, 0.27); { const pa = boardG.attributes.position; for (let k = 0; k < pa.count; k++) { const xx = Math.abs(pa.getX(k)); if (xx > 0.62) pa.setY(k, pa.getY(k) + (xx - 0.62) * 0.18); } boardG.computeVertexNormals(); }
       const poleG = new THREE.CylinderGeometry(0.009, 0.009, 1.15, 5).translate(0, -0.575, 0);
@@ -7771,6 +8609,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
         parts.board.setColorAt(i, col.set(p.skiCol || 0xffffff)); for (const s of [0, 1]) { parts.ski.setColorAt(i * 2 + s, col.set(p.skiCol || 0xffffff)); parts.pole.setColorAt(i * 2 + s, col.set(0x222222)); }
         if (p.pose !== "ski" && p.pose !== "glide") { parts.ski.setMatrixAt(i * 2, zero); parts.ski.setMatrixAt(i * 2 + 1, zero); parts.pole.setMatrixAt(i * 2, zero); parts.pole.setMatrixAt(i * 2 + 1, zero); }
         if (p.pose !== "board") parts.board.setMatrixAt(i, zero);
+        parts.mug.setMatrixAt(i, zero); parts.mug.setColorAt(i, col.set([0xf4efe6, 0xb0262c, 0x1d3a6b, 0x2d5a3a, 0x3a2a1c][i % 5]));
       });
       for (const k in parts) parts[k].instanceColor.needsUpdate = true;
       const R0 = new THREE.Matrix4(), P0 = new THREE.Matrix4(), S0 = new THREE.Matrix4(), A = new THREE.Matrix4(), B = new THREE.Matrix4(), t = new THREE.Matrix4();
@@ -7840,19 +8679,24 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
           const T = now + p.phase;
           if (p.net) { // another player (multiplayer): position / pose are driven by the net layer; chair riders are pinned to the local copy of their chair
             p.drawn = false;
+            if (p.lookBoard && (p.pose === "ski" || p.pose === "glide")) p.pose = "board";
+            const bd = p.pose === "board"; if (p._bd !== bd) { p._bd = bd; if (!bd) parts.board.setMatrixAt(i, zero); }
             const sk = p.pose === "ski" || p.pose === "glide";
             if (p._sk !== sk) { p._sk = sk; if (!sk) for (const sd of [0, 1]) { parts.ski.setMatrixAt(i * 2 + sd, zero); parts.pole.setMatrixAt(i * 2 + sd, zero); } }
-            if (p.nr && p.nr.c.pos) { const R = p.nr; e1c.set(R.c.pitch, R.c.yaw, R.c.roll); qc.setFromEuler(e1c); vtmp.set(R.sx, R.sy - p.hipH * p.scale, R.sz).applyQuaternion(qc).add(R.c.pos); p.x = vtmp.x; p.y = vtmp.y; p.z = vtmp.z; p.yaw = R.c.yaw + R.face; p.lean = 0; p.pose = "sit"; }
+            if (p.nr && p.nr.c.pos) { const R = p.nr; e1c.set(R.c.pitch, R.c.yaw, R.c.roll); qc.setFromEuler(e1c); vtmp.set(R.sx, R.sy - p.hipH * p.scale, R.sz).applyQuaternion(qc).add(R.c.pos); p.x = vtmp.x; p.y = vtmp.y; p.z = vtmp.z; p.yaw = R.c.yaw + R.face; p.lean = 0; p.pose = R.stand ? "stand" : "sit"; }
             if (((tickN + i) & 3) && (p.x - P.pos.x) * (p.x - P.pos.x) + (p.z - P.pos.z) * (p.z - P.pos.z) > 10000) return; // other players beyond 100 m: limbs and skis update on every 4th tick
           }
           if (p.rider) { // ---- lift passenger state machine ----
             const R = p.rider, c = R.c, l = R.l;
-            const onLine = c.pos && c.d >= l.loadD - 3 && c.d < l.unloadD && !(P.riding && P.riding.c === c) && !c.netOcc;
-            if (R.st === 0 && onLine) { R.st = 1; p.pose = "sit"; parts.ski.setMatrixAt(i * 2, zero); parts.ski.setMatrixAt(i * 2 + 1, zero); parts.pole.setMatrixAt(i * 2, zero); parts.pole.setMatrixAt(i * 2 + 1, zero); }
+            const yieldSeat = (P.riding && P.riding.c === c && P.riding.slot === R.slot) || (c.netSlots && c.netSlots.has(R.slot)); // NPCs always leave a real player's seat slot free
+            const onLine = c.pos && c.d >= l.loadD - (R.q ? 4 : 3) && c.d < l.unloadD && !yieldSeat;
+            const popOK = R.q || !c.pos || Math.hypot(c.pos.x - P.pos.x, c.pos.z - P.pos.z) > 70; // pre-seated riders never appear out of thin air in view: near you, seats fill from the queue
+            if (R.st === 0 && onLine && popOK) { R.st = 1; p.pose = "sit"; if (!R.q && l.D.kind === "gondola" && !R.racked) { R.racked = true; c.rack = (c.rack | 0) + 1; } parts.ski.setMatrixAt(i * 2, zero); parts.ski.setMatrixAt(i * 2 + 1, zero); parts.pole.setMatrixAt(i * 2, zero); parts.pole.setMatrixAt(i * 2 + 1, zero); }
             else if (R.st === 1 && !onLine) {
-              if (c.d >= l.unloadD && c.d < l.L + 2 && !(P.riding && P.riding.c === c)) { // ski off the top ramp
+              if (c.d >= l.unloadD && c.d < l.L + 2 && !yieldSeat) { // ski off the top ramp
+                if (l.D.kind === "gondola" && (R.q || R.racked)) { c.rack = Math.max(0, (c.rack | 0) - 1); R.racked = false; } // skis back out of the quiver
                 R.st = 3; R.t = 0; p.pose = "standup"; p.suK = 0; R.ex = liftSys.exitInfo(l); p.lean = 0; R.jx = (Math.random() - 0.5) * 1.3; R.jz = (Math.random() - 0.5) * 1.3; R.dur = 1.0 + Math.random() * 0.3;
-              } else { R.st = 0; p.y = -500; }
+              } else { R.st = 0; p.y = -500; if (R.racked) { c.rack = Math.max(0, (c.rack | 0) - 1); R.racked = false; } if (R.q) { p.rider = null; p.q.state = "gone"; p.q.t = 2 + Math.random() * 4; p.scale = 0.001; } }
             }
             if (R.st === 3) { // stand-up: bar up, skis dip toward the ramp, knees extend, poles swing forward, then the glide-off
               R.t += step; const u = Math.min(1, R.t / R.dur), e = u * u * (3 - 2 * u); p.suK = e;
@@ -7864,12 +8708,14 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
             } else if (R.st === 2) {
               R.t += step; R.px += R.vx * step; R.pz += R.vz * step; R.vx *= 1 - 0.15 * step; R.vz *= 1 - 0.15 * step;
               p.x = R.px; p.z = R.pz; p.y = sampleHeight(p.x, p.z) + 0.03; p.lean = 0;
+              if (R.t > 9 && R.q) { p.rider = null; p.y = -500; p.pose = "glide"; p.q.state = "gone"; p.q.t = 3 + Math.random() * 6; p.scale = 0.001; } // carved away down the trail: back into the base-area queue later
               if (R.t > 9) { R.st = 0; p.y = -500; p.pose = "sit"; parts.ski.setMatrixAt(i * 2, zero); parts.ski.setMatrixAt(i * 2 + 1, zero); parts.pole.setMatrixAt(i * 2, zero); parts.pole.setMatrixAt(i * 2 + 1, zero); }
             } else if (R.st === 1) {
               e1c.set(c.pitch, c.yaw, c.roll); qc.setFromEuler(e1c); vtmp.set(R.sx, R.sy - p.hipH * p.scale, R.sz).applyQuaternion(qc).add(c.pos);
               p.x = vtmp.x; p.y = vtmp.y; p.z = vtmp.z; p.yaw = c.yaw + R.face; p.lean = 0;
-              p.pose = "sit";
-            } else { p.y = -500; p.drawn = false; return; }
+              p.pose = "sit"; p.footRest = R.ch ? c.bubble : -1; // boots on the footrest stirrups once the bar is down
+            } else { p.y = -500; p.drawn = false; if (p._hid) return; p._hid = true; } // render once below the snow, then skip
+            if (R.st) p._hid = false;
             // distant riders update at a quarter rate (position only moves at lift speed, so it is invisible at range)
             if (Math.hypot(p.x - P.pos.x, p.z - P.pos.z) > 150 && ((tickN + i) & 3)) return;
           } else if (p.trail !== undefined && p.mode) plazaStep(p, i, step, now);
@@ -7902,7 +8748,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
           if (far && p.drawn && !p.rider && !p.mode) return;
           p.drawn = true;
           let hip = p.hipH, lean = 0.04, tilt = 0, thL = 0, thR = 0, knL = 0.05, knR = 0.05, arL = 0.08, arR = 0.08, abL = 0.12, abR = 0.12, elL = 0.25, elR = 0.25, headY = 0, headP = 0, sway = 0;
-          const br = Math.sin(T * 1.6) * 0.012; // breathing
+          let br = Math.sin(T * 1.7 + p.phase) * 0.019; // breathing: visible chest rise, every frame
           switch (p.pose) {
             case "walk": { const ph = p.wph * Math.PI, s = Math.sin(ph); thL = -0.42 * s; thR = 0.42 * s; knL = 0.08 + 0.55 * Math.max(0, -Math.sin(ph - 0.6)); knR = 0.08 + 0.55 * Math.max(0, Math.sin(ph - 0.6)); arL = 0.38 * s; arR = -0.38 * s; elL = elR = 0.35; hip += 0.025 * Math.abs(Math.cos(ph)) - 0.02; lean = 0.08; headY = Math.sin(T * 0.3) * 0.25; break; }
             case "sit": thL = thR = -1.5; knL = knR = 1.5; hip = p.hipH; arL = arR = -0.55; elL = elR = 0.9; lean = 0.05 + Math.sin(T * 0.4) * 0.04; headY = Math.sin(T * 0.23) * 0.35; elR += Math.max(0, Math.sin(T * 0.5)) * 0.6; break;
@@ -7920,12 +8766,42 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
             case "carry": arR = -2.6; elR = 1.9; abR = 0.1; arL = 0.15 + 0.08 * Math.sin(T); sway = Math.sin(T * 0.6) * 0.03; break;
             default: arL = 0.06 + Math.sin(T * 0.5) * 0.03; arR = 0.06 - Math.sin(T * 0.5) * 0.03; sway = Math.sin(T * 0.35) * 0.035; headY = Math.sin(T * 0.27) * 0.3;
           }
+          // ---- continuous procedural idle layer: weight shifts, glances at neighbours / the fire, sipping a hot drink, small hand gestures (all poses that are not mid-stride) ----
+          let mugSide = -1, sipW = 0;
+          if (!p.net && !p.rider && p.pose !== "walk" && p.pose !== "ski" && p.pose !== "glide" && p.pose !== "board" && p.pose !== "unclip" && p.pose !== "standup") {
+            const ph = p.phase, seated = p.pose === "sit" || p.pose === "stool" || p.pose === "lounge";
+            lean += Math.sin(T * 1.7 + ph) * 0.012; // chest rise tips the torso a hair
+            if (p.glance === undefined) { // who / what this person looks toward: the nearest neighbour in earshot, else the nearest fire, else a casual look about
+              let best = 36, bx = 0, bz = 0, found = false;
+              for (let q = 0; q < people.length; q++) { const o = people[q]; if (o === p || o.y < -100 || Math.abs(o.y - p.y) > 1.6) continue; const dx = o.x - p.x, dz = o.z - p.z, d2 = dx * dx + dz * dz; if (d2 > 0.25 && d2 < best) { best = d2; bx = dx; bz = dz; found = true; } }
+              let bf = 81, fx = 0, fz = 0, fnd = false;
+              for (const fp of firepits) { if (Math.abs(fp.pos.y - p.y) > 4) continue; const dx = fp.pos.x - p.x, dz = fp.pos.z - p.z, d2 = dx * dx + dz * dz; if (d2 < bf) { bf = d2; fx = dx; fz = dz; fnd = true; } }
+              p.glance2 = fnd ? Math.atan2(fx, fz) - p.yaw : 0.8; p.glance2 = Math.atan2(Math.sin(p.glance2), Math.cos(p.glance2));
+              p.glance = found ? Math.atan2(bx, bz) - p.yaw : (rr() < 0.5 ? 0.8 : -0.8); p.glance = Math.atan2(Math.sin(p.glance), Math.cos(p.glance));
+              p.mugOK = !seated && (p.pose === "stand" || p.pose === "talk" || p.pose === "browse") && ((p.phase * 7.13) % 1) < 0.55;
+            }
+            const gp = 7 + (ph % 5), gt = T / gp, gu = gt - Math.floor(gt), gw = smoothstep(0.5, 0.58, gu) * (1 - smoothstep(0.76, 0.86, gu)), tgt = (Math.floor(gt) & 1) ? p.glance2 : p.glance; // glances alternate between people and the fireplace
+            headY += clamp(tgt, -1.15, 1.15) * gw + Math.sin(T * 0.9 + ph) * 0.05; headP += -0.04 * gw + Math.sin(T * 0.6 + ph * 2) * 0.025;
+            if (!seated) { // shift weight from one boot to the other
+              const ws = Math.sin(T * 0.5 + ph * 3.1), wp = Math.max(0, ws), wn = Math.max(0, -ws);
+              sway += ws * 0.022; thL += wp * 0.07; knL += wp * 0.12; thR += wn * 0.07; knR += wn * 0.12; hip -= Math.abs(ws) * 0.006;
+              if (p.mugOK) { // a hot drink in hand: rest at the chest, lift to sip now and then
+                const sp = 11 + (ph % 6), su = T / sp - Math.floor(T / sp); sipW = smoothstep(0.62, 0.68, su) * (1 - smoothstep(0.8, 0.86, su)); mugSide = p.pose === "talk" ? 0 : 1;
+                if (mugSide) { arR = lerp(-0.75, -1.95, sipW); elR = lerp(1.25, 1.8, sipW); abR = 0.1; } else { arL = lerp(-0.75, -1.95, sipW); elL = lerp(1.25, 1.8, sipW); abL = 0.1; }
+                headP += 0.14 * sipW;
+              } else if (p.pose === "stand" || p.pose === "browse") { const g = Math.sin(T * 1.3 + ph) * Math.sin(T * 0.45 + ph * 1.7); arR += -0.3 * Math.max(0, g); elR += 0.35 * Math.max(0, g); arL += 0.08 * Math.sin(T * 0.7 + ph); } // idle hand gestures
+            }
+          }
           const sc = p.scale;
           R0.makeTranslation(p.x, p.y, p.z); ry2(R0, p.yaw + (p.pose === "board" ? Math.PI / 2 : 0)); if (p.lean) rz(R0, p.pose === "board" ? 0 : p.lean); if (p.lean && p.pose === "board") rx(R0, -p.lean); R0.multiply(t.makeScale(sc, sc, sc));
           if (p.pose === "ski" || p.pose === "glide" || p.pose === "standup") {
             const su = p.pose === "standup", ek = su ? (p.suK || 0) : 1;
             for (const sd of [0, 1]) { const sg = sd ? 1 : -1; A.copy(R0); tr(A, sg * 0.13, 0.025, 0.05); if (su) rx(A, 0.35 * (1 - ek) + 0.14 * Math.sin(Math.PI * ek)); parts.ski.setMatrixAt(i * 2 + sd, A); B.copy(R0); tr(B, sg * 0.36, 0.95, 0.28); rx(B, 0.55 + (su ? 0.8 * (1 - ek) : 0)); rz(B, sg * 0.12); parts.pole.setMatrixAt(i * 2 + sd, B); }
           } else if (p.pose === "board") { A.copy(R0); tr(A, 0, 0.03, 0); parts.board.setMatrixAt(i, A); }
+          else if (p.pose === "sit" && p.rider && p.rider.ch && p.rider.st === 1) { // chair riders keep their skis on: dangling tips-down, then resting level on the footrest stirrups once the bar is down
+            const fr = clamp(p.footRest || 0, 0, 1);
+            for (const sd of [0, 1]) { const sg = sd ? 1 : -1; A.copy(R0); tr(A, sg * 0.14, p.hipH - 0.5 + 0.1 * fr, 0.47 + 0.04 * fr); rx(A, lerp(0.42, 0.12, fr) + Math.sin(T * 0.9 + sd) * 0.03 * (1 - fr)); parts.ski.setMatrixAt(i * 2 + sd, A); parts.pole.setMatrixAt(i * 2 + sd, zero); }
+          }
           P0.copy(R0); tr(P0, sway, hip, 0); rx(P0, tilt);
           parts.hip.setMatrixAt(i, A.copy(P0).multiply(t.makeTranslation(0, 0.02, 0)));
           S0.copy(P0); rx(S0, lean); rz(S0, sway * 0.8);
@@ -7938,6 +8814,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
           parts.hat.setMatrixAt(i, hk === "helmet" ? zero : A.copy(hd).multiply(t.makeTranslation(0, hk === "hair" ? 0.012 : 0.03, -0.008)).multiply(t.makeScale(hk === "hair" ? 0.98 : 1, hk === "hair" ? 0.75 : 1, 1.02)));
           parts.helm.setMatrixAt(i, hk === "helmet" ? A.copy(hd).multiply(t.makeTranslation(0, 0.015, 0)) : zero);
           parts.pom.setMatrixAt(i, hk === "beanie" ? A.copy(hd).multiply(t.makeTranslation(0, 0.15, -0.01)) : zero);
+          let mugDone = false;
           for (const sd of [0, 1]) {
             const sg = sd ? 1 : -1, j = i * 2 + sd;
             const ar = sd ? arR : arL, ab = sd ? abR : abL, el = sd ? elR : elL, th = sd ? thR : thL, kn = sd ? knR : knL;
@@ -7947,6 +8824,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
             parts.fArm.setMatrixAt(j, A);
             tr(A, 0, -0.27, 0);
             parts.hand.setMatrixAt(j, A);
+            if (sd === mugSide) { parts.mug.setMatrixAt(i, B.copy(A).multiply(t.makeRotationX(-(ar - el)))); mugDone = true; } // the cup stays upright in the hand while the arm moves
             B.copy(P0); tr(B, sg * (p.pose === "board" ? 0.24 : 0.1), -0.02, 0); rx(B, th);
             parts.thigh.setMatrixAt(j, B);
             tr(B, 0, -0.45, 0); rx(B, kn);
@@ -7954,12 +8832,136 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
             tr(B, 0, -0.43, 0); rx(B, -th - kn - tilt);
             parts.boot.setMatrixAt(j, B);
           }
+          if (!mugDone) parts.mug.setMatrixAt(i, zero);
         });
         for (const k in parts) parts[k].instanceMatrix.needsUpdate = true;
       };
-      return { update, count: N };
+      const recolor = (p, l) => { // a player's chosen outfit: jacket, bibs, headgear, gloves, ski / board colour
+        const i = people.indexOf(p); if (i < 0 || !l) return; const G = GEARS[l.gear] || GEARS.carver, cc = new THREE.Color();
+        p.jacket = l.jacket; p.pants = l.bibs; p.hatKind = l.head === "beanie" ? "beanie" : "helmet"; p.hat = l.head === "beanie" ? l.beanie : l.helmet; p.skiCol = G.col; p.lookBoard = G.board;
+        const set = (n, k, hex) => parts[n].setColorAt(k, cc.set(hex));
+        set("torso", i, l.jacket); set("hip", i, l.bibs); set("hat", i, p.hat); set("helm", i, p.hat);
+        for (const s of [0, 1]) { set("uArm", i * 2 + s, l.jacket); set("fArm", i * 2 + s, l.jacket); set("hand", i * 2 + s, l.gloves); set("thigh", i * 2 + s, l.bibs); set("shin", i * 2 + s, l.bibs); parts.ski.setColorAt(i * 2 + s, cc.set(G.col)); }
+        parts.board.setColorAt(i, cc.set(G.col));
+        for (const k of ["torso", "hip", "hat", "helm", "uArm", "fArm", "hand", "thigh", "shin", "ski", "board"]) parts[k].instanceColor.needsUpdate = true;
+      };
+      return { update, count: N, recolor };
     })();
 
+
+    /* ================= sanitizeInteriors(): one fast pass over the recorded props (before the kit is merged) =================
+       sconces + paintings snap flush (0.02 m) onto the nearest interior wall plane (orphans with no wall within 1.2 m are deleted with their glow),
+       floor props snap to the floor surface under them and are height-clamped, plants/trees keep 1.8 m clear of every doorway and stair, every hanging
+       fixture gets a continuous rod up to the ceiling, and detached dark-wood atrium partitions are removed. */
+    const sanitizeInteriors = () => {
+      if (DRY || SAN.done) return SAN.rep; SAN.done = true;
+      const t0 = performance.now(), rep = { props: SAN.props.length, hangs: SAN.hangs.length, sconcesSnapped: 0, sconcesDeleted: 0, postersSnapped: 0, postersDeleted: 0, floorSnapped: 0, clamped: 0, doorClearedMoved: 0, doorClearedDeleted: 0, rods: 0, rodsNoCeiling: 0, partitionsRemoved: 0, partitions: [] };
+      const CELL = 4, kc = (x, z) => Math.floor(x / CELL) * 8192 + Math.floor(z / CELL), want = new Set();
+      const wantAt = (x, z, r) => { for (let a = -r; a <= r; a += CELL) for (let b = -r; b <= r; b += CELL) want.add(kc(x + a, z + b)); };
+      const wp = (r) => (r.w0 || (r.w0 = r.f.world(r.x, r.y === undefined ? 0 : r.y, r.z)));
+      for (const r of SAN.props) wantAt(wp(r).x, wp(r).z, 4);
+      for (const h of SAN.hangs) wantAt(h.x, h.z, 2);
+      for (const zn of SAN.zones) for (let x = zn.x0; x <= zn.x1; x += CELL) for (let z = zn.z0; z <= zn.z1; z += CELL) wantAt(x, z, 0);
+      const SL = new Map(), WL = new Map(), PN = [], add = (m, k, a) => { let l = m.get(k); if (!l) m.set(k, (l = [])); l.push(a); };
+      const zoneOf = (b) => SAN.zones.find((zn) => b[0] >= zn.x0 - 0.2 && b[3] <= zn.x1 + 0.2 && b[2] >= zn.z0 - 0.2 && b[5] <= zn.z1 + 0.2 && b[4] > zn.y0 && b[1] < zn.y1);
+      for (const [mat, list] of kit) for (const g of list) {
+        if (!g.boundingBox) g.computeBoundingBox(); const b = g.boundingBox, sx = b.max.x - b.min.x, sy = b.max.y - b.min.y, sz = b.max.z - b.min.z;
+        if (sx > 120 || sz > 120 || sx + sz < 0.15) continue;
+        const cx0 = Math.floor(b.min.x / CELL), cx1 = Math.floor(b.max.x / CELL), cz0 = Math.floor(b.min.z / CELL), cz1 = Math.floor(b.max.z / CELL);
+        if ((cx1 - cx0 + 1) * (cz1 - cz0 + 1) > 600) continue;
+        let hit = false; for (let x = cx0; x <= cx1 && !hit; x++) for (let z = cz0; z <= cz1; z++) if (want.has(x * 8192 + z)) { hit = true; break; } if (!hit) continue;
+        const arr = [b.min.x, b.min.y, b.min.z, b.max.x, b.max.y, b.max.z, g];
+        const slab = sy <= 0.7 && sx * sz >= 3 && Math.min(sx, sz) >= 0.8, wall = sy >= 0.3 && Math.min(sx, sz) <= 1.4 && Math.max(sx, sz) >= 0.3;
+        for (let x = cx0; x <= cx1; x++) for (let z = cz0; z <= cz1; z++) { if (slab) add(SL, x * 8192 + z, arr); if (wall) add(WL, x * 8192 + z, arr); }
+        if (wall && sy >= 1.6 && Math.min(sx, sz) <= 0.45 && (mat === darkWoodMat || mat === timberMat) && zoneOf(arr)) PN.push([mat, arr]);
+      }
+      for (const [key, e] of inst) { // instanced boxes (most walls, columns and panels) join the same spatial index
+        if (!key.startsWith("box|")) continue;
+        for (const m of e.ms) {
+          const q = m.elements, hx = (Math.abs(q[0]) + Math.abs(q[4]) + Math.abs(q[8])) / 2, hy = (Math.abs(q[1]) + Math.abs(q[5]) + Math.abs(q[9])) / 2, hz = (Math.abs(q[2]) + Math.abs(q[6]) + Math.abs(q[10])) / 2;
+          const sx = hx * 2, sy = hy * 2, sz = hz * 2; if (sx > 120 || sz > 120 || sx + sz < 0.15) continue;
+          const cx0 = Math.floor((q[12] - hx) / CELL), cx1 = Math.floor((q[12] + hx) / CELL), cz0 = Math.floor((q[14] - hz) / CELL), cz1 = Math.floor((q[14] + hz) / CELL);
+          if ((cx1 - cx0 + 1) * (cz1 - cz0 + 1) > 600) continue;
+          let hit = false; for (let x = cx0; x <= cx1 && !hit; x++) for (let z = cz0; z <= cz1; z++) if (want.has(x * 8192 + z)) { hit = true; break; } if (!hit) continue;
+          const arr = [q[12] - hx, q[13] - hy, q[14] - hz, q[12] + hx, q[13] + hy, q[14] + hz, null];
+          const slab = sy <= 0.7 && sx * sz >= 3 && Math.min(sx, sz) >= 0.8, wall = sy >= 0.3 && Math.min(sx, sz) <= 1.4 && Math.max(sx, sz) >= 0.3;
+          for (let x = cx0; x <= cx1; x++) for (let z = cz0; z <= cz1; z++) { if (slab) add(SL, x * 8192 + z, arr); if (wall) add(WL, x * 8192 + z, arr); }
+          if (wall && sy >= 1.6 && Math.min(sx, sz) <= 0.45 && (e.mat === darkWoodMat || e.mat === timberMat) && zoneOf(arr)) PN.push([e.mat, arr, e, m]);
+        }
+      }
+      const around = (m, x, z, r, fn) => { for (let a = Math.floor((x - r) / CELL); a <= Math.floor((x + r) / CELL); a++) for (let b = Math.floor((z - r) / CELL); b <= Math.floor((z + r) / CELL); b++) { const l = m.get(a * 8192 + b); if (l) for (const q of l) fn(q); } };
+      const ceilAbove = (x, z, y) => { let best = Infinity; around(SL, x, z, 0, (q) => { if (q[1] >= y + 0.02 && q[1] < best && x >= q[0] && x <= q[3] && z >= q[2] && z <= q[5]) best = q[1]; }); return best; };
+      const floorBelow = (x, z, y) => { let best = -Infinity; around(SL, x, z, 0, (q) => { if (q[4] <= y + 0.02 && q[4] > best && x >= q[0] && x <= q[3] && z >= q[2] && z <= q[5]) best = q[4]; }); return best; };
+      const shift = (r, dx, dy, dz) => {
+        for (const [, m] of r.mats) { m.elements[12] += dx; m.elements[13] += dy; m.elements[14] += dz; }
+        for (const [, g] of r.geos) g.translate(dx, dy, dz);
+        for (const o of r.obs) obsMove(o, dx, dz, dy); if (r.glow) r.glow.position.add(new THREE.Vector3(dx, dy, dz)); if (r.w0) { r.w0.x += dx; r.w0.y += dy; r.w0.z += dz; }
+      };
+      const drop = (r) => {
+        for (const [key, m] of r.mats) { const e = inst.get(key); if (!e) continue; const i = e.ms.indexOf(m); if (i >= 0) { e.ms.splice(i, 1); e.cs.splice(i, 1); } }
+        for (const [mat, g] of r.geos) { const l = kit.get(mat); if (l) { const i = l.indexOf(g); if (i >= 0) l.splice(i, 1); } g.dispose(); }
+        for (const o of r.obs) obsRemove(o); if (r.glow) { scene.remove(r.glow); } r.dead = true;
+      };
+      // ---- wall-hung pieces: snap flush onto the nearest interior wall plane, delete orphans ----
+      for (const r of SAN.props) {
+        if (r.type !== "sconce" && r.type !== "poster") continue;
+        const w = wp(r), cr = Math.cos(r.f.rot), sr = Math.sin(r.f.rot), lx = Math.sin(r.ry), lz = Math.cos(r.ry), nx = lx * cr + lz * sr, nz = -lx * sr + lz * cr; // world-space outward normal
+        const ax = Math.abs(nx) > Math.abs(nz) ? 0 : 1, sg = ax === 0 ? Math.sign(nx) : Math.sign(nz), pa = ax === 0 ? w.x : w.z, hw = (r.w || 0.12) / 2 + 0.05;
+        let best = null;
+        around(WL, w.x, w.z, 1.4, (q) => {
+          const lo = ax === 0 ? 2 : 0, ext = ax === 0 ? [q[2], q[5], w.z] : [q[0], q[3], w.x]; // along the wall
+          if (ext[2] < ext[0] - hw || ext[2] > ext[1] + hw || w.y < q[1] - 0.1 || w.y > q[4] + 0.1) return;
+          if (Math.min(q[3] - q[0], q[5] - q[2]) > 1.4) return;
+          const face = sg > 0 ? (ax === 0 ? q[3] : q[5]) : (ax === 0 ? q[0] : q[2]); // the wall face that looks toward the prop
+          const gap = sg > 0 ? pa - face : face - pa; if (gap < -0.25 || gap > 1.2) return;
+          if (!best || Math.abs(gap) < Math.abs(best.gap)) best = { gap, face };
+        });
+        if (!best) {  drop(r); if (r.type === "sconce") rep.sconcesDeleted++; else rep.postersDeleted++; continue; }
+        const want0 = best.face + sg * (0.02 + r.back), d = (want0 - pa) * sg; // distance to move along the outward normal
+        if (Math.abs(d) > 0.004) { shift(r, ax === 0 ? sg * d : 0, 0, ax === 1 ? sg * d : 0); if (r.type === "sconce") rep.sconcesSnapped++; else rep.postersSnapped++; }
+      }
+      // ---- floor props (planters, plants, trees): floor snap, ceiling clamp, doorway / stair clearance ----
+      const doors = doorList.map((d) => d.center), inKeep = (x, z, y, pad) => SAN.keep.some((k) => x > k.x0 - pad && x < k.x1 + pad && z > k.z0 - pad && z < k.z1 + pad && y > k.y0 - 0.6 && y < k.y1 + 0.6);
+      const nearDoor = (x, z, y, rad) => doors.some((c) => Math.hypot(c.x - x, c.z - z) < rad && Math.abs(c.y - y) < 2.6);
+      const plants = SAN.props.filter((r) => r.type === "plant" && !r.dead);
+      for (const r of plants) {
+        const w = wp(r); let y = w.y, x = w.x, z = w.z;
+        const fl = floorBelow(x, z, y + 0.25);
+        if (Number.isFinite(fl) && Math.abs(fl - y) > 0.003 && Math.abs(fl - y) < 0.7) { shift(r, 0, fl - y, 0); y = fl; rep.floorSnapped++; }
+        if (nearDoor(x, z, y, 1.8) || inKeep(x, z, y, 0.35)) {
+          let ok = null;
+          for (let rr = 0.5; rr <= 3.2 && !ok; rr += 0.35) for (let k = 0; k < 16 && !ok; k++) {
+            const a = (k / 16) * 6.283, cx = x + Math.cos(a) * rr, cz = z + Math.sin(a) * rr;
+            if (nearDoor(cx, cz, y, 1.85) || inKeep(cx, cz, y, 0.5)) continue;
+            const f2 = floorBelow(cx, cz, y + 0.25); if (!Number.isFinite(f2) || Math.abs(f2 - y) > 0.05) continue;
+            let wallHit = false; around(WL, cx, cz, 0.6, (q) => { if (q[0] < cx + 0.42 && q[3] > cx - 0.42 && q[2] < cz + 0.42 && q[5] > cz - 0.42 && q[4] > y + 0.2 && q[1] < y + 1.0) wallHit = true; });
+            if (wallHit || plants.some((o) => o !== r && !o.dead && o.w0 && Math.hypot(o.w0.x - cx, o.w0.z - cz) < 0.8 && Math.abs(o.w0.y - y) < 1)) continue;
+            ok = [cx, cz];
+          }
+          if (ok) { shift(r, ok[0] - x, 0, ok[1] - z); x = ok[0]; z = ok[1]; rep.doorClearedMoved++; } else { drop(r); rep.doorClearedDeleted++; continue; }
+        }
+        const ce = ceilAbove(x, z, y + 0.4); // tall trees / lamps stay at least 0.5 m below the ceiling
+        if (Number.isFinite(ce) && r.h && y + r.h > ce - 0.5) { const sc = Math.max(0.5, (ce - 0.5 - y) / r.h); for (const [key, m] of r.mats) if (key.startsWith("plant|")) { const e = m.elements; for (const i of [1, 5, 9]) e[i] *= sc; e[13] = y + (e[13] - y) * sc; } rep.clamped++; }
+      }
+      // ---- hanging fixtures: a continuous rod from the fixture hook to the ceiling ----
+      const rodGeo = new THREE.CylinderGeometry(0.012, 0.012, 1, 6), mm = new THREE.Matrix4();
+      for (const h of SAN.hangs) {
+        const ce = ceilAbove(h.x, h.z, h.y - 0.02);
+        if (!Number.isFinite(ce) || ce - h.y > 16) { rep.rodsNoCeiling++; (rep.dbgNoC = rep.dbgNoC || []).length < 30 && rep.dbgNoC.push([+h.x.toFixed(1), +h.y.toFixed(1), +h.z.toFixed(1), Number.isFinite(ce) ? +ce.toFixed(1) : null]); continue; }
+        const len = ce - h.y + 0.02; if (len < 0.03) continue;
+        mm.compose(new THREE.Vector3(h.x, h.y + len / 2 - 0.02, h.z), new THREE.Quaternion(), new THREE.Vector3(1, len, 1)); kitAdd(ironMat, rodGeo.clone(), mm.clone()); rep.rods++;
+      }
+      // ---- detached dark-wood vertical partitions in the atrium: no support under them (bottom above the floor, or no ceiling / floor contact) are removed ----
+      for (const [mat, q, ie, im] of PN) {
+        const cx = (q[0] + q[3]) / 2, cz = (q[2] + q[5]) / 2, fl = floorBelow(cx, cz, q[1] + 0.05), ce = ceilAbove(cx, cz, q[4] - 0.05);
+        const floating = !Number.isFinite(fl) ? true : q[1] - fl > 0.08, noTop = !Number.isFinite(ce) || ce - q[4] > 0.3;
+        let touches = false; around(WL, cx, cz, 0.3, (o) => { if (o !== q && o !== q && o[0] <= q[3] + 0.02 && o[3] >= q[0] - 0.02 && o[2] <= q[5] + 0.02 && o[5] >= q[2] - 0.02 && o[1] <= q[4] + 0.02 && o[4] >= q[1] - 0.02) touches = true; });
+        if (floating && (!touches || (q[4] - q[1] > 3 && Math.max(q[3] - q[0], q[5] - q[2]) > 3))) { let gone = false; if (ie) { const i = ie.ms.indexOf(im); if (i >= 0) { ie.ms.splice(i, 1); ie.cs.splice(i, 1); gone = true; } } else { const l = kit.get(mat), i = l.indexOf(q[6]); if (i >= 0) { l.splice(i, 1); q[6].dispose(); gone = true; } } if (gone) { rep.partitionsRemoved++; if (rep.partitions.length < 20) rep.partitions.push([+cx.toFixed(1), +q[1].toFixed(2), +cz.toFixed(1), +(q[3] - q[0]).toFixed(2), +(q[4] - q[1]).toFixed(2), +(q[5] - q[2]).toFixed(2)]); } }
+        else if (rep.partitions.length < 20 && (floating || noTop)) rep.partitions.push(["kept", ie ? ie.geo.type : "kit", +(q[3] - q[0]).toFixed(2), +(q[5] - q[2]).toFixed(2), +q[1].toFixed(2), +q[4].toFixed(2), +cx.toFixed(1), +q[1].toFixed(2), +cz.toFixed(1), +(q[4] - q[1]).toFixed(2), floating ? "float" : "noTop", touches ? "touch" : "-"]);
+      }
+      rep.ms = Math.round(performance.now() - t0); SAN.rep = rep; console.info("[sanitizeInteriors]", JSON.stringify(rep)); window.__san = rep; return rep;
+    };
+    sanitizeInteriors();
     // ---- finalize: merge kit + build instanced meshes ----
     for (const [mat, list] of kit) {
       const g = mergeGeometries(list, false);
@@ -8031,19 +9033,20 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
       [[deck, deckMat], [base, baseMat], [eL, edgeMat], [eR, edgeMat]].forEach(([g, m]) => { gear(grp, g, m); skiGeos.push(g); });
       // alpine binding: riser plate, toe piece with wings and DIN dial, heel piece with a spring tower and retracted brake arms
       const binding = new THREE.Group(); binding.position.y = 0.035; grp.add(binding);
-      gear(binding, RB(0.074, 0.044, 0.31, 0.014), bindPlate, 0, 0.0, 0.0);
-      gear(binding, RB(0.075, 0.006, 0.2, 0.003), bindAccent, 0, 0.021, 0.0);
-      gear(binding, RB(0.084, 0.04, 0.062, 0.016), bindPlate, 0, 0.012, -0.152); // toe housing
-      gear(binding, RB(0.05, 0.018, 0.034, 0.008), bindAccent, 0, 0.03, -0.156);
-      gear(binding, new THREE.CylinderGeometry(0.011, 0.011, 0.008, 16), bindSteel, 0, 0.036, -0.144);
-      for (const x of [-1, 1]) gear(binding, RB(0.016, 0.01, 0.046, 0.004), bindSteel, x * 0.036, 0.029, -0.13, 0, x * 0.18, 0); // toe wings that clamp the boot lug
-      gear(binding, RB(0.082, 0.048, 0.07, 0.016), bindPlate, 0, 0.015, 0.152); // heel housing
-      gear(binding, RB(0.07, 0.03, 0.026, 0.01), bindPlate, 0, 0.04, 0.178, -0.35); // heel cup
-      gear(binding, new THREE.CylinderGeometry(0.01, 0.012, 0.038, 14), bindSteel, 0, 0.05, 0.168); // spring tower
-      gear(binding, RB(0.042, 0.006, 0.03, 0.002), bindAccent, 0, 0.041, 0.138);
+      // layout (ski-local z, tip = -z): toe housing ends at z -0.129, the seated boot sole spans -0.127 .. +0.167, the heel housing starts at +0.169: the boot locks BETWEEN the two pieces, nothing overlaps
+      gear(binding, RB(0.074, 0.044, 0.45, 0.014), bindPlate, 0, 0.0, 0.017);
+      gear(binding, RB(0.075, 0.006, 0.3, 0.003), bindAccent, 0, 0.021, 0.017);
+      gear(binding, RB(0.084, 0.04, 0.062, 0.016), bindPlate, 0, 0.012, -0.161); // toe housing
+      gear(binding, RB(0.05, 0.018, 0.034, 0.008), bindAccent, 0, 0.03, -0.165);
+      gear(binding, new THREE.CylinderGeometry(0.011, 0.011, 0.008, 16), bindSteel, 0, 0.036, -0.153);
+      for (const x of [-1, 1]) gear(binding, RB(0.016, 0.01, 0.046, 0.004), bindSteel, x * 0.036, 0.029, -0.168, 0, x * 0.18, 0); // toe wings reach for the boot lug from the front
+      gear(binding, RB(0.082, 0.048, 0.07, 0.016), bindPlate, 0, 0.015, 0.205); // heel housing
+      gear(binding, RB(0.07, 0.03, 0.026, 0.01), bindPlate, 0, 0.04, 0.231, -0.35); // heel cup
+      gear(binding, new THREE.CylinderGeometry(0.01, 0.012, 0.038, 14), bindSteel, 0, 0.05, 0.221); // spring tower
+      gear(binding, RB(0.042, 0.006, 0.03, 0.002), bindAccent, 0, 0.041, 0.2);
       for (const x of [-1, 1]) { // brake arms folded up beside the sole
-        gear(binding, new THREE.CylinderGeometry(0.0032, 0.0032, 0.19, 8), bindSteel, x * 0.058, 0.022, 0.07, Math.PI / 2, 0, 0);
-        gear(binding, new THREE.CylinderGeometry(0.0034, 0.0034, 0.03, 8), bindSteel, x * 0.058, 0.01, 0.168);
+        gear(binding, new THREE.CylinderGeometry(0.0032, 0.0032, 0.25, 8), bindSteel, x * 0.058, 0.022, 0.09, Math.PI / 2, 0, 0);
+        gear(binding, new THREE.CylinderGeometry(0.0034, 0.0034, 0.03, 8), bindSteel, x * 0.058, 0.01, 0.215);
         gear(binding, RB(0.012, 0.008, 0.026, 0.003), baseMat, x * 0.058, 0.022, -0.03); // brake pad
       }
       grp.userData.binding = binding;
@@ -8079,6 +9082,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
     const _offQ = new THREE.Quaternion(), _offE = new THREE.Euler();
     const rig = new THREE.Group(); camera.add(rig); rig.add(skisRoot);
     /* ---------- first-person body: insulated ski pants, IK knees, buckle boots, carbon poles in gloved hands ---------- */
+    const FPMAT = {};
     const bodyRig = (() => {
       const pantsMat = plain(0x1c2027, 0.78), pantsSeam = plain(0x2c323c, 0.7), shellMat = plain(0x2a2f38, 0.38, 0.08), shellDark = plain(0x16181c, 0.4, 0.1);
       const buckleMat = plain(0xc8cdd2, 0.25, 1), strapMat = plain(0x111214, 0.6), soleMat = plain(0x0c0c0d, 0.9);
@@ -8089,6 +9093,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
       const bShell = new THREE.MeshPhysicalMaterial({ color: 0x1b1f26, roughness: 0.3, metalness: 0.05, clearcoat: 0.75, clearcoatRoughness: 0.18, envMapIntensity: 1.3 });
       const bShellD = bShell.clone(); bShellD.side = THREE.DoubleSide;
       const bAccent = new THREE.MeshPhysicalMaterial({ color: 0xff5a1f, roughness: 0.34, metalness: 0.05, clearcoat: 0.6, clearcoatRoughness: 0.22 });
+      FPMAT.pants = pantsMat; FPMAT.shell = shellMat; FPMAT.bAccent = bAccent;
       const bRubber = new THREE.MeshStandardMaterial({ color: 0x0b0b0c, roughness: 0.94 });
       const bFabric = new THREE.MeshStandardMaterial({ color: 0x15171a, roughness: 0.9 });
       const bMetal = new THREE.MeshStandardMaterial({ color: 0xcfd4d9, roughness: 0.2, metalness: 1, envMapIntensity: 1.6 });
@@ -8119,7 +9124,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
         bpart(RB(0.098, 0.016, 0.07, 0.006), bAccent, 0, 0.046, -0.128, 0.0);                              // coloured toe bumper
         const yTop = (z) => 0.06 + 0.046 * (1 - 0.5 * tOf(z));
         // cuff
-        const cuff = new THREE.Group(); cuff.position.set(0, 0.172, 0.04); cuff.rotation.x = 0.22; boot.add(cuff);
+        const cuff = new THREE.Group(); cuff.position.set(0, 0.172, 0.04); cuff.rotation.x = -0.2618; boot.add(cuff); // 15 degrees of forward cuff lean (toe is -z)
         const cyl = gear(cuff, new THREE.CylinderGeometry(0.06, 0.054, 0.17, 28, 1, true), bShellD, 0, 0, 0); cyl.scale.x = 0.92;
         gear(cuff, new THREE.TorusGeometry(0.057, 0.0065, 8, 28).rotateX(Math.PI / 2), bFabric, 0, 0.085, 0).scale.x = 0.92; // padded collar
         gear(cuff, new THREE.TorusGeometry(0.06, 0.005, 8, 28).rotateX(Math.PI / 2), bShell, 0, -0.085, 0).scale.x = 0.92;
@@ -8143,8 +9148,14 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
           bpart(new THREE.CylinderGeometry(0.0055, 0.0055, 0.032, 10).rotateX(Math.PI / 2), bMetal, sd * 0.044, y + 0.001, z);
         }
         bpart(RB(0.05, 0.004, 0.04, 0.0015), bLogo2, 0, yTop(-0.115) + 0.002, -0.115, -0.2); // toe-box logo plate
+        // ski-pant cuff: an open, outward-facing (FrontSide) sleeve that slips over the boot collar with ~1.5 cm of radial clearance, plus an elastic hem and a scuff patch
+        const pantCuff = new THREE.Group(); root.add(pantCuff);
+        const pcG = new THREE.CylinderGeometry(0.081, 0.0775, 0.09, 28, 1, true); // boot collar outer radius ~0.0635 + 0.0174 (= 1.5 cm at the boot's 0.86 scale)
+        const pcM = nf(new THREE.Mesh(pcG, pantsMat)); pcM.scale.x = 0.92; pcM.position.y = 0.0; pantCuff.add(pcM);
+        const hem = nf(new THREE.Mesh(new THREE.TorusGeometry(0.0775, 0.0042, 8, 28).rotateX(Math.PI / 2), pantsSeam)); hem.scale.x = 0.92; hem.position.y = -0.045; pantCuff.add(hem);
+        const scuff = nf(new THREE.Mesh(new THREE.CylinderGeometry(0.0795, 0.0775, 0.03, 28, 1, true, Math.PI * 0.62, Math.PI * 0.76), bFabric)); scuff.scale.x = 0.92; scuff.position.y = -0.03; pantCuff.add(scuff); // inner-ankle scuff guard
         root.add(boot);
-        return { sd, thigh, shin, knee, hipBall, boot, lift: 0 };
+        return { sd, thigh, shin, knee, hipBall, boot, cuff, pantCuff, lift: 0 };
       });
       // poles: grip, strap loop, shaft, basket, carbide tip — each held in a glove
       const poleCv = document.createElement("canvas"); poleCv.width = 64; poleCv.height = 64;
@@ -8195,7 +9206,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
         return { sd, g, pole, glove, plant: 0, plantSide: false };
       });
       const v = new THREE.Vector3(), hipP = new THREE.Vector3(), ank = new THREE.Vector3(), kneeP = new THREE.Vector3(), tmp = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
-      const inv = new THREE.Matrix4(), eye = new THREE.Vector3();
+      const inv = new THREE.Matrix4(), eye = new THREE.Vector3(), cuffM = new THREE.Matrix4(), cuffC = new THREE.Vector3(), cuffA = new THREE.Vector3(), cuffS = new THREE.Vector3();
       const placeBone = (mesh, a, b) => { // cylinder from a to b
         tmp.subVectors(b, a); const len = tmp.length();
         mesh.position.copy(a); mesh.scale.set(1, len, 1);
@@ -8240,6 +9251,12 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
           placeBone(L.thigh, hipP, kneeP); placeBone(L.shin, kneeP, ank);
           const wsc = walking ? 1.4 : 0.8 - 0.2 * P.tuck; L.thigh.scale.x = L.thigh.scale.z = L.shin.scale.x = L.shin.scale.z = wsc; L.knee.scale.setScalar(wsc); L.hipBall.scale.setScalar(wsc);
           L.knee.position.copy(kneeP); L.hipBall.position.copy(hipP);
+          { // the pants cuff rides the boot collar and tips toward the shin as the knee flexes (never more than ~half-way, so the 1.5 cm clearance always holds)
+            L.boot.updateMatrix(); L.cuff.updateMatrix(); cuffM.multiplyMatrices(L.boot.matrix, L.cuff.matrix);
+            cuffC.set(0, 0.073, 0).applyMatrix4(cuffM); cuffA.set(0, 1, 0).transformDirection(cuffM);
+            cuffS.subVectors(kneeP, ank).normalize(); cuffA.lerp(cuffS, 0.4).normalize();
+            L.pantCuff.position.copy(cuffC); L.pantCuff.quaternion.setFromUnitVectors(up, cuffA); L.pantCuff.scale.setScalar(L.boot.scale.x);
+          }
         }
         // ---- poles ----
         const showPoles = !walking;
@@ -8271,7 +9288,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
           pl.g.rotation.set(-ang, 0, roll, "XYZ");
         }
       };
-      return { update, root };
+      return { update, root, legs };
     })();
     const applyFlex = (flex) => {
       for (const g of skiGeos) {
@@ -8330,14 +9347,20 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
       pVel[i * 3] = vx; pVel[i * 3 + 1] = vy; pVel[i * 3 + 2] = vz;
       pLife[i] = pMax[i] = life; pBase[i] = size; pA0[i] = alpha; pGrav[i] = grav;
     };
-    const updateParticles = (dt) => {
+    let partClock = 0;
+    const updateParticles = (dt0) => {
+      if (!(dt0 > 0)) return; // photo-mode freeze holds the clock on purpose; every other path always advances
+      const dt = Math.min(Math.max(dt0, 0.001), 0.05);
+      partClock += dt;
       const dragHeavy = Math.exp(-1.6 * dt), dragCloud = Math.exp(-3.2 * dt);
+      const dWx = 0.32 + 0.22 * Math.sin(partClock * 0.31), dWz = 0.1 + 0.16 * Math.cos(partClock * 0.23); // breeze that keeps airborne dust and mist moving
       for (let i = 0; i < MAXP; i++) {
         if (pLife[i] <= 0) { pAlpha[i] = 0; pSize[i] = 0; continue; }
         pLife[i] -= dt;
         const o = i * 3, cloud = pGrav[i] < 0.5, drag = cloud ? dragCloud : dragHeavy;
         pVel[o] *= drag; pVel[o + 2] *= drag; pVel[o + 1] = pVel[o + 1] * drag - 5.5 * pGrav[i] * dt;
         pPos[o] += pVel[o] * dt; pPos[o + 1] += pVel[o + 1] * dt; pPos[o + 2] += pVel[o + 2] * dt;
+        if (cloud) { pPos[o] += (dWx + Math.sin(partClock * 1.1 + i * 0.73) * 0.2) * dt; pPos[o + 2] += (dWz + Math.cos(partClock * 0.9 + i * 0.51) * 0.2) * dt; pPos[o + 1] += Math.sin(partClock * 0.8 + i * 1.3) * 0.04 * dt; } // no mote ever hangs motionless: drift + swirl
         const g = sampleHeight(pPos[o], pPos[o + 2]);
         if (pPos[o + 1] < g) { pPos[o + 1] = g; pVel[o] *= 0.3; pVel[o + 1] = 0; pVel[o + 2] *= 0.3; }
         const t = clamp(1 - pLife[i] / pMax[i], 0, 1); // a particle's last frame overshoots t past 1: pow(negative, 1.4) was NaN, which blended into black squares
@@ -8365,7 +9388,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
         b0 = 0.99765 * b0 + w * 0.099; b1 = 0.963 * b1 + w * 0.2965; b2 = 0.57 * b2 + w * 1.0526;
         d[i] = (b0 + b1 + b2 + w * 0.1848) * 0.2;
       }
-      const master = ctx.createGain(); master.gain.value = 0.7; master.connect(ctx.destination);
+      const master = ctx.createGain(); master.gain.value = 0.7; master.connect(ctx.destination); audio.master = master;
       const windSrc = ctx.createBufferSource(); windSrc.buffer = buf; windSrc.loop = true;
       const windBP = ctx.createBiquadFilter(); windBP.type = "bandpass"; windBP.Q.value = 0.8; windBP.frequency.value = 300;
       const windGain = ctx.createGain(); windGain.gain.value = 0;
@@ -8410,7 +9433,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
       if (!audio.ctx) return;
       const t = audio.ctx.currentTime, sp = P.vel.length();
       const s = clamp(sp / 32, 0, 1);
-      audio.windGain.gain.setTargetAtTime((0.04 + Math.pow(s, 1.4) * (0.9 + 0.25 * P.tuck) + 0.1 * clamp((elevFt(P.pos.y) - 10300) / 1200, 0, 1)) * (P.inside ? 0.08 : 1), t, 0.25);
+      audio.windGain.gain.setTargetAtTime((0.04 + Math.pow(s, 1.4) * (0.9 + 0.25 * P.tuck) + 0.1 * clamp((elevFt(P.pos.y) - 10300) / 1200, 0, 1)) * (P.inside ? 0.08 : 1) * (1 - 0.7 * (P.cabinShut || 0)), t, 0.25); // gondola doors sealed: outdoor wind down 70%
       audio.windBP.frequency.setTargetAtTime(220 + sp * 32, t, 0.2);
       const contact = P.onFoot ? P.stepPulse * 0.22 : P.airborne ? 0 : clamp(sp / 22, 0, 1) * 0.12 + P.edge * s * 0.18 + P.stop * clamp(sp / 8, 0, 1) * 0.55 + P.plow * s * 0.15;
       const deepK = P.onFoot || P.airborne || P.paved ? 0 : 1 - P.onTrail; // untracked powder
@@ -8418,7 +9441,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
       audio.hissHP.frequency.setTargetAtTime(P.onFoot ? 700 : P.stop > 0.4 ? 1100 : 1900 + P.edge * 900, t, 0.05);
       audio.whGain.gain.setTargetAtTime(P.onFoot ? 0 : deepK * clamp(sp / 16, 0, 1) * 0.9, t, 0.15);
       const alt = clamp((elevFt(P.pos.y) - 10300) / 1200, 0, 1); // wind howl near the 11,500 ft summit
-      audio.howGain.gain.setTargetAtTime(alt * (P.inside ? 0.03 : 0.3), t, 0.6);
+      audio.howGain.gain.setTargetAtTime(alt * (P.inside ? 0.03 : 0.3) * (1 - 0.7 * (P.cabinShut || 0)), t, 0.6);
       let fd = 99; for (const fp of firepits) { if (Math.abs(fp.pos.y - P.pos.y) > 6) continue; const dd = Math.hypot(fp.pos.x - P.pos.x, fp.pos.z - P.pos.z); if (dd < fd) fd = dd; }
       const fv = Math.pow(clamp(1 - fd / 15, 0, 1), 1.5);
       audio.crGain.gain.setTargetAtTime(fv * 0.45, t, 0.2); audio.roarGain.gain.setTargetAtTime(fv * 0.18, t, 0.3);
@@ -8514,7 +9537,11 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
     const keys = { left: false, right: false, tuck: false, plow: false, stop: false, grab: false, climb: false };
     let jumpQueued = false;
     const setKey = (e, down) => {
+      if (MENU.on) return;
       if (PHOTO.key && PHOTO.key(e, down)) return;
+      if (down && !e.repeat && e.code === "KeyE" && LOCKR && LOCKR.near && !P.riding && !pianoPlay.st.seated && !seatSys.cur) { e.preventDefault(); if (LOCKR.near === 1) uiRef.current.openMenu && uiRef.current.openMenu("locker"); else if (!menuApi.wax()) { /* wax still active */ } return; }
+      if (down && !e.repeat && e.code === "KeyH" && !pianoPlay.st.seated) { e.preventDefault(); LOOK.cur.gogOn = LOOK.cur.gogOn === false; lookApplyAll(); popup(LOOK.cur.gogOn ? "Goggles down" : "Goggles on your helmet", "H to flip them", "#ffffff"); return; }
+      if (down && !e.repeat && e.code === "KeyG" && !pianoPlay.st.seated) { e.preventDefault(); const k = EMOG[emoI++ % 3]; if (inRoom()) MP.net.send({ t: "emo", k }); mpCallout(MP.name || "You", k); MP.myEmoT = 4.5; return; }
       if (down && !e.repeat && e.code === "KeyZ" && P.riding && !pianoPlay.st.seated) { e.preventDefault(); liftSys.skipToTop(); return; }
       if (down && !e.repeat && e.code === "KeyV" && !pianoPlay.st.seated) { e.preventDefault(); uiRef.current.toggleGoggles && uiRef.current.toggleGoggles(); return; }
       if (down && !e.repeat && (e.code === "Tab" || (e.code === "KeyM" && !pianoPlay.st.seated))) { e.preventDefault(); if (e.code === "Tab") uiRef.current.toggleSide && uiRef.current.toggleSide(); else uiRef.current.toggleMap && uiRef.current.toggleMap(); return; }
@@ -8529,7 +9556,8 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
       if (e.code === "KeyE" && down && !e.repeat && !P.riding && nearDoor) { nearDoor.target = nearDoor.target ? 0 : 1; if (NETHOOK.door) NETHOOK.door(nearDoor); e.preventDefault(); return; }
       if (e.code === "KeyE" && down && !e.repeat && P.riding) { liftSys.hopOff(); e.preventDefault(); return; }
       if (e.code === "KeyE" && down && !e.repeat && !P.airborne) { const l = liftSys.nearLoad(); if (l) { liftSys.board(l); e.preventDefault(); return; } }
-      if (P.riding) { if (["KeyW", "KeyA", "KeyS", "KeyD", "Space", "KeyF", "KeyT", "KeyE"].includes(e.code)) e.preventDefault(); return; }
+      if (P.riding) { const walkIn = P.riding.cabin && P.riding.sit === null && ["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.code); // walking around inside the gondola cabin
+        if (!walkIn) { if (["KeyW", "KeyA", "KeyS", "KeyD", "Space", "KeyF", "KeyT", "KeyE"].includes(e.code)) e.preventDefault(); return; } e.preventDefault(); }
       switch (e.code) {
         case "KeyA": case "ArrowLeft": keys.left = down; break;
         case "KeyD": case "ArrowRight": keys.right = down; break;
@@ -8562,8 +9590,8 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
       popup(P.freeLook ? "Free camera" : "Camera locked", P.freeLook ? "Move the mouse to look around (click if the cursor isn't captured) · C to lock" : "View follows your skis · C for free camera", "#ffffff");
       return P.freeLook;
     };
-    const onDown = (e) => setKey(e, true);
-    const onUp = (e) => setKey(e, false);
+    const onDown = (e) => setKey(remapEv(e), true);
+    const onUp = (e) => setKey(remapEv(e), false);
     const onBlur = () => { Object.keys(keys).forEach((k) => (keys[k] = false)); };
     // mouse look on foot: click to capture the pointer (Esc releases); hold-and-drag works everywhere
     const cv = renderer.domElement;
@@ -8572,17 +9600,19 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
     const look = (dx, dy) => {
       dx = clamp(dx, -60, 60); dy = clamp(dy, -60, 60); // no single event may whip the view around
       if (!P.onFoot && !P.riding) { // free camera while skiing: the head turns, the skis keep their heading
-        P.lookYawOff = clamp((P.lookYawOff || 0) - dx * 0.0022, -3.0, 3.0); P.lookPitchOff = clamp((P.lookPitchOff || 0) - dy * 0.002, -1.2, 1.2); return;
+        P.lookYawOff = clamp((P.lookYawOff || 0) - dx * 0.0022 * CFG.sens, -3.0, 3.0); P.lookPitchOff = clamp((P.lookPitchOff || 0) - dy * 0.002 * CFG.sens * (CFG.invY ? -1 : 1), -1.2, 1.2); return;
       }
-      P.yaw -= dx * 0.0022;
-      P.lookPitch = clamp(P.lookPitch - dy * 0.002, -1.35, 1.35);
+      P.yaw -= dx * 0.0022 * CFG.sens;
+      P.lookPitch = clamp(P.lookPitch - dy * 0.002 * CFG.sens * (CFG.invY ? -1 : 1), -1.35, 1.35);
     };
     const onMouseDown = (e) => {
+      if (MENU.on) return;
       if (held.kind && held.g.visible && e.button === 0 && held.sip < 0.2) held.sip = 1;
       if (PHOTO.on || (!P.onFoot && !P.riding && !P.freeLook) || e.button !== 0 || pianoPlay.st.seated) return;
       dragLook = true; lastX = e.clientX; lastY = e.clientY;
     };
     const onClick = () => {
+      if (MENU.on) return;
       if (PHOTO.on || (!P.onFoot && !P.riding && !P.freeLook) || locked() || !cv.requestPointerLock || pianoPlay.st.seated) return;
       try {
         const pr = cv.requestPointerLock({ unadjustedMovement: true }); // raw mouse, no OS acceleration
@@ -8590,6 +9620,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
       } catch (err) { /* sandboxed preview: drag-look still works */ }
     };
     const onMouseMove = (e) => {
+      if (MENU.on) return;
       if (PHOTO.on || (!P.onFoot && !P.riding && !P.freeLook)) return;
       if (locked()) {
         const dx = e.movementX || 0, dy = e.movementY || 0;
@@ -8950,7 +9981,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
         // --- snow friction + aerodynamic drag + brakes ---
         speed = vel.length();
         const mu = lerp(0.075, 0.032, P.onTrail) + 0.34 * P.plow + 0.5 * P.paved + 0.8 * (P.wet || 0);
-        const cdA = lerp(SPD.d[0], SPD.d[1], P.tuck) + 0.25 * P.plow; // upright is only a hair draggier than the tuck, and the tuck is much faster
+        const cdA = lerp(SPD.d[0], SPD.d[1], P.tuck) * (LOOK.wax > 0 ? 0.857 : 1) + 0.25 * P.plow; // upright is only a hair draggier than the tuck, and the tuck is much faster
         const decel = mu * G * N.y + ((0.5 * 1.2 * cdA) / 80) * speed * speed + 2.2 * sharp + 9 * hk * clamp(speed / 3, 0, 1) + (crashed ? 6 : 0);
         if (speed > 1e-4) {
           const ns = Math.max(0, speed - decel * dt);
@@ -9033,7 +10064,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
         P.airTime += dt;
         vel.y -= G * dt;
         const sp = vel.length();
-        vel.multiplyScalar(1 - ((0.5 * 1.2 * lerp(SPD.d[0], SPD.d[1], P.tuck)) / 80) * sp * dt);
+        vel.multiplyScalar(1 - ((0.5 * 1.2 * lerp(SPD.d[0], SPD.d[1], P.tuck) * (LOOK.wax > 0 ? 0.857 : 1)) / 80) * sp * dt);
         // --- tricks: S backflip, W frontflip, A/D spin, E grab ---
         const TAU = Math.PI * 2;
         // hold to rotate; let go and momentum carries you to the next upright (or back, if you barely started)
@@ -9139,9 +10170,9 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
     try { MP.name = localStorage.getItem("alpine_name") || ""; } catch (e) { /* storage blocked */ }
     if (!MP.name) MP.name = "Skier" + (10 + Math.floor(Math.random() * 90));
     const mpStyle = document.createElement("style");
-    mpStyle.textContent = `#mp-btn{position:fixed;right:16px;bottom:58px;z-index:40;font:600 13px system-ui,sans-serif;color:#e8eef6;background:rgba(22,30,42,.88);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:9px 16px;cursor:pointer;backdrop-filter:blur(6px)}
-#mp-btn:hover{background:rgba(40,54,74,.94)}#mp-btn b{color:#f4c542}
-#mp-panel{position:fixed;right:16px;bottom:104px;z-index:41;width:310px;max-width:calc(100vw - 32px);max-height:calc(100vh - 124px);overflow-y:auto;font:14px system-ui,sans-serif;color:#e8eef6;background:rgba(22,30,42,.96);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.45);display:none}
+    mpStyle.textContent = `#mp-btn{position:fixed;right:326px;top:14px;height:44px;z-index:40;font:600 13px system-ui,sans-serif;color:#e8eef6;background:rgba(22,30,42,.88);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:9px 16px;cursor:pointer;backdrop-filter:blur(6px)}
+body.snowli-menu #mp-btn{display:none}body.snowli-menu #mp-panel{right:18px;top:112px;bottom:auto;max-height:calc(100vh - 250px);z-index:61}#mp-btn:hover{background:rgba(40,54,74,.94)}#mp-btn b{color:#f4c542}
+#mp-panel{position:fixed;right:14px;top:112px;z-index:41;width:310px;max-width:calc(100vw - 32px);max-height:calc(100vh - 330px);overflow-y:auto;font:14px system-ui,sans-serif;color:#e8eef6;background:rgba(22,30,42,.96);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.45);display:none}
 #mp-panel h3{margin:0 0 10px;font-size:15px;letter-spacing:.04em}#mp-panel label{display:block;font-size:11px;letter-spacing:.08em;color:#9fb3c8;margin:10px 0 4px}
 #mp-panel input{width:100%;box-sizing:border-box;padding:9px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#fff;font:inherit}
 #mp-panel button{cursor:pointer;font:600 13px system-ui,sans-serif;border:0;border-radius:8px;padding:10px 12px;color:#10202f;background:#f4c542}#mp-panel button.alt{background:rgba(255,255,255,.14);color:#e8eef6}#mp-panel button:hover{filter:brightness(1.1)}
@@ -9169,7 +10200,7 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
       if (inRoom()) {
         h = `<h3>MULTIPLAYER ROOM</h3><div class="code">${mpEsc(n.code)}</div><div class="note" style="text-align:center;margin:0">Share this code, or the invite link</div>
 <div class="row"><button class="alt" data-a="copycode">Copy code</button><button class="alt" data-a="copylink">Copy invite link</button></div>
-<label>ON THE MOUNTAIN (${count})</label><div><div class="pl"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#f4c542"></i><div class="nm">${mpEsc(MP.name)} (you)</div></div>${[...MP.remotes.values()].map((r) => `<div class="pl"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${mpColor(r.slot)}"></i><div class="nm">${mpEsc(r.name || "Skier")}<small id="mp-st-${r.slot}">${mpEsc(mpStatusLine(r))}</small></div><button class="alt" data-a="tp" data-id="${mpEsc(r.id)}">Teleport</button></div>`).join("")}</div>
+<label>ON THE MOUNTAIN (${count})</label><div><div class="pl"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#f4c542"></i><div class="nm">${mpEsc(MP.name)} (you)</div></div>${[...MP.remotes.values()].map((r) => `<div class="pl"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${mpColor(r.slot)}"></i><div class="nm">${mpEsc(r.name || "Skier")}<small id="mp-st-${r.slot}">${mpEsc(mpStatusLine(r))}</small></div><button class="alt" data-a="tp" data-id="${mpEsc(r.id)}">Swoop to Friend</button></div>`).join("")}</div>
 <label>CALLOUTS</label><div class="emo">${Object.entries(EMO).map(([k, e]) => `<button data-a="emo" data-k="${k}">${e[0]} ${mpEsc(e[1])}</button>`).join("")}</div>
 <div class="note">${n.isHost ? "You're hosting: everyone must join while you stay in the room." : "Connected. If the host leaves, you can keep skiing together but nobody new can join with this code."}</div>
 <div class="row"><button class="alt" data-a="leave">Leave room</button></div>`;
@@ -9178,13 +10209,13 @@ float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
       } else {
         h = `<h3>MULTIPLAYER</h3><label>YOUR NAME</label><input id="mp-name" maxlength="14" value="${mpEsc(MP.name)}" autocomplete="off">
 <div class="row"><button data-a="host">Host a room</button></div>
-<label>OR JOIN WITH A ROOM CODE</label><div class="row"><input id="mp-code" maxlength="4" placeholder="KQ7M" value="${mpEsc(MP.codeDraft)}" autocomplete="off" style="text-transform:uppercase;letter-spacing:.25em;text-align:center"><button data-a="join">Join</button></div>
+<label>OR JOIN WITH A ROOM CODE</label><div class="row"><input id="mp-code" maxlength="6" placeholder="ALTA88" value="${mpEsc(MP.codeDraft)}" autocomplete="off" style="text-transform:uppercase;letter-spacing:.25em;text-align:center"><button data-a="join">Join</button></div>
 ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div class="note">Up to 8 skiers. Everyone sees the same mountain; you see each other skiing, walking and riding the lifts.</div>`;
       }
       mpPanel.innerHTML = h;
     };
     // ---- callouts / emotes: a speech bubble over the sender (texture drawn once per kind), a toast, and a Go button for meet-up callouts ----
-    const EMO = { wave: ["👋", "Wave"], shred: ["🤘", "Shred!"], meet: ["📍", "Meet at Mid-Mountain", "mid"], jam: ["🎹", "Lodge Piano Jam", "piano"] };
+    const EMO = { wave: ["👋", "Wave"], shred: ["🤘", "Shred!"], meet: ["📍", "Meet at Mid-Mountain", "mid"], jam: ["🎹", "Lodge Piano Jam", "piano"], shaka: ["🤙", "Shaka"], pole: ["⛷️", "Pole-Tap"], dwave: ["👋👋", "Double-Wave"] };
     const emoTex = {};
     const mkEmoTex = (k) => emoTex[k] || (emoTex[k] = (() => {
       const e = EMO[k], c = document.createElement("canvas"); c.width = 512; c.height = 128; const g = c.getContext("2d"), txt = e[0] + " " + e[1];
@@ -9209,8 +10240,8 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
     for (const ev of ["keydown", "keyup", "keypress"]) mpPanel.addEventListener(ev, (e) => { e.stopPropagation(); if (ev === "keydown" && e.key === "Enter") { const c = mpPanel.querySelector("#mp-code"); if (c && document.activeElement === c) mpPanel.querySelector('[data-a="join"]').click(); } });
     mpBtn.addEventListener("click", () => mpOpen(!MP.open));
     const mpSaveName = () => { const el = mpPanel.querySelector("#mp-name"); if (el) { MP.name = (el.value || "").trim().slice(0, 14) || MP.name; try { localStorage.setItem("alpine_name", MP.name); } catch (e) { /* ignore */ } } const c = mpPanel.querySelector("#mp-code"); if (c) MP.codeDraft = c.value.toUpperCase(); };
-    const mpDropRemote = (id, quiet) => { const r = MP.remotes.get(id); if (!r) return; r.p.y = -500; r.p.nr = null; r.p.pose = "stand"; if (r.bub) { scene.remove(r.bub); r.bub.material.dispose(); } scene.remove(r.tag); r.tag.material.map.dispose(); r.tag.material.dispose(); MP.remotes.delete(id); if (!quiet) mpSay((r.name || "A skier") + " left"); mpRender(); };
-    const mpClear = () => { for (const id of [...MP.remotes.keys()]) mpDropRemote(id, true); for (const l of liftSys.lifts) for (const c of l.carriers) c.netOcc = false; };
+    const mpDropRemote = (id, quiet) => { const r = MP.remotes.get(id); if (!r) return; r.p.y = -500; r.p.nr = null; r.p.pose = "stand"; r.p.lookBoard = false; if (r.bub) { scene.remove(r.bub); r.bub.material.dispose(); } scene.remove(r.tag); r.tag.material.map.dispose(); r.tag.material.dispose(); MP.remotes.delete(id); if (!quiet) mpSay((r.name || "A skier") + " left"); mpRender(); };
+    const mpClear = () => { for (const id of [...MP.remotes.keys()]) mpDropRemote(id, true); for (const l of liftSys.lifts) for (const c of l.carriers) { c.netOcc = false; c.netSlots = null; } };
     // name-tag textures are drawn ONCE per player (on join / rename), then reused as a THREE.Sprite: nothing touches the DOM or a 2D canvas while the game is running
     const mkTagTex = (name) => {
       const c = document.createElement("canvas"); c.width = 256; c.height = 64; const g = c.getContext("2d");
@@ -9229,7 +10260,7 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
     };
     const pianoGain = () => { // how loud the lodge piano is where *I* am standing
       if (!pianoRig) return 0; const gp = pianoRig.g.position, cp = camera.position, dy = Math.abs(cp.y - gp.y); if (dy > 6) return 0;
-      const d = Math.hypot(cp.x - gp.x, cp.z - gp.z); return d < 9 ? 1 : Math.max(0, 1 - (d - 9) / 32);
+      const d = Math.hypot(cp.x - gp.x, cp.z - gp.z); return (d < 9 ? 1 : Math.max(0, 1 - (d - 9) / 32)) * (CFG.vLodge / 100);
     };
     const mpMsg = (id, m) => {
       if (m.t === "bye") { mpDropRemote(id); return; }
@@ -9238,15 +10269,16 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
       if (m.t === "ps") { pianoPlay.remoteSus(!!m.on); return; }
       if (m.t === "door") { const d = doorList[m.i | 0]; if (d) d.target = m.o ? 1 : 0; return; }
       if (m.t === "doors") { if (Array.isArray(m.open)) for (const i of m.open) { const d = doorList[i | 0]; if (d) d.target = 1; } return; }
+      if (m.t === "lk") { const r = MP.remotes.get(id) || mpGet(id); if (r) applyRemoteLook(r, m.k); return; }
       if (m.t === "emo") { const r = MP.remotes.get(id); if (r && EMO[m.k]) { mpCallout(r.name || "A skier", m.k); r.emoK = m.k; r.emoT = 4.5; if (r.bub) { r.bub.material.map = mkEmoTex(m.k); r.bub.material.needsUpdate = true; } } return; }
       if (m.t !== "s" || typeof m.x !== "number") return;
       const r = mpGet(id); if (!r) return;
       r.last = performance.now(); if (!m.zn && r.tgt && r.tgt.zn) m.zn = r.tgt.zn; r.tgt = m; if (m.n && m.n !== r.name) { r.name = String(m.n).slice(0, 14); r.tag.material.map.dispose(); r.tag.material.map = mkTagTex(r.name); r.tag.material.needsUpdate = true; if (!r.joined) { r.joined = true; mpSay(r.name + " joined"); } mpRender(); }
       if (!r.cur) r.cur = { x: m.x, y: m.y, z: m.z, yaw: m.w };
-      if (m.lp && MP.net && id === MP.net.hostId && !MP.net.isHost && !P.riding) m.lp.forEach((hp, li) => liftSys.syncPhase(li, hp)); // chairs line up with the host's
+      if (typeof m.wt === "number" && MP.net && id === MP.net.hostId && !MP.net.isHost) liftSys.setClock(m.wt); // same world clock as the host: identical carrier, door and bar states everywhere
     };
     const mpStatus = (s) => { if (s === "offline" || s === "error") mpClear(); mpRender(); if (s === "hosting") mpSay("Room open: " + MP.net.code); else if (s === "joined") mpSay("Joined room " + MP.net.code); };
-    const mpNet = () => MP.net || (MP.net = createNet({ onStatus: mpStatus, onJoin: () => { MP.lpAcc = 99; mpRender(); setTimeout(() => { if (inRoom()) { const open = []; doorList.forEach((d, i) => { if (d.target) open.push(i); }); if (open.length) MP.net.send({ t: "doors", open }); } }, 600); }, onLeave: (id) => mpDropRemote(id), onMsg: mpMsg }, { test: new URLSearchParams(location.search).get("nettest") }));
+    const mpNet = () => MP.net || (MP.net = createNet({ onStatus: mpStatus, onJoin: () => { MP.lpAcc = 99; mpRender(); setTimeout(() => { if (inRoom()) { const open = []; doorList.forEach((d, i) => { if (d.target) open.push(i); }); if (open.length) MP.net.send({ t: "doors", open }); MP.net.send({ t: "lk", k: lookPack() }); } }, 600); }, onLeave: (id) => mpDropRemote(id), onMsg: mpMsg }, { test: new URLSearchParams(location.search).get("nettest") }));
     mpPanel.addEventListener("click", (e) => {
       const a = e.target && e.target.dataset && e.target.dataset.a; if (!a) return; mpSaveName();
       if (a === "host") mpNet().host();
@@ -9268,19 +10300,20 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
       P.onFoot = !!t.f || indoor || !!t.st; P.yaw = t.w - Math.PI; P.vel.set(0, 0, 0); P.camPitch = P.lookPitch = -0.08;
       mpSay("Teleported to " + (r.name || "your friend"));
     };
-    { const rm = new URLSearchParams(location.search).get("room"); if (rm) { MP.codeDraft = rm.toUpperCase().slice(0, 4); mpOpen(true); } }
+    { const rm = new URLSearchParams(location.search).get("room"); if (rm) { MP.codeDraft = rm.toUpperCase().slice(0, 6); mpOpen(true); } }
     const netTick = (dt) => {
       const n = MP.net, live = inRoom();
       if (live) { // ---- send our state ~12x/s (the room host also shares the lift clock every 1.5 s) ----
         MP.sendAcc += dt; MP.lpAcc += dt;
         if (MP.sendAcc >= 1 / 12) {
           MP.sendAcc = 0;
-          const rd = P.riding && !P.riding.un ? [P.riding.l.li, P.riding.l.carriers.indexOf(P.riding.c)] : 0;
+          const rr = P.riding, rd = rr && !rr.un ? [rr.l.li, rr.c.idx, rr.cabin && rr.sit === null ? -1 : rr.slot ?? 1, rr.ph || 1] : 0; // { liftId, carrierIndex, seatSlot, ridePhase }
           const seatH = seatSys.cur ? seatSys.cur.h : pianoPlay.st.seated ? 0.52 : 0;
           const m = { t: "s", n: MP.name, x: +P.pos.x.toFixed(2), y: +P.pos.y.toFixed(2), z: +P.pos.z.toFixed(2), w: +((seatSys.cur ? seatSys.cur.yaw : P.yaw) + Math.PI).toFixed(3), sp: +P.vel.length().toFixed(1), f: P.onFoot ? 1 : 0, tk: P.tuck > 0.5 ? 1 : 0, a: P.airborne ? 1 : 0, r: rd,
             e: P.onFoot || P.airborne ? 0 : +(-P.steer * P.edge).toFixed(2), c: P.crash > 0 ? 1 : 0, st: seatH ? +seatH.toFixed(2) : 0, pi: pianoPlay.st.seated ? 1 : 0 };
           MP.znAcc = (MP.znAcc || 0) + 1; if (MP.znAcc >= 12) { MP.znAcc = 0; m.zn = zoneAt(P.pos.x, P.pos.z); }
-          if (n.isHost && MP.lpAcc > 1.5) { MP.lpAcc = 0; m.lp = liftSys.lifts.map((l) => +l.phase.toFixed(2)); }
+          if (rr && rr.cabin && rr.sit === null) m.cl = [+rr.lx.toFixed(2), +rr.lz.toFixed(2)];
+          if (n.isHost && MP.lpAcc > 1.5) { MP.lpAcc = 0; m.lp = liftSys.lifts.map((l) => +l.phase.toFixed(2)); m.wt = +liftSys.clockNow().toFixed(3); } // host world clock: every client derives every carrier from it
           n.send(m);
         }
       }
@@ -9288,7 +10321,7 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
       if (MP.open && live) { MP.stAcc = (MP.stAcc || 0) + dt; if (MP.stAcc > 1) { MP.stAcc = 0; for (const r of MP.remotes.values()) { const el = mpPanel.querySelector("#mp-st-" + r.slot); if (el) el.textContent = mpStatusLine(r); } } } // 1 Hz, only while the drawer is open
       if (!MP.remotes.size) return;
       const now = performance.now(), k = Math.min(1, dt * 9), tagH = (26 / Math.max(1, mount.clientHeight)) * 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)); // 26 px high at any resolution
-      for (const l of liftSys.lifts) for (const c of l.carriers) c.netOcc = false;
+      for (const l of liftSys.lifts) for (const c of l.carriers) { c.netOcc = false; c.netSlots = null; }
       for (const r of MP.remotes.values()) { // (deleting the current entry while iterating a Map is safe: no per-frame array copy)
         if (now - r.last > 8000 || (!live && !MP.inj)) { mpDropRemote(r.id); continue; }
         const t = r.tgt, c = r.cur, p = r.p; if (!t || !c) continue;
@@ -9297,7 +10330,9 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
         p.x = c.x; p.y = c.y; p.z = c.z; p.yaw = c.yaw;
         { const lt = t.c ? 1.45 : t.f || t.st ? 0 : Math.max(-0.6, Math.min(0.6, (t.e || 0) * 0.62)); r.lean = (r.lean || 0) + (lt - (r.lean || 0)) * Math.min(1, dt * (t.c ? 5 : 8)); p.lean = r.lean; } // carve lean into the turn; a wipeout lays the skier on the snow
         const rl = t.r && liftSys.lifts[t.r[0]], rc = rl && rl.carriers[t.r[1]];
-        if (rc) { const gond = rl.D.kind === "gondola"; p.nr = { c: rc, sx: gond ? 0.45 : -0.28, sy: -rl.D.hang + (gond ? 0.64 : 0.34), sz: gond ? -0.68 : 0, face: 0 }; p.pose = "sit"; rc.netOcc = true; }
+        if (rc) { const sl = Number.isInteger(t.r[2]) ? t.r[2] : 1; rc.netOcc = true;
+          if (sl < 0 && Array.isArray(t.cl)) { p.nr = { c: rc, sx: +t.cl[0] || 0, sy: liftSys.CAB.fl + p.hipH * p.scale, sz: +t.cl[1] || 0, face: Math.PI / 2, stand: true }; p.pose = "stand"; }
+          else { const an = liftSys.seatAnchor(rl, Math.max(0, sl)); p.nr = { c: rc, sx: an.sx, sy: an.sy, sz: an.sz, face: an.face }; p.pose = "sit"; (rc.netSlots || (rc.netSlots = new Set())).add(Math.max(0, sl)); } }
         else if (t.st) { p.nr = null; p.pose = "sit"; p.y = c.y + t.st - p.hipH * p.scale; p.lean = 0; }
         else { p.nr = null; if (t.f) { p.pose = t.sp > 0.4 ? "walk" : "stand"; p.wph = (p.wph || 0) + dt * Math.min(t.sp, 2.2) * 1.75; } else p.pose = t.sp > 9 || t.tk ? "ski" : "glide"; }
         // name tag: a world-space sprite (constant on-screen size), culled beyond 80 m, faded over the last 25 m
@@ -9674,7 +10709,7 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
       if (!PHOTO.on) { if (p.y > -400) p.y = -500; rig.visible = true; return; }
       rig.visible = false; bodyRig.root.visible = false; held.g.visible = false;
       p.x = P.pos.x; p.y = P.pos.y; p.z = P.pos.z; p.yaw = (seatSys.cur ? seatSys.cur.yaw : P.yaw) + Math.PI; p.nr = null;
-      if (P.riding && P.riding.c && P.riding.c.pos) { const l = P.riding.l, gond = l.D.kind === "gondola"; p.nr = { c: P.riding.c, sx: gond ? 0.45 : -0.28, sy: -l.D.hang + (gond ? 0.64 : 0.34), sz: gond ? -0.68 : 0, face: 0 }; p.pose = "sit"; p.lean = 0; }
+      if (P.riding && P.riding.c && P.riding.c.pos) { const r = P.riding, l = r.l; if (r.cabin && r.sit === null) { p.nr = { c: r.c, sx: r.lx, sy: liftSys.CAB.fl + p.hipH * p.scale, sz: r.lz, face: P.yaw + Math.PI, stand: true }; p.pose = "stand"; } else { const an = liftSys.seatAnchor(l, r.cabin ? r.sit : r.slot ?? 1); p.nr = { c: r.c, sx: an.sx, sy: an.sy, sz: an.sz, face: an.face }; p.pose = "sit"; } p.lean = 0; }
       else if (seatSys.cur || pianoPlay.st.seated) { p.pose = "sit"; p.y = P.pos.y + (seatSys.cur ? seatSys.cur.h : 0.52) - p.hipH * p.scale; p.lean = 0; }
       else if (P.onFoot) { const hs = Math.hypot(P.vel.x, P.vel.z); p.pose = hs > 0.4 ? "walk" : "stand"; p.lean = 0; }
       else { p.pose = P.vel.length() > 9 || P.tuck > 0.5 ? "ski" : "glide"; p.lean = P.crash > 0 ? 1.45 : P.airborne ? 0 : Math.max(-0.6, Math.min(0.6, -P.steer * P.edge * 0.62)); }
@@ -9751,11 +10786,13 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
       { // free camera: look anywhere while the skis, legs and poles stay on your heading
         const want = P.freeLook && !P.onFoot && !P.riding;
         P.lookYawOff = damp(P.lookYawOff || 0, want ? P.lookYawOff : 0, want ? 100 : 5, dt); P.lookPitchOff = damp(P.lookPitchOff || 0, want ? P.lookPitchOff : 0, want ? 100 : 5, dt);
-        if (Math.abs(P.lookYawOff) > 1e-3 || Math.abs(P.lookPitchOff) > 1e-3) {
-          camera.updateMatrixWorld(); _offQ.setFromEuler(_offE.set(P.lookPitchOff, P.lookYawOff, 0, "YXZ")); camera.quaternion.multiply(_offQ); rig.quaternion.copy(_offQ).invert();
+        P.liftGlance = damp(P.liftGlance || 0, P.riding ? 0 : P.liftGlanceT || 0, 3.2, dt); P.liftGlanceT = 0; // ADVANCE light: a 20 deg glance over the shoulder at the chair coming round behind you
+        const yOff = P.lookYawOff + P.liftGlance, pOff = P.lookPitchOff - P.liftGlance * 0.3;
+        if (Math.abs(yOff) > 1e-3 || Math.abs(pOff) > 1e-3) {
+          camera.updateMatrixWorld(); _offQ.setFromEuler(_offE.set(pOff, yOff, 0, "YXZ")); camera.quaternion.multiply(_offQ); rig.quaternion.copy(_offQ).invert();
         } else rig.quaternion.identity();
       }
-      P.fov = damp(P.fov, 68 + 4.5 * P.steepK + clamp(speed, 0, 40) * 0.32 + P.tuck * 2, 3, dt); // 72–75° on steeps
+      P.fov = damp(P.fov, (CFG.fov - 10) + 4.5 * P.steepK + clamp(speed, 0, 40) * 0.32 + P.tuck * 2, 3, dt); // 72–75° on steeps
       camera.fov = P.fov;
       camera.updateProjectionMatrix();
 
@@ -9827,21 +10864,21 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
       } else { gloveL.visible = gloveR.visible = false; }
       applyFlex(0.006 + P.edge * clamp(speed / 15, 0, 1) * 0.035 + P.flexKick);
       const RS = liftSys.rigState();
-      if (RS) { // riding: skis dangle from the chair (tips down ~20 deg), then touch down flush on the ramp (~8 deg tip dip) as you stand
-        const k = RS.k, hold = _seatR.set(-P.lookPitch, -P.yaw, 0);
-        _seatP.set(0, 0.8, 0.306).applyEuler(hold).negate();
+      if (RS && !RS.cabin) { // riding: skis dangle from the chair (tips down ~20 deg), rest on the footrest stirrups once the bar is down, then touch down flush on the ramp (~8 deg tip dip) as you stand
+        const k = RS.k, hold = _seatR.set(-P.lookPitch, -P.yaw, 0), fr = RS.foot || 0;
+        _seatP.set(0, 0.8 - 0.08 * fr, 0.306 + 0.04 * fr).applyEuler(hold).negate();
         skisRoot.visible = true;
         skisRoot.rotation.set(lerp(skisRoot.rotation.x, hold.x, k), lerp(skisRoot.rotation.y, hold.y, k), lerp(skisRoot.rotation.z, 0, k));
         skisRoot.position.lerp(_seatP, k);
         const dip = -0.14 * Math.sin(Math.PI * RS.e), sw = Math.sin(elapsed * 1.1) * 0.035 * k;
-        skiL.rotation.x = lerp(skiL.rotation.x, -0.36 + sw, k) + dip; skiR.rotation.x = lerp(skiR.rotation.x, -0.36 - sw, k) + dip;
+        const sx0 = lerp(-0.36, -0.1, fr); skiL.rotation.x = lerp(skiL.rotation.x, sx0 + sw * (1 - fr), k) + dip; skiR.rotation.x = lerp(skiR.rotation.x, sx0 - sw * (1 - fr), k) + dip;
         skiL.position.x = lerp(skiL.position.x, -0.13, k); skiR.position.x = lerp(skiR.position.x, 0.13, k); skiL.position.y = lerp(skiL.position.y, 0, k); skiR.position.y = lerp(skiR.position.y, 0, k); skiL.position.z = lerp(skiL.position.z, 0, k); skiR.position.z = lerp(skiR.position.z, 0, k);
         skiL.rotation.y = lerp(skiL.rotation.y, 0.04, k); skiR.rotation.y = lerp(skiR.rotation.y, -0.04, k); skiL.rotation.z = lerp(skiL.rotation.z, 0, k); skiR.rotation.z = lerp(skiR.rotation.z, 0, k);
         gloveL.visible = gloveR.visible = false;
       }
       bodyRig.update(dt, speed, gp, RS);
-      pianoPlay.update(dt); pianoPlay.applyCamera(); seatSys.applyCamera(dt); skierCollide(dt); bodyRig.root.visible = pianoPlay.st.k < 0.3 && (!P.riding || !!RS) && !seatSys.cur;
-      if (liftSys.applyCamera()) { skisRoot.visible = !!RS; }
+      pianoPlay.update(dt); pianoPlay.applyCamera(); seatSys.applyCamera(dt); skierCollide(dt); bodyRig.root.visible = pianoPlay.st.k < 0.3 && (!P.riding || !!RS || !!P.riding.cabin) && !seatSys.cur;
+      if (liftSys.applyCamera()) { skisRoot.visible = !!RS && !RS.cabin; }
 
       sun.shadow.normalBias = lerp(0.5, 0.03, P.indoor || 0); sun.shadow.bias = -0.0004;
       if (envDirty && performance.now() - envStamp > 450) { envStamp = performance.now(); rebuildEnv(); }
@@ -9867,8 +10904,8 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
       uniforms: { uTime: { value: 0 }, uCam: { value: new THREE.Vector3() }, uWind: { value: new THREE.Vector2(3, 1) }, uAlpha: { value: 0 }, uPx: { value: 1 }, uTone: { value: 1 } },
       vertexShader: `uniform float uTime; uniform vec3 uCam; uniform vec2 uWind; uniform float uPx; attribute vec4 aSeed; varying float vA;
         void main(){ vec3 box = vec3(46.0, 26.0, 46.0);
-          vec3 b = aSeed.xyz * box; float fall = 1.6 + aSeed.w * 2.4;
-          b.y -= uTime * fall; b.x += uTime * uWind.x * (0.7 + aSeed.w * 0.6) + sin(uTime * 0.9 + aSeed.x * 40.0) * 0.5; b.z += uTime * uWind.y * (0.7 + aSeed.w * 0.6) + cos(uTime * 0.7 + aSeed.z * 40.0) * 0.5;
+          vec3 b = aSeed.xyz * box; float fall = 1.4 + aSeed.w * 1.4;
+          b.y -= uTime * fall; b.x += uTime * uWind.x * (0.7 + aSeed.w * 0.6) + sin(uTime * 0.9 + aSeed.x * 40.0) * 0.8 + sin(uTime * 0.37 + aSeed.y * 29.0) * 0.55; b.z += uTime * uWind.y * (0.7 + aSeed.w * 0.6) + cos(uTime * 0.7 + aSeed.z * 40.0) * 0.8 + cos(uTime * 0.43 + aSeed.w * 33.0) * 0.55;
           vec3 rel = mod(b - uCam, box) - box * 0.5; vec3 wp = uCam + rel;
           vec4 mv = viewMatrix * vec4(wp, 1.0); gl_Position = projectionMatrix * mv;
           float d = -mv.z; gl_PointSize = clamp((0.07 + aSeed.w * 0.08) * 900.0 * uPx / max(d, 0.5), 1.8, 11.0);
@@ -9961,6 +10998,54 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
       const u = POST.gr.uniforms; u.uSun.value.set(_gs.x * 0.5 + 0.5, _gs.y * 0.5 + 0.5); u.uInt.value = grK * vis * 0.9; u.uN.value = POST.grN;
     };
 
+    /* ---------- hearth embers: warm sparks that rise, swirl and fade above every fireplace / firepit near the player (always advancing, dt clamped) ---------- */
+    const EMB_N = 220, embPos = new Float32Array(EMB_N * 3), embVel = new Float32Array(EMB_N * 3), embLife = new Float32Array(EMB_N), embMax = new Float32Array(EMB_N), embSeed = new Float32Array(EMB_N), embAl = new Float32Array(EMB_N), embSz = new Float32Array(EMB_N);
+    const embGeo = new THREE.BufferGeometry();
+    embGeo.setAttribute("position", new THREE.BufferAttribute(embPos, 3)); embGeo.setAttribute("aAlpha", new THREE.BufferAttribute(embAl, 1)); embGeo.setAttribute("aSize", new THREE.BufferAttribute(embSz, 1));
+    const embMat = new THREE.ShaderMaterial({
+      uniforms: { uScale: pMat.uniforms.uScale }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false,
+      vertexShader: `attribute float aSize; attribute float aAlpha; uniform float uScale; varying float vAlpha;
+        #include <common>
+        #include <logdepthbuf_pars_vertex>
+        void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vAlpha = aAlpha * smoothstep(0.5, 1.2, length(mv.xyz)); gl_PointSize = clamp(aSize * uScale / max(0.2, -mv.z), 1.0, 22.0); gl_Position = projectionMatrix * mv;
+          #include <logdepthbuf_vertex>
+        }`,
+      fragmentShader: `varying float vAlpha;
+        #include <logdepthbuf_pars_fragment>
+        void main(){
+          #include <logdepthbuf_fragment>
+          float r = length(gl_PointCoord - 0.5) * 2.0; float a = smoothstep(1.0, 0.0, r) * vAlpha; if (!(a >= 0.01)) discard;
+          vec3 c = mix(vec3(1.0, 0.32, 0.05), vec3(1.0, 0.8, 0.4), smoothstep(0.55, 0.0, r)) * 2.4; gl_FragColor = vec4(c, a); }`,
+    });
+    const embPts = new THREE.Points(embGeo, embMat); embPts.frustumCulled = false; embPts.renderOrder = 9; scene.add(embPts);
+    let embHead = 0, embClock = 0, embAcc = 0;
+    const embersTick = (dt0) => {
+      if (!(dt0 > 0)) return;
+      const dt = Math.min(Math.max(dt0, 0.001), 0.05); embClock += dt; embAcc += dt;
+      if (embAcc >= 0.05) { // spawn from the nearest hearths on the player's storey
+        const step = embAcc; embAcc = 0; let n = 0;
+        for (const fp of firepits) {
+          const dx = fp.pos.x - P.pos.x, dz = fp.pos.z - P.pos.z;
+          if (Math.abs(fp.pos.y - camera.position.y) > 7 || dx * dx + dz * dz > 28 * 28) continue;
+          if (++n > 6) break;
+          if (Math.random() < step * 10) {
+            const i = embHead, o = i * 3; embHead = (embHead + 1) % EMB_N;
+            embPos[o] = fp.pos.x + (Math.random() - 0.5) * 0.5; embPos[o + 1] = fp.pos.y - 0.05 + Math.random() * 0.2; embPos[o + 2] = fp.pos.z + (Math.random() - 0.5) * 0.5;
+            embVel[o] = (Math.random() - 0.5) * 0.35; embVel[o + 1] = 0.65 + Math.random() * 0.9; embVel[o + 2] = (Math.random() - 0.5) * 0.35;
+            embLife[i] = embMax[i] = 1.6 + Math.random() * 2.2; embSeed[i] = Math.random(); embSz[i] = 0.03 + Math.random() * 0.035;
+          }
+        }
+      }
+      for (let i = 0; i < EMB_N; i++) {
+        if (embLife[i] <= 0) { embAl[i] = 0; continue; }
+        embLife[i] -= dt; const o = i * 3, sd = embSeed[i] * 6.283, t = Math.min(1, Math.max(0, 1 - embLife[i] / embMax[i]));
+        embPos[o] += (embVel[o] + Math.sin(embClock * 2.3 + sd) * 0.3) * dt; embPos[o + 1] += embVel[o + 1] * dt; embPos[o + 2] += (embVel[o + 2] + Math.cos(embClock * 1.9 + sd) * 0.3) * dt;
+        embVel[o + 1] *= Math.exp(-0.18 * dt);
+        embAl[i] = Math.pow(1 - t, 1.3) * (0.75 + 0.25 * Math.sin(embClock * 17 + sd * 8));
+      }
+      embGeo.attributes.position.needsUpdate = true; embGeo.attributes.aAlpha.needsUpdate = true; embGeo.attributes.aSize.needsUpdate = true;
+    };
+
     /* ---------- living world: plow, firepits, clock, steam ---------- */
     const updateWorld = (dt) => {
       plowState.t += (dt * 4) / 57;
@@ -9977,8 +11062,8 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
         emit(wx, plow.position.y + 0.6, wz, hs * 2.2 + (Math.random() - 0.5), 1.4 + Math.random() * 1.6, hc * 2.2 + (Math.random() - 0.5), 0.12 + Math.random() * 0.2, 0.8 + Math.random() * 0.4);
       }
       fireMat.emissiveIntensity = 3.6 + 0.8 * Math.sin(elapsed * 13);
+      liftSys.update(dt, elapsed); liftSys.autoBoard(dt); // carriers first, so seated riders are pinned to this frame's chair positions
       crowd.update(dt, elapsed);
-      liftSys.update(dt, elapsed); liftSys.autoBoard(dt);
       // mountain ops + atmosphere
       for (const s2 of opsAnim.spinners) s2.g.rotation.y += s2.rate * dt;
       const wind = (0.7 + 0.3 * Math.sin(elapsed * 0.31)) * (ENV.wind || 1);
@@ -9989,13 +11074,13 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
       for (const ch of chimneys) if (ch.distanceToSquared(P.pos) < 320 * 320 && Math.random() < dt * 5) emit(ch.x + (Math.random() - 0.5) * 0.6, ch.y, ch.z + (Math.random() - 0.5) * 0.6, 0.6 + Math.random() * 0.4, 0.9 + Math.random() * 0.5, -0.2 + Math.random() * 0.4, 1.0 + Math.random() * 1.2, 5 + Math.random() * 3, 0.22, -0.04);
       if (P.indoor < 0.5 && Math.random() < dt * 40) { // diamond dust: glittering ice crystals hanging in the sun
         const a = Math.random() * Math.PI * 2, r = 3 + Math.random() * 18;
-        emit(P.pos.x + Math.cos(a) * r, P.pos.y + 0.5 + Math.random() * 5, P.pos.z + Math.sin(a) * r, 0.3 + (Math.random() - 0.5) * 0.3, (Math.random() - 0.5) * 0.1, (Math.random() - 0.5) * 0.3, 0.05 + Math.random() * 0.06, 4 + Math.random() * 3, 0.9, -0.02);
+        emit(P.pos.x + Math.cos(a) * r, P.pos.y + 0.5 + Math.random() * 5, P.pos.z + Math.sin(a) * r, 0.3 + (Math.random() - 0.5) * 0.3, (Math.random() - 0.5) * 0.1, (Math.random() - 0.5) * 0.3, 0.05 + Math.random() * 0.06, 4 + Math.random() * 3, 0.9, 0.05);
       }
       if (P.pos.z < -420 && Math.random() < dt * 25 * wind * (1 + 2.5 * (ENV.snowAmt || 0))) { // spindrift peeling off the upper ridges
         const a = Math.random() * Math.PI * 2, r = 40 + Math.random() * 110, x = P.pos.x + Math.cos(a) * r, z = P.pos.z + Math.sin(a) * r, y = sampleHeight(x, z);
         if (y > P.pos.y + 4) for (let k = 0; k < 4; k++) emit(x, y + 0.3, z, 7 + Math.random() * 5, 1 + Math.random() * 2, -2 + Math.random() * 4, 0.6 + Math.random() * 0.8, 2.5 + Math.random() * 1.5, 0.45, 0.1);
       }
-      for (const dm of dust) if (dm.c.distanceToSquared(P.pos) < 70 * 70) { for (let i = 0; i < dm.base.length; i++) { const b = dm.base[i]; dm.mp[i * 3] = b.x + Math.sin(elapsed * 0.13 + i) * 0.35; dm.mp[i * 3 + 1] = b.y + Math.sin(elapsed * 0.09 + i * 1.7) * 0.4; dm.mp[i * 3 + 2] = b.z + Math.cos(elapsed * 0.11 + i * 0.7) * 0.35; } dm.motes.geometry.attributes.position.needsUpdate = true; }
+      for (const dm of dust) if (dm.c.distanceToSquared(P.pos) < 70 * 70) { for (let i = 0; i < dm.base.length; i++) { const b = dm.base[i]; dm.mp[i * 3] = b.x + Math.sin(elapsed * 0.42 + i) * 0.35 + Math.sin(elapsed * 0.17 + i * 2.3) * 0.2; dm.mp[i * 3 + 1] = b.y + Math.sin(elapsed * 0.29 + i * 1.7) * 0.32 + ((elapsed * 0.05 + i * 0.137) % 1) * 0.5 - 0.25; dm.mp[i * 3 + 2] = b.z + Math.cos(elapsed * 0.36 + i * 0.7) * 0.35 + Math.cos(elapsed * 0.21 + i * 1.9) * 0.2; } dm.motes.geometry.attributes.position.needsUpdate = true; }
       { const hs2 = lerp(95, 42, P.indoor); if (Math.abs(sc.right - hs2) > 0.5) { sc.left = -hs2; sc.right = hs2; sc.top = hs2; sc.bottom = -hs2; sc.updateProjectionMatrix(); } } // tighter, crisper shadows indoors
       // seamless interiors: the 4 warm rig lights follow the nearest interior spots; indoors the sky light eases down
       lightTimer -= dt;
@@ -10028,6 +11113,7 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
         });
         fp.glow.scale.setScalar(4.2 + 0.6 * Math.sin(elapsed * 11 + fp.phase));
       }
+      embersTick(dt);
       const now = new Date(), mins = now.getMinutes() + now.getSeconds() / 60, hrs = (now.getHours() % 12) + mins / 60;
       for (const h of clockHands) { h.m.rotation.z = -(mins / 60) * Math.PI * 2; h.h.rotation.z = -(hrs / 12) * Math.PI * 2; }
       const LOT = PAVED[1];
@@ -10359,8 +11445,8 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
       const pr = promptRef.current;
       if (pr) {
         const nearP = pianoPlay.near(), seated = pianoPlay.st.seated, nl = liftSys.nearLoad();
-        pr.textContent = seated ? "Esc stand up  ·  A S D F G H J K L ; ' /  +  W E T Y U O P  ·  Space sustain  ·  Z / X octave" : nearP ? "Press [E] to Sit & Play Piano" : nl ? `Press [E] to ride the ${nl.D.name}` : "";
-        pr.style.opacity = nearP || seated || nl ? "1" : "0";
+        pr.textContent = seated ? "Esc stand up  ·  A S D F G H J K L ; ' /  +  W E T Y U O P  ·  Space sustain  ·  Z / X octave" : nearP ? "Press [E] to Sit & Play Piano" : P.riding && P.riding.cabin ? (P.riding.sit !== null ? "[E] stand up and hold a strap  ·  mouse to look" : "WASD walk in ski boots  ·  [E] sit on the nearest free seat") : nl ? (nl.D.kind === "gondola" ? `Walk through an open cabin door to board the ${nl.D.name}  ·  [E] board the next cabin` : `${nl.D.name}: glide onto the carpet · the next chair scoops you up on GREEN`) : "";
+        pr.style.opacity = nearP || seated || nl || (P.riding && P.riding.cabin) ? "1" : "0";
         pr.style.bottom = seated ? "112px" : "44px";
       }
       const le = liveRef.current;
@@ -10378,15 +11464,465 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
       hudT = 0;
       if (scoreRef.current) scoreRef.current.textContent = P.score.toLocaleString();
       if (modeRef.current) modeRef.current.style.display = P.onFoot ? "block" : "none";
-      if (speedRef.current) speedRef.current.textContent = Math.round(P.vel.length() * 2.23694);
+      if (speedRef.current) speedRef.current.textContent = Math.round(P.vel.length() * (CFG.mph ? 2.23694 : 3.6));
       ctl.zoneT = (ctl.zoneT || 0) + 0.1; if (ctl.zoneT >= 0.4 || !ctl.zone) { ctl.zoneT = 0; ctl.zone = zoneAt(P.pos.x, P.pos.z); }
       if (liftBtnRef.current) { const v = P.riding ? "block" : "none"; if (liftBtnRef.current.style.display !== v) liftBtnRef.current.style.display = v; }
-      if (elevRef.current) elevRef.current.textContent = Math.round(elevFt(P.inside && insideState ? insideState.door.trig.y : P.pos.y)).toLocaleString();
+      if (elevRef.current) elevRef.current.textContent = Math.round(elevFt(P.inside && insideState ? insideState.door.trig.y : P.pos.y) * (CFG.ft ? 1 : 0.3048)).toLocaleString();
       if (zoneRef.current) zoneRef.current.textContent = ctl.zone;
       if (fpsRef.current) fpsRef.current.textContent = Math.round(ctl.fps);
       if (gfxRef.current) gfxRef.current.textContent = Math.round(ctl.fps) + " FPS · " + ctl.calls + " draw calls · " + (ctl.tris / 1000).toFixed(0) + "k tris";
       syncNet();
-      if (vertRef.current) vertRef.current.textContent = Math.max(0, Math.round((SUMMIT_Y - (P.inside && insideState ? insideState.door.trig.y : P.pos.y)) * 3.28084)).toLocaleString();
+      if (vertRef.current) vertRef.current.textContent = Math.max(0, Math.round((SUMMIT_Y - (P.inside && insideState ? insideState.door.trig.y : P.pos.y)) * (CFG.ft ? 3.28084 : 1))).toLocaleString();
+    };
+
+    /* ================= DIEGETIC MAIN MENU: live-world camera flights, 3D resort map, locker sync, settings, HUD ================= */
+    const V3 = THREE.Vector3;
+    const CFG_KEY = "snowli_settings";
+    const CFG_DEF = { q: "high", scale: 100, cap: 0, fov: 78, shadows: true, bloom: true, smaa: true, snow: 100, trees: 100, sens: 1, invY: false, preset: "wasd", keys: {}, vMaster: 80, vCarve: 100, vLift: 100, vLodge: 100, mph: true, ft: true, autoBar: true, wipe: 1, zen: false };
+    const CFG = { ...CFG_DEF };
+    try { Object.assign(CFG, JSON.parse(localStorage.getItem(CFG_KEY) || "{}")); } catch (e) { /* storage blocked */ }
+    const SES = { vert: 0, lifts: 0, lastY: null, riding: false, air: 0, airShow: 0, airTxt: "", runName: "", runDiff: "", runT: 0, idle: 0 };
+    const PADK = { l: false, r: false, t: false, p: false, j: false, g: false, c: false };
+
+    /* ---- key remapping (user key -> default key), applied in onDown/onUp ---- */
+    const KB_ACTIONS = [["left", "Carve left", "KeyA"], ["right", "Carve right", "KeyD"], ["tuck", "Tuck / skate", "KeyW"], ["plow", "Snowplow / back", "KeyS"], ["stop", "Hard turn / brake", "ShiftLeft"], ["jump", "Ollie / jump", "Space"], ["grab", "Grab / interact", "KeyE"], ["clip", "Skis on / off", "KeyF"], ["free", "Free camera", "KeyC"], ["emote", "Chairlift emote", "KeyG"]];
+    const KB_PRESETS = {
+      wasd: { left: "KeyA", right: "KeyD", tuck: "KeyW", plow: "KeyS", stop: "ShiftLeft", jump: "Space", grab: "KeyE", clip: "KeyF", free: "KeyC", emote: "KeyG" },
+      onehand: { left: "ArrowLeft", right: "ArrowRight", tuck: "ArrowUp", plow: "ArrowDown", stop: "ShiftRight", jump: "Enter", grab: "Period", clip: "Comma", free: "KeyC", emote: "KeyG" },
+      pad: { left: "KeyA", right: "KeyD", tuck: "KeyW", plow: "KeyS", stop: "ShiftLeft", jump: "Space", grab: "KeyE", clip: "KeyF", free: "KeyC", emote: "KeyG" },
+    };
+    const REMAP = {}, MOVED = new Set();
+    const rebuildKeys = () => {
+      for (const k in REMAP) delete REMAP[k]; MOVED.clear();
+      const base = KB_PRESETS[CFG.preset] || KB_PRESETS.wasd;
+      for (const [id, , def] of KB_ACTIONS) { const u = (CFG.keys && CFG.keys[id]) || base[id]; if (u && u !== def) { REMAP[u] = def; MOVED.add(def); } }
+    };
+    rebuildKeys();
+    const remapEv = (e) => {
+      const rc = REMAP[e.code];
+      if (rc) return { code: rc, repeat: e.repeat, shiftKey: e.shiftKey, ctrlKey: e.ctrlKey, altKey: e.altKey, metaKey: e.metaKey, key: e.key, preventDefault: () => e.preventDefault(), stopPropagation: () => e.stopPropagation() };
+      if (MOVED.has(e.code) && !e.code.startsWith("Arrow")) return { code: "None", repeat: e.repeat, preventDefault() {}, stopPropagation() {} };
+      return e;
+    };
+
+    /* ---- squad beacons / pins / trail ribbons live in one group that is only visible in the 3D map ---- */
+    const MAPG = new THREE.Group(); MAPG.visible = false; scene.add(MAPG);
+    const MAPS = { built: false, pins: [], ribbons: [], cables: [], chairs: null, beacons: [], ray: new THREE.Raycaster(), mouse: new THREE.Vector2(), pinMeshes: [] };
+    const DIFFC = { green: 0x1fd460, blue: 0x2f6dff, black: 0x1b1d24, dbl: 0xff3b5c };
+    const DIFFRIM = { green: 0xb8ffd0, blue: 0xbcd8ff, black: 0xf2f2f2, dbl: 0xffd0d8 };
+    const DIFFTIER = { green: 0, blue: 1, black: 2, dbl: 3 };
+    const baseY = () => sampleHeight(10, 960);
+    const slopeAt = (x, z, d = 18) => { const gx = (sampleHeight(x + d, z) - sampleHeight(x - d, z)) / (2 * d), gz = (sampleHeight(x, z + d) - sampleHeight(x, z - d)) / (2 * d); return { gx, gz, deg: Math.atan(Math.hypot(gx, gz)) * 180 / Math.PI }; };
+    const nearestRun = (x, z) => {
+      let best = null, bd = 1e9, bi = 0;
+      for (const r of RUNS) for (let i = 0; i < r.pts.length - 1; i++) {
+        const a = r.pts[i], b = r.pts[i + 1], dx = b[0] - a[0], dz = b[1] - a[1], l2 = dx * dx + dz * dz || 1, t = clamp(((x - a[0]) * dx + (z - a[1]) * dz) / l2, 0, 1), d = Math.hypot(x - (a[0] + dx * t), z - (a[1] + dz * t));
+        if (d < bd) { bd = d; best = r; bi = i; }
+      }
+      return { run: best, d: bd, i: bi };
+    };
+    const snowText = (x, z, y) => {
+      const nr = nearestRun(x, z), wx = ENV.snowAmt || ENV.wx || 0, hi = y > baseY() + 300;
+      if (wx > 0.35) return 'Fresh powder · 14" overnight';
+      if (nr.run && nr.d < 60 && nr.run.groomed) return "Groomed corduroy";
+      if (hi) return "Wind-buffed packed powder";
+      return "Packed powder";
+    };
+    const dropDir = (x, z) => {
+      const nr = nearestRun(x, z);
+      if (nr.run && nr.d < 90) { const a = nr.run.pts[nr.i], b = nr.run.pts[Math.min(nr.i + 1, nr.run.pts.length - 1)], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1; return [dx / l, dz / l]; }
+      const s = slopeAt(x, z), l = Math.hypot(s.gx, s.gz) || 1; return [-s.gx / l, -s.gz / l];
+    };
+    const mkTextSprite = (txt, col = "#fff", big = false) => {
+      const c = document.createElement("canvas"); c.width = 512; c.height = 128; const g = c.getContext("2d");
+      g.font = "700 " + (big ? 54 : 46) + "px system-ui,sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+      g.lineWidth = 10; g.strokeStyle = "rgba(10,16,26,0.85)"; g.strokeText(txt, 256, 64); g.fillStyle = col; g.fillText(txt, 256, 64);
+      const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, transparent: true, depthTest: false, depthWrite: false, fog: false })); sp.renderOrder = 40; sp.userData.tx = tx; return sp;
+    };
+    const buildMapWorld = () => {
+      if (MAPS.built) return; MAPS.built = true;
+      // ---- trail ribbons: draped on the real terrain, glow by difficulty, tiered so no two ever z-fight ----
+      for (const r of RUNS) {
+        const tier = DIFFTIER[r.diff] ?? 1, pts = [];
+        for (let i = 0; i < r.pts.length - 1; i++) {
+          const a = r.pts[i], b = r.pts[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.ceil(l / 10));
+          for (let k = 0; k < n; k++) pts.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]);
+        }
+        pts.push(r.pts[r.pts.length - 1]);
+        if (pts.length < 2) continue;
+        const w = Math.max(11, (r.hw || 12) * 0.9) + tier * 0.0, pos = [], idx = [];
+        pts.forEach((p, i) => {
+          const q = pts[Math.min(i + 1, pts.length - 1)], o = pts[Math.max(i - 1, 0)], dx = q[0] - o[0], dz = q[1] - o[1], l = Math.hypot(dx, dz) || 1, nx = -dz / l, nz = dx / l;
+          for (const s of [-1, 1]) { const x = p[0] + nx * w * s, z = p[1] + nz * w * s; pos.push(x, sampleHeight(x, z) + 2.4 + tier * 1.1, z); }
+          if (i < pts.length - 1) { const j = i * 2; idx.push(j, j + 1, j + 2, j + 1, j + 3, j + 2); }
+        });
+        const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+        const m = new THREE.MeshBasicMaterial({ color: DIFFC[r.diff] || 0x3d8bff, transparent: true, opacity: 0.95, side: THREE.DoubleSide, fog: false, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 - tier, polygonOffsetUnits: -4 - tier * 2 });
+        const mesh = new THREE.Mesh(g, m); mesh.renderOrder = 10 + tier * 2; mesh.frustumCulled = false; MAPG.add(mesh);
+        // glowing centre line (thin ribbon, one tier higher again)
+        const pos2 = [], idx2 = [], w2 = Math.max(2.2, w * 0.16);
+        pts.forEach((p, i) => {
+          const q = pts[Math.min(i + 1, pts.length - 1)], o = pts[Math.max(i - 1, 0)], dx = q[0] - o[0], dz = q[1] - o[1], l = Math.hypot(dx, dz) || 1, nx = -dz / l, nz = dx / l;
+          for (const s of [-1, 1]) { const x = p[0] + nx * w2 * s, z = p[1] + nz * w2 * s; pos2.push(x, sampleHeight(x, z) + 3.1 + tier * 1.1, z); }
+          if (i < pts.length - 1) { const j = i * 2; idx2.push(j, j + 1, j + 2, j + 1, j + 3, j + 2); }
+        });
+        const g2 = new THREE.BufferGeometry(); g2.setAttribute("position", new THREE.Float32BufferAttribute(pos2, 3)); g2.setIndex(idx2);
+        const m2 = new THREE.MeshBasicMaterial({ color: DIFFRIM[r.diff] || 0xffffff, transparent: true, opacity: 0.9, side: THREE.DoubleSide, fog: false, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3 - tier, polygonOffsetUnits: -6 - tier * 2 });
+        const mesh2 = new THREE.Mesh(g2, m2); mesh2.renderOrder = 11 + tier * 2; mesh2.frustumCulled = false; MAPG.add(mesh2);
+        const mid = pts[Math.floor(pts.length / 2)], lb = mkTextSprite(r.name, "#f4efe4"); lb.position.set(mid[0], sampleHeight(mid[0], mid[1]) + 40, mid[1]); lb.scale.set(190, 47, 1); lb.userData.run = true; MAPG.add(lb);
+        MAPS.ribbons.push({ r, mesh, mesh2, lb });
+      }
+      // ---- lift cables: glowing line with animated carriers running along it ----
+      const chairGeo = new THREE.SphereGeometry(4.2, 8, 6), chairs = [];
+      LIFTS.forEach((L, li) => {
+        const ax = L.a[0], az = L.a[1], bx = L.b[0], bz = L.b[1], ay = sampleHeight(ax, az) + 14, by = sampleHeight(bx, bz) + 14;
+        const g = new THREE.BufferGeometry().setFromPoints([new V3(ax, ay, az), new V3(bx, by, bz)]);
+        const ln = new THREE.Line(g, new THREE.LineBasicMaterial({ color: L.kind === "gondola" ? 0xffd27a : 0xe8f4ff, transparent: true, opacity: 0.95, fog: false, depthTest: false })); ln.renderOrder = 30; ln.frustumCulled = false; MAPG.add(ln);
+        for (const [x, y, z] of [[ax, ay, az], [bx, by, bz]]) { const t = new THREE.Mesh(new THREE.CylinderGeometry(6, 7, 16, 10), new THREE.MeshBasicMaterial({ color: 0xffd27a, fog: false, depthTest: false })); t.position.set(x, y - 6, z); t.renderOrder = 31; MAPG.add(t); }
+        const n = Math.max(5, Math.round(Math.hypot(bx - ax, bz - az) / 90)); chairs.push({ L, ax, ay, az, bx, by, bz, n, i0: chairs.reduce((s, c) => s + c.n * 2, 0) });
+      });
+      const total = chairs.reduce((s, c) => s + c.n * 2, 0);
+      const im = new THREE.InstancedMesh(chairGeo, new THREE.MeshBasicMaterial({ color: 0xfff1b8, fog: false, depthTest: false }), total); im.frustumCulled = false; im.renderOrder = 32; MAPG.add(im);
+      MAPS.chairs = { im, list: chairs };
+      // ---- pins (3D): pole + glowing head + billboard label ----
+      const pinDefs = [
+        { id: "summit", name: "Summit Lodge", x: LODGES[0].x, z: LODGES[0].z, big: true, col: 0xffd24a },
+        { id: "mid", name: "Mid-Mountain Lodge", x: LODGES[1].x, z: LODGES[1].z, big: true, col: 0xffd24a },
+        { id: "base", name: "Base Plaza", x: 10, z: 975, big: true, col: 0xffd24a },
+      ];
+      LIFTS.forEach((L, li) => { pinDefs.push({ id: "lb" + li, name: L.name + " · Base", x: L.a[0], z: L.a[1], col: 0x7fd6ff, lift: li }); pinDefs.push({ id: "lt" + li, name: L.name + " · Top", x: L.b[0], z: L.b[1], col: 0x7fd6ff, lift: li, top: true }); });
+      for (const d of pinDefs) {
+        const y = sampleHeight(d.x, d.z), h = d.big ? 110 : 70, g = new THREE.Group(); g.position.set(d.x, y, d.z);
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, h, 8), new THREE.MeshBasicMaterial({ color: d.col, transparent: true, opacity: 0.7, fog: false })); pole.position.y = h / 2; g.add(pole);
+        const head = new THREE.Mesh(new THREE.OctahedronGeometry(d.big ? 20 : 13, 0), new THREE.MeshBasicMaterial({ color: d.col, fog: false })); head.position.y = h + (d.big ? 14 : 9); head.userData.pin = d; g.add(head);
+        const ring = new THREE.Mesh(new THREE.RingGeometry(d.big ? 26 : 17, d.big ? 32 : 21, 40), new THREE.MeshBasicMaterial({ color: d.col, transparent: true, opacity: 0.8, side: THREE.DoubleSide, fog: false, depthWrite: false })); ring.rotation.x = -Math.PI / 2; ring.position.y = 3; g.add(ring);
+        const lb = mkTextSprite(d.name, d.big ? "#ffe9a0" : "#d7f0ff", d.big); lb.position.y = h + (d.big ? 62 : 44); lb.scale.set(d.big ? 330 : 240, d.big ? 82 : 60, 1); g.add(lb);
+        d.g = g; d.head = head; d.ring = ring; d.lb = lb; d.y = y; d.hgt = h; MAPG.add(g); MAPS.pins.push(d); MAPS.pinMeshes.push(head);
+      }
+      // squad beacons (pool of 8)
+      for (let k = 0; k < 8; k++) {
+        const g = new THREE.Group(), col = [0xe8452a, 0x2f7de1, 0x2fb36b, 0xf2c21a, 0xb15be0, 0x14b8c4, 0xe85a9a, 0xf2f2f2][k];
+        const beam = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.4, 160, 8, 1, true), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.5, side: THREE.DoubleSide, fog: false, depthWrite: false })); beam.position.y = 80; g.add(beam);
+        const core = new THREE.Mesh(new THREE.SphereGeometry(10, 14, 10), new THREE.MeshBasicMaterial({ color: col, fog: false, depthTest: false })); core.position.y = 168; core.renderOrder = 35; g.add(core);
+        const ring = new THREE.Mesh(new THREE.RingGeometry(10, 14, 36), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.8, side: THREE.DoubleSide, fog: false, depthWrite: false, depthTest: false })); ring.rotation.x = -Math.PI / 2; ring.position.y = 168; ring.renderOrder = 35; g.add(ring);
+        g.visible = false; MAPG.add(g); MAPS.beacons.push({ g, core, ring, name: "", spr: null, col });
+      }
+    };
+
+    /* ---- menu camera controller ---- */
+    const PINF = { cur: null, el: null };
+    Object.assign(MENU, {
+      center: new V3(0, 0, 0), az: 0.35, el: 0.82, dist: 2900, camP: new V3(), camL: new V3(), fromP: new V3(), fromL: new V3(), fromFov: 60, toFov: 60, pose: null, userDrag: 0, lastX: 0, lastY: 0, idle: 0, spin: 0, zoom: 0, hoverPin: null, selPin: null, cardT: 0, saved: null, tod0: null, todTouched: false, dive: null,
+    });
+    const mapCenter = () => { const c = new V3(0, 0, -90); c.y = (baseY() + SUMMIT_Y) * 0.5 - 40; return c; };
+    const orbitPose = (pos, look) => { const c = MENU.center; pos.set(c.x + Math.cos(MENU.el) * Math.sin(MENU.az) * MENU.dist, c.y + Math.sin(MENU.el) * MENU.dist, c.z + Math.cos(MENU.el) * Math.cos(MENU.az) * MENU.dist); look.copy(c); };
+    const lockerPose = (z) => LOCKR && LOCKR.camFor ? LOCKR.camFor(z, 0) : null;
+    const hotelScene = { built: false, g: new THREE.Group(), av: [], term: null, ctx: null, tex: null };
+    const HOTEL = { cam: null, look: null };
+    const buildHotelScene = () => {
+      if (hotelScene.built) return; hotelScene.built = true;
+      const f = H1, g = hotelScene.g; g.visible = false; scene.add(g);
+      const bx = f.world(-22.2, 0.02, 0);
+      // 4 squad avatars gathered around the room-code terminal in the hearth lounge
+      for (let k = 0; k < 4; k++) {
+        const a = buildDisplaySkier(); a.root.visible = false;
+        const lz = 3.8 - k * 2.3, w = f.world(-25.1 - (k % 2) * 0.35, 0.02, lz);
+        a.root.position.set(w.x, w.y, w.z); a.root.rotation.y = f.rot + Math.PI / 2 + 0.28 - k * 0.2; g.add(a.root); hotelScene.av.push(a);
+      }
+      // the Ops Desk terminal: slab console with an angled glowing screen
+      const tw = f.world(-21.4, 0.02, -5.0), c = document.createElement("canvas"); c.width = 512; c.height = 256; hotelScene.ctx = c.getContext("2d");
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; hotelScene.tex = tex;
+      const desk = new THREE.Group(); desk.position.set(tw.x, tw.y, tw.z); desk.rotation.y = f.rot + Math.PI / 2 - 0.35;
+      const wood = new THREE.MeshStandardMaterial({ color: 0x5a3820, roughness: 0.6 });
+      const body = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.95, 0.7), wood); body.position.y = 0.475; body.castShadow = true; desk.add(body);
+      const top = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.06, 0.8), new THREE.MeshStandardMaterial({ color: 0x2a2f38, roughness: 0.4, metalness: 0.2 })); top.position.y = 0.98; desk.add(top);
+      const scr = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.65), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); scr.position.set(0, 1.45, 0.05); scr.rotation.x = -0.12; desk.add(scr);
+      const stand = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.4, 0.1), wood); stand.position.set(0, 1.2, 0); desk.add(stand);
+      g.add(desk); hotelScene.term = desk;
+      HOTEL.cam = f.world(-14.8, 1.8, 0.4); HOTEL.look = f.world(-25.5, 1.25, 0.2);
+    };
+    const drawTerminal = () => {
+      if (!hotelScene.ctx) return; const c = hotelScene.ctx, n = MP.net, inR = n && (n.status === "hosting" || n.status === "joined");
+      c.fillStyle = "#0b1420"; c.fillRect(0, 0, 512, 256); c.strokeStyle = "#e8c06a"; c.lineWidth = 4; c.strokeRect(6, 6, 500, 244);
+      c.fillStyle = "#9fb3c8"; c.font = "600 24px system-ui"; c.textAlign = "center"; c.fillText("SNOWLI OPS DESK · SQUAD ROOM", 256, 46);
+      c.fillStyle = "#e8c06a"; c.font = "800 92px ui-monospace,Menlo,monospace"; c.fillText(inR ? n.code : "······", 256, 150);
+      c.fillStyle = "#9fb3c8"; c.font = "600 22px system-ui"; c.fillText(inR ? "SHARE THIS CODE · " + (MP.remotes.size + 1) + " ON THE MOUNTAIN" : "HOST A ROOM OR ENTER A 6-CHARACTER CODE", 256, 210);
+      hotelScene.tex.needsUpdate = true;
+    };
+    const squadLooks = () => { // which look each of the (up to 4) gathered avatars wears: you first, then friends
+      const out = [{ l: LOOK.cur, n: MP.name || "You" }];
+      for (const r of MP.remotes.values()) out.push({ l: r.look || LOOK_PRESETS[(r.slot + 1) % 3], n: r.name || "Skier" });
+      return out.slice(0, 4);
+    };
+    const setHotelAvatars = () => {
+      const sq = squadLooks(), f = H1; hotelScene.av.forEach((a, k) => { a.root.visible = k < sq.length; if (k < sq.length) { a.setLook({ ...sq[k].l, gogOn: false }); const lz = 0.4 + ((sq.length - 1) / 2 - k) * 2.1, w = f.world(-25.1 - (k % 2) * 0.35, 0.02, lz); a.root.position.set(w.x, w.y, w.z); } });
+    };
+    const TABS = { play: 0, locker: 1, mp: 2, settings: 3 };
+    const enterTab = (tab) => {
+      if (!MENU.on) return;
+      const prev = MENU.tab; MENU.tab = tab;
+      if (prev === "settings" && tab !== "settings" && MENU.tod0 != null && !MENU.todTouched) { applyEnv(MENU.tod0, ENV.wx); uiRef.current.setTod && uiRef.current.setTod(MENU.tod0); }
+      if (prev === "mp") { mpOpen(false); hotelScene.g.visible = false; }
+      if (prev === "locker" || prev === "mp") { if (MENU.saved && MENU.saved.pos) P.pos.copy(MENU.saved.pos); if (LOCKR) LOCKR.disp.root.visible = true; }
+      MAPG.visible = tab === "play"; MENU.hoverPin = null; MENU.selPin = null; hideCard();
+      const baseFov = 58;
+      MENU.fromP.copy(MENU.cp); MENU.fromL.copy(MENU.camL); MENU.fromFov = MENU.cf; MENU.t = 0;
+      if (tab === "play") { buildMapWorld(); MENU.center.copy(mapCenter()); MENU.dist = Math.max(MENU.dist, 2100); MENU.toFov = 55; }
+      else if (tab === "locker" && LOCKR) { MENU.saved.pos = MENU.saved.pos || P.pos.clone(); P.pos.set(LOCKR.f.x, LOCKR.f.y + 0.2, LOCKR.f.z); MENU.zoom = 0; MENU.spin = 0; MENU.toFov = 46; MENU.dur = 1.9; }
+      else if (tab === "mp") { buildHotelScene(); drawTerminal(); setHotelAvatars(); hotelScene.g.visible = true; MENU.saved.pos = MENU.saved.pos || P.pos.clone(); P.pos.copy(H1.world(-14.8, 0.2, 0.4)); mpOpen(true); MENU.toFov = 56; MENU.dur = 1.9; }
+      else if (tab === "settings") { const L = LODGES[0], gy = sampleHeight(L.x, L.z); MENU.toFov = 62; MENU.dur = 2.0; if (MENU.tod0 == null) MENU.tod0 = ENV.tod; MENU.todTouched = false; if (ENV.tod < 0.5 || ENV.tod > 0.72) { applyEnv(0.62, ENV.wx); uiRef.current.setTod && uiRef.current.setTod(0.62); } MENU.ridge = { p: new V3(L.x - 70, gy + 38, L.z + 52), l: new V3(L.x - 250, gy - 120, L.z + 700) }; }
+      if (tab !== "mp") MENU.dur = tab === "play" ? 2.4 : MENU.dur;
+    };
+    const hideCard = () => { if (PINF.el) PINF.el.style.display = "none"; };
+    // hover card DOM (vertical drop / pitch / snow + DROP IN HERE)
+    { const el = document.createElement("div"); el.id = "snowli-card"; el.style.cssText = "position:fixed;z-index:60;display:none;min-width:230px;max-width:290px;padding:14px 16px;border-radius:14px;color:#f4efe4;font:13px system-ui,sans-serif;background:linear-gradient(160deg,rgba(22,28,38,.9),rgba(12,16,24,.92));border:1px solid rgba(232,192,106,.55);backdrop-filter:blur(14px);box-shadow:0 12px 40px rgba(0,0,0,.5)";
+      document.body.appendChild(el); PINF.el = el;
+      el.addEventListener("mouseenter", () => { MENU.cardHover = true; }); el.addEventListener("mouseleave", () => { MENU.cardHover = false; MENU.cardT = 0.35; });
+      el.addEventListener("click", (e) => { const a = e.target && e.target.dataset && e.target.dataset.a; if (a === "drop" && PINF.cur) menuDropIn(PINF.cur); }); }
+    const showCard = (pin, sx, sy) => {
+      const el = PINF.el; if (!el) return;
+      if (PINF.cur !== pin) {
+        PINF.cur = pin; const y = pin.y, drop = Math.round(elevFt(y) - 7850), sl = slopeAt(pin.x, pin.z, 30);
+        const nr = nearestRun(pin.x, pin.z), rn = nr.run && nr.d < 120 ? nr.run : null, dc = { green: "#35e07a", blue: "#3d8bff", black: "#f2f2f2", dbl: "#ff3b5c" };
+        el.innerHTML = `<div style="font-weight:800;letter-spacing:.06em;color:#e8c06a;font-size:14px">${pin.name.toUpperCase()}</div>
+<div style="margin:6px 0 2px;opacity:.75;font-size:11px;letter-spacing:.08em">${Math.round(elevFt(y)).toLocaleString()} FT ELEVATION</div>
+<div style="display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin-top:6px"><span style="opacity:.7">Vertical drop</span><b>${Math.max(0, drop).toLocaleString()} ft above base</b><span style="opacity:.7">Pitch</span><b>${sl.deg.toFixed(0)}° fall line</b><span style="opacity:.7">Snow</span><b>${snowText(pin.x, pin.z, y)}</b>${rn ? `<span style="opacity:.7">Nearest run</span><b style="color:${dc[rn.diff] || "#fff"}">${rn.name}</b>` : ""}</div>
+<button data-a="drop" style="margin-top:12px;width:100%;cursor:pointer;border:0;border-radius:9px;padding:11px;font:800 13px system-ui,sans-serif;letter-spacing:.12em;background:linear-gradient(180deg,#f4d37a,#e0aa3a);color:#1a1408">DROP IN HERE</button>`;
+      }
+      el.style.display = "block";
+      const w = el.offsetWidth, h = el.offsetHeight; el.style.left = clamp(sx + 22, 8, innerWidth - w - 8) + "px"; el.style.top = clamp(sy - h * 0.45, 70, innerHeight - h - 110) + "px";
+    };
+    const menuDropIn = (pin) => {
+      if (MENU.dive) return; const [dx, dz] = dropDir(pin.x, pin.z), off = pin.top ? 6 : 14;
+      hideCard(); MENU.hoverPin = MENU.selPin = null;
+      // the spot: just downhill of the pin; the first-person camera is captured live, so the dive ends exactly in the boots
+      if (!MENU.running) { MENU.running = true; apiRef.current.start(); uiRef.current.menuStarted && uiRef.current.menuStarted(); }
+      if (P.inside) exitInterior(true); if (P.riding) liftSys.hopOff && liftSys.hopOff();
+      teleportXZ(pin.x + dx * off, pin.z + dz * off, Math.atan2(-dx, -dz)); if (MENU.saved) MENU.saved.pos = null; // the drop-in spot replaces any parked position
+      MENU.dive = { t: 0, dur: 2.4, p: MENU.cp.clone(), q: MENU.cq.clone(), fov: MENU.cf };
+      MAPG.visible = true;
+    };
+    const menuOpen = (tab = "play") => {
+      if (!MENU.on) {
+        MENU.on = true; MENU.saved = { pos: null, far: camera.far, fog: scene.fog ? scene.fog.density : 0, fov: camera.fov };
+        if (document.pointerLockElement) document.exitPointerLock();
+        MENU.camL.set(P.pos.x - Math.sin(P.yaw) * 10, P.pos.y + 1.5, P.pos.z - Math.cos(P.yaw) * 10); MENU.cp = camera.position.clone(); MENU.cf = camera.fov; MENU.cq = camera.quaternion.clone();
+        MENU.az = P.yaw + Math.PI; MENU.el = 0.82;
+        document.body.classList.add("snowli-menu"); rig.visible = false; held.g.visible = false;
+        camera.far = 14000; camera.updateProjectionMatrix();
+      }
+      MENU.tab = "";
+      enterTab(tab);
+    };
+    const menuClose = () => {
+      if (!MENU.on) return;
+      if (MENU.tab === "mp") { mpOpen(false); hotelScene.g.visible = false; }
+      if (MENU.saved && MENU.saved.pos) P.pos.copy(MENU.saved.pos);
+      if (MENU.tab === "settings" && MENU.tod0 != null && !MENU.todTouched) { applyEnv(MENU.tod0, ENV.wx); uiRef.current.setTod && uiRef.current.setTod(MENU.tod0); }
+      MENU.tod0 = null;
+      MENU.on = false; MAPG.visible = false; hideCard(); MENU.dive = null; MENU.hoverPin = null;
+      camera.far = 4200; camera.fov = MENU.saved ? MENU.saved.fov : camera.fov; camera.updateProjectionMatrix();
+      if (scene.fog) scene.fog.density = ENV.fogDen; rig.visible = true; held.g.visible = true;
+      document.body.classList.remove("snowli-menu"); MENU.saved = null;
+      if (LOCKR) LOCKR.disp.root.visible = true;
+    };
+    const ez = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2); // cubic ease in-out
+    const _mm = new THREE.Matrix4(), _mv = new V3(), _fp = new V3(), _fq = new THREE.Quaternion();
+    const menuTick = (dt) => {
+      if (!MENU.on) return;
+      rig.visible = false; held.g.visible = false; bodyRig.root.visible = false;
+      _fp.copy(camera.position); _fq.copy(camera.quaternion); // first-person pose that updateView just produced (the dive target)
+      const tab = MENU.tab; let tp = null, tl = null;
+      MENU.t = Math.min(1, MENU.t + dt / (MENU.dur || 1.8)); const k = ez(MENU.t);
+      if (tab === "play") {
+        if (!MENU.userDrag && !MENU.dive) MENU.az += dt * 0.012;
+        MENU.el = clamp(MENU.el, 0.12, 1.5); MENU.dist = clamp(MENU.dist, 160, 5600);
+        tp = MENU._tp || (MENU._tp = new V3()); tl = MENU._tl || (MENU._tl = new V3()); orbitPose(tp, tl);
+        const gh = sampleHeight(tp.x, tp.z) + 40; if (tp.y < gh) tp.y = gh;
+      } else if (tab === "locker" && LOCKR) {
+        const want = lockerPose(MENU.zoom); if (want) { tp = want.pos.clone(); tl = want.look.clone(); const a = Math.sin(elapsed * 0.35) * 0.015; tp.y += a; }
+        if (LOCKR.disp) { if (!MENU.userDrag) MENU.spin += dt * (MENU.zoom === 0 ? 0.45 : 0.22); LOCKR.disp.root.rotation.y = (LOCKR.rotBase ?? (LOCKR.rotBase = LOCKR.disp.root.rotation.y)) + MENU.spin; }
+      } else if (tab === "mp" && HOTEL.cam) {
+        tp = HOTEL.cam.clone(); tl = HOTEL.look.clone(); tp.x += Math.sin(elapsed * 0.3) * 0.12; hotelScene.av.forEach((a, i) => { if (a.root.visible && a.body) a.body.position.y = Math.sin(elapsed * 1.4 + i) * 0.004; });
+        if (((elapsed * 4) | 0) !== MENU._dt) { MENU._dt = (elapsed * 4) | 0; drawTerminal(); }
+      } else if (tab === "settings" && MENU.ridge) {
+        tp = MENU.ridge.p.clone(); tl = MENU.ridge.l.clone(); tp.x += Math.sin(elapsed * 0.12) * 5; tp.y += Math.sin(elapsed * 0.17) * 1.2;
+      }
+      if (!tp) return;
+      // arc flight: lift the in-between point so the camera swoops instead of cutting through terrain
+      if (MENU.t < 1) { MENU.cp.lerpVectors(MENU.fromP, tp, k); MENU.cp.y += Math.sin(Math.PI * k) * Math.min(260, MENU.fromP.distanceTo(tp) * 0.14); MENU.camL.lerpVectors(MENU.fromL, tl, k); MENU.cf = lerp(MENU.fromFov, MENU.toFov, k); }
+      else { const a = MENU.snapNow > 0 ? 1 : 1 - Math.exp(-dt * 10); if (MENU.snapNow > 0) MENU.snapNow--; MENU.cp.lerp(tp, a); MENU.camL.lerp(tl, a); MENU.cf = MENU.snapNow > 0 ? MENU.toFov : lerp(MENU.cf, MENU.toFov, 1 - Math.exp(-dt * 6)); }
+      camera.position.copy(MENU.cp); camera.fov = MENU.cf; camera.up.set(0, 1, 0); camera.lookAt(MENU.camL); camera.updateProjectionMatrix(); MENU.cq.copy(camera.quaternion);
+      if (scene.fog) scene.fog.density = tab === "play" ? 0.00003 : ENV.fogDen;
+      if (MENU.dive) { // sky → boots dive
+        const d = MENU.dive; d.t = Math.min(1, d.t + dt / d.dur); const e = ez(d.t);
+        camera.position.lerpVectors(d.p, _fp, e); camera.quaternion.copy(d.q).slerp(_fq, e); camera.fov = lerp(d.fov, MENU.saved ? MENU.saved.fov : 70, e); camera.updateProjectionMatrix();
+        if (d.t >= 1) { const fin = uiRef.current.menuDone; menuClose(); fin && fin(); return; }
+        mapAnim(dt); return;
+      }
+      if (tab === "play") mapAnim(dt);
+    };
+    const mapAnim = (dt) => {
+      if (!MAPS.built) return; const t = elapsed;
+      // lift carriers glide along the cables; pins bob and pulse
+      const { im, list } = MAPS.chairs, m = _mm;
+      for (const c of list) for (let j = 0; j < c.n * 2; j++) {
+        const up = j < c.n, u = ((j % c.n) / c.n + t * 0.02 * (up ? 1 : 1)) % 1, q = up ? u : 1 - u, off = up ? 0 : 6;
+        m.makeTranslation(lerp(c.ax, c.bx, q) + off, lerp(c.ay, c.by, q) - 5, lerp(c.az, c.bz, q) + off); im.setMatrixAt(c.i0 + j, m);
+      }
+      im.instanceMatrix.needsUpdate = true;
+      const dist = MENU.dist, ps = clamp(dist / 650, 0.6, 5), pl = clamp(dist / 1500, 0.3, 2.4);
+      for (const p of MAPS.pins) { p.head.rotation.y = t * 1.4; p.head.position.y = p.hgt + (p.big ? 14 : 9) + Math.sin(t * 2 + p.x) * 3; const pul = 1 + 0.18 * Math.sin(t * 3 + p.z); p.ring.scale.setScalar(pul); const hv = MENU.hoverPin === p || MENU.selPin === p; p.head.scale.setScalar((hv ? 1.5 : 1) * ps); p.lb.visible = p.big || dist < 1500 || hv; p.lb.scale.set((p.big ? 300 : 220) * pl, (p.big ? 75 : 55) * pl, 1); p.lb.position.y = p.hgt + (p.big ? 62 : 44) * ps; p.g.children[0].scale.set(ps, 1, ps); }
+      for (const r of MAPS.ribbons) r.lb.visible = dist < 2300; for (const r of MAPS.ribbons) r.lb.scale.set(190 * pl, 47 * pl, 1);
+      // squad beacons follow the live positions of friends
+      const rem = [...MP.remotes.values()];
+      MAPS.beacons.forEach((b, i) => {
+        const r = rem[i]; if (!r || !r.tgt) { b.g.visible = false; return; }
+        b.g.visible = true; const x = r.cur ? r.cur.x : r.tgt.x, z = r.cur ? r.cur.z : r.tgt.z, y = (r.cur ? r.cur.y : r.tgt.y);
+        b.g.position.set(x, Math.max(y, sampleHeight(x, z)) - 4, z); const s = 1 + 0.35 * Math.sin(t * 4 + i); b.ring.scale.setScalar(s * ps); b.core.scale.setScalar(ps);
+        if (b.name !== (r.name || "Skier")) { b.name = r.name || "Skier"; if (b.spr) { b.g.remove(b.spr); b.spr.material.map.dispose(); b.spr.material.dispose(); } b.spr = mkTextSprite(b.name, "#ffffff"); b.spr.position.y = 205; b.spr.scale.set(240, 60, 1); b.g.add(b.spr); }
+        b.spr.scale.set(240 * pl, 60 * pl, 1);
+      });
+      // you
+      if (!MAPS.you) { const g = new THREE.Group(), core = new THREE.Mesh(new THREE.ConeGeometry(11, 30, 4), new THREE.MeshBasicMaterial({ color: 0xf4c542, fog: false, depthTest: false })); core.rotation.x = Math.PI; core.position.y = 40; core.renderOrder = 36; g.add(core); const bm = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 120, 6, 1, true), new THREE.MeshBasicMaterial({ color: 0xf4c542, transparent: true, opacity: 0.5, fog: false, depthWrite: false })); bm.position.y = 60; g.add(bm); MAPS.you = g; MAPG.add(g); }
+      MAPS.you.visible = MENU.saved != null; if (MENU.saved) { const sp = MENU.saved.pos || P.pos; MAPS.you.position.set(sp.x, sp.y, sp.z); MAPS.you.scale.setScalar(ps); }
+      // hover raycast on pins (only when the mouse is over the canvas and not dragging)
+      if (!MENU.dive && !MENU.userDrag && MENU.mx != null) {
+        MAPS.mouse.set((MENU.mx / innerWidth) * 2 - 1, -(MENU.my / innerHeight) * 2 + 1); MAPS.ray.setFromCamera(MAPS.mouse, camera);
+        const hit = MAPS.ray.intersectObjects(MAPS.pinMeshes, false)[0], pin = hit ? hit.object.userData.pin : null;
+        if (pin) { MENU.hoverPin = pin; MENU.cardT = 0.35; cv.style.cursor = "pointer"; } else { cv.style.cursor = MENU.userDrag ? "grabbing" : "grab"; if (MENU.cardT > 0) MENU.cardT -= dt; if (MENU.cardT <= 0 && !MENU.cardHover) MENU.hoverPin = null; }
+      }
+      const sp = MENU.selPin || MENU.hoverPin;
+      if (sp) { _mv.set(sp.x, sp.y + sp.hgt + (sp.big ? 14 : 9), sp.z).project(camera); showCard(sp, (_mv.x * 0.5 + 0.5) * innerWidth, (-_mv.y * 0.5 + 0.5) * innerHeight); } else hideCard();
+    };
+    // canvas controls for the menu: orbit / pan / zoom the map, drag-spin the skier
+    {
+      const onD = (e) => { if (!MENU.on || MENU.dive) return; MENU.userDrag = e.button === 2 || e.shiftKey ? 2 : 1; MENU.lastX = e.clientX; MENU.lastY = e.clientY; MENU.downX = e.clientX; MENU.downY = e.clientY; };
+      const onM = (e) => { if (!MENU.on) return; MENU.mx = e.clientX; MENU.my = e.clientY; if (!MENU.userDrag) return; const dx = e.clientX - MENU.lastX, dy = e.clientY - MENU.lastY; MENU.lastX = e.clientX; MENU.lastY = e.clientY;
+        if (MENU.tab === "play") { if (MENU.userDrag === 1) { MENU.az -= dx * 0.005; MENU.el = clamp(MENU.el + dy * 0.004, 0.12, 1.5); } else { const s = MENU.dist * 0.0016, cx = Math.cos(MENU.az), sx = Math.sin(MENU.az); MENU.center.x -= (dx * cx + dy * sx) * s; MENU.center.z -= (-dx * sx + dy * cx) * s; MENU.center.x = clamp(MENU.center.x, -1200, 1200); MENU.center.z = clamp(MENU.center.z, -1250, 1250); } }
+        else if (MENU.tab === "locker") MENU.spin += dx * 0.012; };
+      const onU = (e) => { if (!MENU.on) return; if (MENU.userDrag === 1 && MENU.tab === "play" && Math.hypot(e.clientX - MENU.downX, e.clientY - MENU.downY) < 5 && MENU.hoverPin) MENU.selPin = MENU.hoverPin; else if (MENU.userDrag === 1 && MENU.tab === "play" && Math.hypot(e.clientX - MENU.downX, e.clientY - MENU.downY) < 5 && !MENU.hoverPin) { MENU.selPin = null; } MENU.userDrag = 0; };
+      const onW = (e) => { if (!MENU.on || MENU.dive) return; e.preventDefault(); if (MENU.tab === "play") MENU.dist = clamp(MENU.dist * Math.exp(e.deltaY * 0.0012), 160, 5600); else if (MENU.tab === "locker") MENU.zoom = clamp(MENU.zoom + (e.deltaY > 0 ? 1 : -1), 0, 3); };
+      cv.addEventListener("mousedown", onD); window.addEventListener("mousemove", onM); window.addEventListener("mouseup", onU); cv.addEventListener("wheel", onW, { passive: false }); cv.addEventListener("contextmenu", (e) => { if (MENU.on) e.preventDefault(); });
+    }
+
+    /* ---- look sync: first-person gear, goggles lens, hot wax ---- */
+    const GOGW = { on: false };
+    const _lc = new THREE.Color();
+    const boardFP = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.035, 1.55), new THREE.MeshStandardMaterial({ color: 0x2a2e36, roughness: 0.35, metalness: 0.1 })); boardFP.visible = false; boardFP.position.set(0, 0.03, -0.55); skisRoot.add(boardFP);
+    const applyLookFP = () => {
+      const l = LOOK.cur, G = GEARS[l.gear] || GEARS.carver, ln = LENSES[l.lens] || LENSES.fire;
+      gloveLeather.color.setHex(l.gloves); gloveFabric.color.setHex(l.gloves); gloveAccent.color.setHex(l.jacket);
+      if (FPMAT.pants) FPMAT.pants.color.setHex(l.bibs); if (FPMAT.shell) FPMAT.shell.color.setHex(l.jacket); if (FPMAT.bAccent) FPMAT.bAccent.color.setHex(l.jacket2);
+      deckMat.color.setHex(G.col === 0x2a2e36 ? 0xffffff : G.col); deckMat.emissive.setHex(G.board ? 0x000000 : G.col); deckMat.emissiveIntensity = G.board ? 0 : 0.22; boardFP.material.color.setHex(0x2a2e36); boardFP.material.emissive.setHex(0x14161a); const wd = G.board ? 0 : G.w / 0.085;
+      skiL.visible = skiR.visible = !G.board; skiL.scale.x = skiR.scale.x = Math.max(0.8, wd); boardFP.visible = G.board;
+      uiRef.current.setLens && uiRef.current.setLens(ln.css, !l.gogOn);
+      GOGW.ct = ln.ct; GOGW.sat = ln.sat; applyFilter();
+    };
+    const applyFilter = () => { const on = GOGW.on && LOOK.cur.gogOn !== false && !P.inside; cv.style.filter = on ? `contrast(${GOGW.ct || 1.05}) saturate(${GOGW.sat || 1.05})` : ""; };
+    const lookApplyAll = (send = true) => {
+      lookSave(); LOOK.ver++; applyLookFP(); if (LOCKR) { LOCKR.disp.setLook(LOOK.cur); LOCKR.drawPass && LOCKR.drawPass(); } selfAv.look = LOOK.cur; crowd.recolor(selfAv, LOOK.cur);
+      if (hotelScene.built) setHotelAvatars();
+      if (send && MP.net && inRoom()) MP.net.send({ t: "lk", k: lookPack() });
+    };
+    // networked outfits: every other skier wears the look they chose
+    const applyRemoteLook = (r, arr) => { if (!Array.isArray(arr)) return; r.look = lookUnpack(arr); r.p.look = r.look; crowd.recolor(r.p, r.look); };
+    const waxStart = () => { LOOK.wax = 300; lookSave(); popup("Hot hydrocarbon wax applied", "+8% flat-glide speed for 5 minutes", "#ffd27a"); };
+    const TOUCH = { lastSave: 0 };
+
+    /* ---- settings: every control is applied live and persisted ---- */
+    const applyCfg = (patch) => {
+      if (patch) Object.assign(CFG, patch);
+      try { localStorage.setItem(CFG_KEY, JSON.stringify(CFG)); } catch (e) { /* ignore */ }
+      if (patch && "q" in patch) setQuality(CFG.q);
+      renderer.shadowMap.enabled = CFG.shadows !== false; sun.castShadow = CFG.shadows !== false; SH.force = true;
+      if (patch && ("scale" in patch || "q" in patch)) { const tierPR = (TIERS[CFG.q] || TIERS.high).pr, native = window.devicePixelRatio || 1; ADAPT.ceil = Math.min(native * CFG.scale / 100 * (CFG.scale > 100 ? 1 : 1), Math.max(tierPR, native * 1.25)); ADAPT.cur = ADAPT.ceil; ADAPT.floor = Math.max(0.4, ADAPT.ceil * 0.55); renderer.setPixelRatio(ADAPT.cur); resize(); }
+      if (patch && "cap" in patch) ctl.capMs = CFG.cap > 0 ? 1000 / CFG.cap : 0;
+      if (POST.c) { POST.bloom.enabled = CFG.bloom && ctl.post >= 1; POST.smaa.enabled = CFG.smaa && ctl.post >= 1 && !POST.msaa; }
+      snowGeo.setDrawRange(0, Math.floor(SNOW_N * clamp(CFG.snow / 100, 0, 1)));
+      if (patch && ("keys" in patch || "preset" in patch)) rebuildKeys();
+      if (audio.master) audio.master.gain.value = 0.7 * (CFG.vMaster / 100) * 1.0;
+    };
+    const lastTreeD = { v: -1 };
+    const treeDensityTick = () => {
+      const d = clamp(CFG.trees / 100, 0.05, 1); if (d >= 0.999 && lastTreeD.v >= 0.999) return; lastTreeD.v = d;
+      for (const c of TLOD.cells) for (const im of c.ims) { if (im._cs === undefined || im.count !== im._cs) im._cf = im.count; im.count = Math.floor(im._cf * d); im._cs = im.count; }
+    };
+
+    /* ---- adaptive HUD: telemetry pill, run detection, vert / lifts, edge arc, airtime, zen fade ---- */
+    const HX = hxRef.current; // element refs, filled by React
+    const hudTick = (dt) => {
+      if (!HX.root) return; HX.dt = (HX.dt || 0) + dt; const live = !MENU.on, hid = (!live || (PHOTO.on && PH.hide)) ? "none" : "";
+      HX.root.style.display = hid; if (HX.gauge) HX.gauge.style.display = hid;
+      if (!live) return;
+      // session vertical + lifts
+      const y = P.pos.y; if (SES.lastY !== null) { const dy = y - SES.lastY; if (dy < -0.0005 && dy > -20 && !P.riding && !P.inside) SES.vert += -dy * 3.28084; } SES.lastY = y;
+      if (!!P.riding && !SES.riding) SES.lifts++; SES.riding = !!P.riding;
+      if (P.airborne) SES.air += dt; else { if (SES.air > 0.55) { SES.airTxt = "AIR " + SES.air.toFixed(1) + " s"; SES.airShow = 2.2; } SES.air = 0; }
+      if (SES.airShow > 0) SES.airShow -= dt;
+      // zen: fade the telemetry once you settle into steady skiing
+      const sp = P.vel.length(), steady = Math.abs(sp - (SES.lastSp || 0)) < 0.6 && !P.airborne && P.crash <= 0 && !P.riding && sp > 6; SES.lastSp = sp; SES.idle = steady ? SES.idle + dt : 0;
+      const zen = CFG.zen && SES.idle > 3.5; HX.root.style.opacity = zen ? "0.12" : "1"; if (HX.gauge) HX.gauge.style.opacity = zen ? "0.12" : "1";
+      if (HX.dt < 0.12) return; HX.dt = 0;
+      SES.runT += 0.12; if (SES.runT > 0.35) { SES.runT = 0; const nr = nearestRun(P.pos.x, P.pos.z); if (nr.run && nr.d < (nr.run.hw || 14) + 12 && !P.inside) { SES.runName = nr.run.name; SES.runDiff = nr.run.diff; } else { SES.runName = ""; SES.runDiff = ""; } }
+      const sym = { green: ["●", "#35e07a"], blue: ["■", "#3d8bff"], black: ["◆", "#f2f2f2"], dbl: ["◆◆", "#ff3b5c"] }[SES.runDiff];
+      if (HX.run) { HX.run.textContent = SES.runName ? SES.runName : (ctl.zone || "—"); }
+      if (HX.sym) { HX.sym.textContent = sym ? sym[0] : ""; HX.sym.style.color = sym ? sym[1] : "#fff"; }
+      if (HX.vert) HX.vert.textContent = Math.round(CFG.ft ? SES.vert : SES.vert * 0.3048).toLocaleString() + (CFG.ft ? " ft" : " m");
+      if (HX.lifts) HX.lifts.textContent = String(SES.lifts);
+      if (HX.room) { const n = MP.net, r = n && (n.status === "hosting" || n.status === "joined"); HX.room.style.display = r ? "" : "none"; if (r) HX.room.textContent = "ROOM " + n.code + " · " + (MP.remotes.size + 1); }
+      if (HX.spdU) HX.spdU.textContent = CFG.mph ? "MPH" : "KM/H"; if (HX.elevU) HX.elevU.textContent = CFG.ft ? "FT" : "M";
+      if (HX.wax) { HX.wax.style.display = LOOK.wax > 0 ? "" : "none"; HX.wax.textContent = "WAX +8% · " + Math.floor(LOOK.wax / 60) + ":" + String(Math.floor(LOOK.wax % 60)).padStart(2, "0"); }
+      if (HX.spd) HX.spd.textContent = Math.round(P.vel.length() * (CFG.mph ? 2.23694 : 3.6));
+      if (HX.arc) { const lean = clamp(-P.steer * P.edge, -1, 1) * 62; HX.arc.style.transform = `rotate(${lean.toFixed(1)}deg)`; }
+      if (HX.air) { HX.air.textContent = SES.airTxt; HX.air.style.opacity = SES.airShow > 0 ? "1" : "0"; }
+      if (HX.spdTop) HX.spdTop.textContent = Math.round(P.vel.length() * (CFG.mph ? 2.23694 : 3.6));
+    };
+    // contextual [E] prompts for the locker and the wax bench
+    const lockerNear = () => {
+      if (!LOCKR || MENU.on || P.riding) return 0; if (LOCKR.force) return LOCKR.force; const f = LOCKR.f;
+      const tw = f.world(LOCKR.TX, 0, LOCKR.TZ), wb = f.world(4.9, 0, 3.7), wb2 = f.world(-4.9, 0, 3.9);
+      if (Math.hypot(P.pos.x - tw.x, P.pos.z - tw.z) < 3.2 && Math.abs(P.pos.y - tw.y) < 3) return 1;
+      if ((Math.hypot(P.pos.x - wb.x, P.pos.z - wb.z) < 2.6 || Math.hypot(P.pos.x - wb2.x, P.pos.z - wb2.z) < 2.6) && Math.abs(P.pos.y - wb.y) < 3) return 2;
+      return 0;
+    };
+    const lockerPrompt = () => {
+      const n = lockerNear(); LOCKR && (LOCKR.near = n); const pr = promptRef.current; if (!pr || !n) return;
+      if (pr.style.opacity === "1" && !/Locker|Wax/.test(pr.textContent)) return;
+      pr.textContent = n === 1 ? "Press [E] to open your Ski Locker" : "Press [E] to apply Hot Hydrocarbon Wax"; pr.style.opacity = "1";
+    };
+    // gamepad: left stick steers, triggers / dpad tuck & brake, A ollie, X unclip, B grab, right stick looks
+    const padTick = (dt) => {
+      const gp = navigator.getGamepads ? [...navigator.getGamepads()].find((g) => g && g.connected) : null; if (!gp || MENU.on) return;
+      const ax = gp.axes[0] || 0, ay = gp.axes[1] || 0, b = (i) => !!(gp.buttons[i] && gp.buttons[i].pressed);
+      const st = { l: ax < -0.35, r: ax > 0.35, t: ay < -0.45 || b(7) || b(12), p: ay > 0.45 || b(6) || b(13), j: b(0), g: b(1), c: b(2) };
+      const map = { l: "KeyA", r: "KeyD", t: "KeyW", p: "KeyS", j: "Space", g: "KeyE", c: "KeyF" };
+      for (const k in st) if (st[k] !== PADK[k]) { PADK[k] = st[k]; setKey({ code: map[k], repeat: false, preventDefault() {} }, st[k]); }
+      const rx = gp.axes[2] || 0, ry = gp.axes[3] || 0; if (Math.abs(rx) > 0.15 || Math.abs(ry) > 0.15) look(rx * 900 * dt, ry * 700 * dt);
+    };
+    const audioHook = () => {
+      if (audio.hooked || !audio.ctx) return; audio.hooked = true;
+      const wrap = (g, key) => { if (!g) return; const pr = g.gain, orig = pr.setTargetAtTime.bind(pr); pr.setTargetAtTime = (v, t, c) => orig(v * CFG[key] / 100, t, c); };
+      ["windGain", "hissGain", "whGain", "howGain"].forEach((n) => wrap(audio[n], "vCarve")); ["crGain", "roarGain", "muGain"].forEach((n) => wrap(audio[n], "vLodge"));
+      applyCfg();
+    };
+    const EMOG = ["shaka", "pole", "dwave"]; let emoI = 0;
+    const lookTick = (dt) => {
+      if (LOOK.wax > 0 && running && !MENU.on) { LOOK.wax = Math.max(0, LOOK.wax - dt); TOUCH.lastSave += dt; if (TOUCH.lastSave > 5 || LOOK.wax === 0) { TOUCH.lastSave = 0; lookSave(); } }
+      if (LOCKR && !MENU.on && LOCKR.disp) LOCKR.disp.root.rotation.y = (LOCKR.rotBase ?? (LOCKR.rotBase = LOCKR.disp.root.rotation.y)) + MENU.spin + elapsed * 0.4 * (LOCKR.near ? 1 : 0) * 0;
+    };
+    const menuApi = {
+      open: menuOpen, close: menuClose, tab: enterTab, cfg: applyCfg, getCfg: () => CFG, defCfg: CFG_DEF,
+      zoom: (z) => { MENU.zoom = z; }, tod: () => { MENU.todTouched = true; },
+      look: () => LOOK, setLook: (patch) => { Object.assign(LOOK.cur, patch); lookApplyAll(); }, loadPreset: (i) => { LOOK.slot = i; LOOK.cur = { ...LOOK.presets[i], gogOn: LOOK.cur.gogOn }; lookApplyAll(); }, savePreset: (i) => { LOOK.presets[i] = { ...LOOK.cur, name: LOOK.presets[i].name }; lookSave(); },
+      wax: () => { if (LOOK.wax > 0) { popup("Wax still on", "Glide boost active", "#ffd27a"); return false; } waxStart(); return true; }, waxLeft: () => LOOK.wax,
+      lockerForce: (n) => { if (LOCKR) LOCKR.force = n; },
+      lockerPos: () => { if (!LOCKR) return null; const w = LOCKR.f.world(LOCKR.TX, 0, LOCKR.TZ); return [w.x, w.y, w.z, LOCKR.TX, LOCKR.TZ]; },
+      lenses: LENSES, gears: GEARS, setName: (n) => { LOOK.name = n; MP.name = n; try { localStorage.setItem("alpine_name", n); } catch (e) { /* ignore */ } LOCKR && LOCKR.drawPass && LOCKR.drawPass(); mpRender(); },
+      getName: () => LOOK.name || MP.name, hx: HX, keyDefs: KB_ACTIONS, presets: KB_PRESETS, ses: SES, goggleState: (v) => { GOGW.on = !!v; applyFilter(); }, audioHook, running: () => running,
+      snap: () => { MENU.t = 1; MENU.snapNow = 3; if (MENU.dive) MENU.dive.t = 0.97; }, dbg: () => ({ tab: MENU.tab, on: MENU.on, cp: MENU.cp && MENU.cp.toArray().map((v) => Math.round(v)), t: MENU.t, pins: MAPS.pins.length, ribbons: MAPS.ribbons.length }), selPin: (id) => { MENU.selPin = MAPS.pins.find((q) => q.id === id) || null; }, pinAt: (id) => MAPS.pins.find((q) => q.id === id), dropPin: (id) => menuDropIn(MAPS.pins.find((q) => q.id === id)),
+      mp: { open: () => { mpOpen(true); }, host: () => mpNet().host(), join: (c) => { MP.codeDraft = c; mpNet().join(c); }, leave: () => { MP.net && MP.net.leave(); mpRender(); }, state: () => ({ st: MP.net ? MP.net.status : "offline", code: MP.net ? MP.net.code : null, n: MP.remotes.size + 1 }) },
     };
 
     /* ---------- loop / resize / api ---------- */
@@ -10397,7 +11933,8 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
       reset: () => { reset(); },
       teleport, teleportRun, teleportXZ,
       seatInfo: () => ({ n: SEATS.length, cur: !!seatSys.cur, near: !!seatSys.near, seats: SEATS }),
-      start: () => { initAudio(); running = true; tick(); },
+      start: () => { initAudio(); audioHook(); running = true; tick(); },
+      menu: menuApi,
       beamInfo: () => ({ wins: beamWins.length, sides: beamWins.reduce((a, w) => { a[w.side] = (a[w.side] || 0) + 1; return a; }, {}), vis: beamPool.filter((b) => b.mesh.visible).length, indoor: P.indoor, day: ENV.day }),
       crowdSim: (sec) => { for (let k = 0; k < sec * 20; k++) crowd.update(0.05, elapsed + k * 0.05); },
       plazaTest: () => { let n = 0; for (const p of people) if (p.fin && p.trail !== undefined) { p.zz = 879.5; n++; } return n; },
@@ -10415,8 +11952,9 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
         bathN: () => BATHS.length, bathCam: (i, lx, lz, tx, tz, eye = 1.6, pitch = -0.08) => { // stand in bathroom i at local (lx, lz) looking toward (tx, tz)
           const B = BATHS[i]; if (!B) return null; const a = B.F.world(B.X(lx), 0, lz), b = B.F.world(B.X(tx), 0, tz);
           P.onFoot = true; P.riding = null; P.vel.set(0, 0, 0); P.airborne = false; P.pos.set(a.x, a.y + 0.05, a.z); P.yaw = Math.atan2(-(b.x - a.x), -(b.z - a.z)); P.lookPitch = pitch; P.camPitch = pitch; return [a.x, a.y, a.z];
-        }, alp: () => ALP, zfix: () => ctl.zfix, h: (x, z) => sampleHeight(x, z), modes: () => liftSys.lifts.map((l) => [l.D.name, l.plaza && l.plaza.mode, l.plaza && Math.round(l.plaza.flank * 10) / 10]), lf: (i) => { const l = liftSys.lifts[i]; return [l.A.x, l.A.y, l.A.z, l.B.x, l.B.y, l.B.z, l.u.x, l.u.z, l.lat.x, l.lat.z, l.g, l.L, l.unloadD, l.D.hb]; }, board: (i) => { const l = liftSys.lifts[i]; liftSys.board(l); return [l.D.name, l.loadPt.x, l.loadPt.z, l.unloadD]; }, rideAt: (dOff) => { const r = P.riding; if (!r) return null; r.c.d = r.l.unloadD + dOff; return r.c.d; }, state: () => { const r = P.riding; return r ? { cg: sampleHeight(r.c.pos.x, r.c.pos.z), By: r.l.B.y, cpos: [r.c.pos.x, r.c.pos.y, r.c.pos.z], cam: [camera.position.x, camera.position.y, camera.position.z, camera.rotation.x, camera.rotation.y], pp: [P.pos.x, P.pos.y, P.pos.z], ex: (() => { const e = liftSys.exitInfo(r.l); return [e.pnt.x, e.pnt.y, e.pnt.z, e.gx, e.gz]; })(), d: r.c.d, ud: r.l.unloadD, un: r.un ? { ...r.un } : null, bubble: r.c.bubble } : null; }, info: () => liftSys.lifts.map((l) => [l.D.name, l.loadPt.x, l.loadPt.z, l.plaza ? l.plaza.f.rot : null]) },
-      riderInfo: () => { const r = people.filter((p) => p.rider); return { n: r.length, seated: r.filter((p) => p.rider.st === 1).length, off: r.filter((p) => p.rider.st === 2).length, plaza: people.filter((p) => p.mode).map((p) => p.mode).join(',') }; },
+        }, alp: () => ALP, zfix: () => ctl.zfix, h: (x, z) => sampleHeight(x, z), modes: () => liftSys.lifts.map((l) => [l.D.name, l.plaza && l.plaza.mode, l.plaza && Math.round(l.plaza.flank * 10) / 10]), lf: (i) => { const l = liftSys.lifts[i]; return [l.A.x, l.A.y, l.A.z, l.B.x, l.B.y, l.B.z, l.u.x, l.u.z, l.lat.x, l.lat.z, l.g, l.L, l.unloadD, l.D.hb]; }, board: (i) => { const l = liftSys.lifts[i]; liftSys.board(l, null, true); return [l.D.name, l.loadPt.x, l.loadPt.z, l.unloadD]; }, rideAt: (dOff) => { const r = P.riding; if (!r) return null; const tgt = r.l.unloadD + dOff; let best = r.c; for (const c of r.l.carriers) if (Math.abs(c.d - tgt) < Math.abs(best.d - tgt)) best = c; r.c = best; return best.d; }, // carriers follow the world clock: hop to the one nearest the target
+        cab: () => { const r = P.riding; return r ? { cabin: !!r.cabin, sit: r.sit ?? null, slot: r.slot ?? null, lx: r.lx, lz: r.lz, ph: r.ph, shut: +(P.cabinShut || 0).toFixed(2), rack: r.c.rack | 0, bubble: +r.c.bubble.toFixed(2), d: +r.c.d.toFixed(1), loadD: +r.l.loadD.toFixed(1), eyeAboveFloor: r.cabin ? +(camera.position.y - (r.c.pos.y + liftSys.CAB.fl)).toFixed(2) : null, camY: +camera.position.y.toFixed(2), cY: +r.c.pos.y.toFixed(2), pY: +P.pos.y.toFixed(2) } : null; }, use: () => liftSys.cabinUse(), walk: (dx, dz) => { const r = P.riding; if (r && r.cabin) { r.lx += dx; r.lz += dz; } return r && [r.lx, r.lz]; }, state: () => { const r = P.riding; return r ? { cg: sampleHeight(r.c.pos.x, r.c.pos.z), By: r.l.B.y, cpos: [r.c.pos.x, r.c.pos.y, r.c.pos.z], cam: [camera.position.x, camera.position.y, camera.position.z, camera.rotation.x, camera.rotation.y], pp: [P.pos.x, P.pos.y, P.pos.z], ex: (() => { const e = liftSys.exitInfo(r.l); return [e.pnt.x, e.pnt.y, e.pnt.z, e.gx, e.gz]; })(), d: r.c.d, ud: r.l.unloadD, un: r.un ? { ...r.un } : null, bubble: r.c.bubble } : null; }, info: () => liftSys.lifts.map((l) => [l.D.name, l.loadPt.x, l.loadPt.z, l.plaza ? l.plaza.f.rot : null]) },
+      riderInfo: () => { const r = people.filter((p) => p.rider); return { n: r.length, seated: r.filter((p) => p.rider.st === 1).length, off: r.filter((p) => p.rider.st === 2).length, queueRiders: r.filter((p) => p.rider.q).map((p) => p.rider.l.D.name.split(' ')[0] + ':' + p.rider.st + ':s' + p.rider.slot).join(' '), queue: people.filter((p) => p.q).map((p) => p.q.state[0]).join(''), plaza: people.filter((p) => p.mode).map((p) => p.mode).join(',') }; },
       plazaDump: () => people.filter((p) => p.mode).slice(0, 3).map((p) => ({ m: p.mode, mt: p.mt, x: p.x, z: p.z, rx: p.rx, rz: p.rz, y: p.y, pose: p.pose })),
       riderSample: () => people.filter((p) => p.rider && p.rider.st === 1).slice(0, 6).map((p) => ({ lift: p.rider.l.D.name, rel: [p.x - p.rider.c.pos.x, p.y - p.rider.c.pos.y, p.z - p.rider.c.pos.z].map((v) => +v.toFixed(2)), hip: +(p.y + p.hipH - p.rider.c.pos.y).toFixed(2), ground: +(p.y - sampleHeight(p.x, p.z)).toFixed(1), d: +p.rider.c.d.toFixed(0), L: +p.rider.l.L.toFixed(0), ld: +p.rider.l.loadD.toFixed(0), ud: +p.rider.l.unloadD.toFixed(0) })),
       setTod: (v) => applyEnv(v, ENV.wx), setWeather: (v) => applyEnv(ENV.tod, v),
@@ -10490,6 +12028,8 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
         return { meshes: o.meshes, inst: o.inst, instCount: o.instCount, instNoCull: o.instNoCull, instNoCullCount: o.instNoCullCount, casters: o.casters, casterInst: o.casterInst, lights: o.lights, shadowLights: o.shadowLights, points: o.points, mats: o.byMat.size, top: top.map((e) => [e.name, e.n, e.inst]), topTris: topT, calls: ctl.calls, tris: ctl.tris, fps: ctl.fps, pr: renderer.getPixelRatio(), tier: ctl.tier };
       },
       sampleHeight,
+      fpRig: () => ({ camera, skiL, skiR, skisRoot, legs: bodyRig.legs, THREE }), // first-person rig hooks for QA
+      liftSys: () => liftSys, // lift QA hook
     };
     window.__alpine = apiRef.current; // multiplayer-ready hooks: getState(), net.subs, net.midi
     const resize = () => {
@@ -10899,7 +12439,7 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
       raf = requestAnimationFrame(loop);
       if (ctl.capMs > 0 && ts - lastDraw < ctl.capMs - 1.2) return; // frame-rate limiter: skip this vsync
       lastDraw = ts;
-      const rawDt = tick(), dt = Math.min(rawDt, 0.05);
+      const rawDt = tick(), dt = Math.min(Math.max(rawDt, 0.001), 0.05); // strictly clamped to [0.001, 0.05]: never 0, never a huge hitch
       fpsAcc += rawDt; fpsN++;
       if (fpsAcc >= 0.5) { ctl.fps = fpsN / fpsAcc; fpsAcc = 0; fpsN = 0; }
       // ---- adaptive resolution: if frames run long, shed pixels (render scale) in small steps; when there is headroom, win them back; never touches geometry or lighting ----
@@ -10921,7 +12461,7 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
           } else ADAPT.good = 0;
         }
       }
-      if (running && !ctl.paused && !PHOTO.on) {
+      if (running && !ctl.paused && !PHOTO.on && !MENU.on) {
         const n = Math.max(1, Math.ceil(dt / (1 / 120)));
         for (let i = 0; i < n; i++) step(dt / n);
       }
@@ -10931,17 +12471,19 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
       lodTick(camera.position);
       updateView(wdt);
       photoCam(dt);
+      menuTick(dt); treeDensityTick(); padTick(dt);
       netTick(dt); // network keeps flowing even while photo mode freezes the clock
       updateWorld(wdt);
       fxTick(wdt, fxClock);
       pMat.uniforms.uScale.value = (mount.clientHeight * renderer.getPixelRatio()) / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
       updateAudio();
-      updateHUD(dt);
+      updateHUD(dt); hudTick(dt); lockerPrompt(); lookTick(dt);
       const expo0 = renderer.toneMappingExposure; if (PHOTO.on && PH.ev) renderer.toneMappingExposure = expo0 * Math.pow(2, PH.ev);
       if (ctl.post > 0 && POST.c) { POST.bloom.threshold = POST.thr; POST.c.render(dt); } else renderer.render(scene, camera);
       renderer.toneMappingExposure = expo0;
       ctl.calls = renderer.info.render.calls; ctl.tris = renderer.info.render.triangles;
     };
+    applyCfg(); lookApplyAll(false); menuOpen("play");
     loop(0);
     setReady(true);
 
@@ -10977,17 +12519,18 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
     };
   }, []);
 
-  const startRun = () => { apiRef.current.start(); setStarted(true); };
+  const startRun = () => { const m = apiRef.current.menu; if (m && !m.running()) apiRef.current.start(); menuRef.current.started = true; menuRef.current.open = false; setStarted(true); setMenuOpen(false); m && m.close(); };
 
+  useEffect(() => { const m = apiRef.current.menu; if (m) m.goggleState(goggles && started && !menuOpen); }, [goggles, started, menuOpen]);
   const hudFont = "'Inter', 'Helvetica Neue', Arial, sans-serif";
   return (
     <div className="alp-root" style={{ position: "relative", width: "100%", height: "100vh", overflow: "hidden", background: "#cfdbe8", fontFamily: hudFont, userSelect: "none" }}>
       <div ref={mountRef} className="alp-keep" style={{ position: "absolute", inset: 0 }} />
       <button ref={liftBtnRef} onClick={(e) => { apiRef.current.skipLift(); e.currentTarget.blur(); }} title="Jump to the top of this lift (Z)" style={{ display: "none", position: "absolute", right: 12, top: "46%", zIndex: 6, background: "rgba(14,20,30,0.38)", color: "rgba(244,239,228,0.85)", border: "1px solid rgba(232,192,106,0.35)", borderRadius: 14, padding: "4px 10px", fontSize: 11, fontWeight: 600, cursor: "pointer", backdropFilter: "blur(4px)" }}>⇡ Top <span style={{ opacity: 0.6 }}>[Z]</span></button>
-      {goggles && started && (
+      {goggles && started && !menuOpen && !lensCss[1] && (
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none", zIndex: 4 }}>
           <defs>
-            <linearGradient id="gLens" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ff9a3c" stopOpacity="0.16" /><stop offset="0.55" stopColor="#ffb866" stopOpacity="0.05" /><stop offset="1" stopColor="#6f8fe0" stopOpacity="0.1" /></linearGradient>
+            <linearGradient id="gLens" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={lensCss[0]} stopOpacity="0.16" /><stop offset="0.55" stopColor={lensCss[0]} stopOpacity="0.05" /><stop offset="1" stopColor="#6f8fe0" stopOpacity="0.1" /></linearGradient>
             <radialGradient id="gVig" cx="0.5" cy="0.5" r="0.62"><stop offset="0.55" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#05070c" stopOpacity="0.5" /></radialGradient>
             <linearGradient id="gFrame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1b1f26" /><stop offset="1" stopColor="#0a0c10" /></linearGradient>
             <linearGradient id="gGlare" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset="0.5" stopColor="#fff" stopOpacity="0.09" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
@@ -10998,14 +12541,19 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
       )}
 
       {/* HUD: collapsed telemetry strip + menu pill */}
-      <div style={{ position: "absolute", top: 14, left: 14, display: "flex", flexDirection: "column", gap: 8, alignItems: "flex-start", zIndex: 12 }}>
+      <div ref={(el) => { hxRef.current.root = el; }} style={{ position: "absolute", top: 14, left: 14, display: "flex", flexDirection: "column", gap: 8, alignItems: "flex-start", zIndex: 12, transition: "opacity .8s" }}>
         <div style={{ display: "flex", gap: 8, alignItems: "stretch" }}>
           <button onClick={(e) => { setSideOpen((v) => !v); e.currentTarget.blur(); }} title="Menu [Tab]" style={{ ...glass, borderRadius: 12, padding: "0 14px", cursor: "pointer", fontFamily: hudFont, fontSize: 13, fontWeight: 700, letterSpacing: 1, color: GOLD }}>☰ MENU</button>
-          <div style={{ ...glass, borderRadius: 12, padding: "7px 14px", display: "flex", gap: 16, alignItems: "center", pointerEvents: "none", fontVariantNumeric: "tabular-nums" }}>
-            <div><span ref={speedRef} style={{ fontSize: 26, fontWeight: 800, color: GOLD }}>0</span> <span style={{ fontSize: 10, letterSpacing: 1.5, opacity: 0.75 }}>MPH</span></div>
-            <div><span ref={elevRef} style={{ fontSize: 16, fontWeight: 700 }}>0</span> <span style={{ fontSize: 10, letterSpacing: 1.5, opacity: 0.75 }}>FT</span></div>
-            <div ref={zoneRef} style={{ fontSize: 13, fontWeight: 600, minWidth: 120, maxWidth: 230, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>—</div>
-            <div><span ref={fpsRef} style={{ fontSize: 13, fontWeight: 700, color: "#9fe0a8" }}>0</span> <span style={{ fontSize: 10, letterSpacing: 1.5, opacity: 0.75 }}>FPS</span></div>
+          <div style={{ ...glass, borderRadius: 14, padding: "8px 16px", display: "flex", gap: 18, alignItems: "center", pointerEvents: "none", fontVariantNumeric: "tabular-nums" }}>
+            <div><span ref={elevRef} style={{ fontSize: 20, fontWeight: 800, color: GOLD }}>0</span> <span ref={(el) => { hxRef.current.elevU = el; }} style={{ fontSize: 10, letterSpacing: 1.5, opacity: 0.75 }}>FT</span></div>
+            <div style={{ minWidth: 130, maxWidth: 250 }}>
+              <div style={{ fontSize: 14, fontWeight: 700, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}><span ref={(el) => { hxRef.current.sym = el; }} style={{ marginRight: 6 }} /><span ref={(el) => { hxRef.current.run = el; }}>—</span></div>
+              <div ref={zoneRef} style={{ fontSize: 10.5, letterSpacing: 0.6, opacity: 0.7, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>—</div>
+            </div>
+            <div style={{ lineHeight: 1.15 }}><div><span ref={(el) => { hxRef.current.vert = el; }} style={{ fontSize: 14, fontWeight: 700 }}>0 ft</span> <span style={{ fontSize: 9, letterSpacing: 1.4, opacity: 0.65 }}>SESSION VERT</span></div><div><span ref={(el) => { hxRef.current.lifts = el; }} style={{ fontSize: 14, fontWeight: 700 }}>0</span> <span style={{ fontSize: 9, letterSpacing: 1.4, opacity: 0.65 }}>LIFTS</span></div></div>
+            <div ref={(el) => { hxRef.current.room = el; }} style={{ display: "none", fontSize: 11, fontWeight: 800, letterSpacing: 1.4, color: "#ffe9a8", border: "1px solid rgba(232,192,106,0.6)", borderRadius: 999, padding: "4px 10px" }} />
+            <div ref={(el) => { hxRef.current.wax = el; }} style={{ display: "none", fontSize: 10.5, fontWeight: 800, letterSpacing: 1.2, color: "#9fe0a8", border: "1px solid rgba(159,224,168,0.5)", borderRadius: 999, padding: "4px 10px" }} />
+            <div><span ref={fpsRef} style={{ fontSize: 12, fontWeight: 700, color: "#9fe0a8" }}>0</span> <span style={{ fontSize: 9, letterSpacing: 1.5, opacity: 0.6 }}>FPS</span></div>
           </div>
         </div>
         <div style={{ color: "#fff", textShadow: "0 1px 6px rgba(0,30,60,0.55)", pointerEvents: "none", paddingLeft: 4 }}>
@@ -11014,8 +12562,23 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
         </div>
       </div>
 
+      {/* bottom-right speed + edge-lean arc + airtime */}
+      <div ref={(el) => { hxRef.current.gauge = el; }} style={{ ...glass, position: "absolute", right: 14, bottom: 14, zIndex: 12, borderRadius: 20, padding: "8px 18px 10px", pointerEvents: "none", display: "flex", gap: 14, alignItems: "flex-end", transition: "opacity .8s" }}>
+        <svg width="132" height="78" viewBox="-66 -66 132 78" style={{ overflow: "visible" }}>
+          <path d="M -56 0 A 56 56 0 0 1 56 0" fill="none" stroke="rgba(255,255,255,0.16)" strokeWidth="5" strokeLinecap="round" />
+          <path d="M -56 0 A 56 56 0 0 1 56 0" fill="none" stroke={GOLD} strokeWidth="1.5" strokeDasharray="1 7.4" opacity="0.8" />
+          <g ref={(el) => { hxRef.current.arc = el; }} style={{ transformOrigin: "0px 0px", transition: "transform .09s linear" }}><line x1="0" y1="-6" x2="0" y2="-50" stroke={GOLD} strokeWidth="3" strokeLinecap="round" /><circle cx="0" cy="0" r="5" fill={GOLD} /></g>
+          <text x="0" y="-22" textAnchor="middle" fill="#f4efe4" fontSize="8" letterSpacing="2" opacity="0.7">EDGE</text>
+        </svg>
+        <div style={{ textAlign: "right", minWidth: 84 }}>
+          <div ref={(el) => { hxRef.current.air = el; }} style={{ fontSize: 13, fontWeight: 800, letterSpacing: 1.6, color: "#ffd27a", opacity: 0, transition: "opacity .3s", height: 16 }} />
+          <div><span ref={speedRef} style={{ fontSize: 38, fontWeight: 800, color: GOLD, fontVariantNumeric: "tabular-nums" }}>0</span></div>
+          <div ref={(el) => { hxRef.current.spdU = el; }} style={{ fontSize: 10, letterSpacing: 2, opacity: 0.75 }}>MPH</div>
+        </div>
+      </div>
+
       {/* top bar: map + settings */}
-      <div style={{ position: "absolute", top: 14, right: 14, display: "flex", gap: 8, zIndex: 12, alignItems: "flex-start" }}>
+      <div style={{ position: "absolute", top: 14, right: 14, display: menuOpen ? "none" : "flex", gap: 8, zIndex: 12, alignItems: "flex-start" }}>
         <button onClick={(e) => { uiRef.current.toggleMap(); e.currentTarget.blur(); }} style={{ ...glass, borderRadius: 12, padding: "11px 16px", cursor: "pointer", fontFamily: hudFont, fontSize: 13, fontWeight: 700, letterSpacing: 0.8 }}>🗺 Trail Map <span style={{ color: GOLD }}>[M]</span></button>
         <div style={{ position: "relative" }}>
           <button onClick={(e) => { setSetOpen((v) => !v); e.currentTarget.blur(); }} style={{ ...glass, borderRadius: 12, padding: "11px 16px", cursor: "pointer", fontFamily: hudFont, fontSize: 13, fontWeight: 700, letterSpacing: 0.8 }}>⚙ Settings ▾</button>
@@ -11102,13 +12665,20 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
         </div>
       )}
 
-      {/* start overlay (needed to unlock Web Audio) */}
-      {!started && !glError && (
-        <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(8,22,40,0.45)", backdropFilter: "blur(3px)" }}>
-          <div style={{ color: "#fff", textAlign: "center", maxWidth: 420, padding: 28 }}>
-            <div style={{ fontSize: 13, letterSpacing: 4, opacity: 0.8 }}>FIRST-PERSON SKI SIMULATOR</div>
-            <div style={{ fontSize: 44, fontWeight: 800, margin: "6px 0 18px", letterSpacing: 1 }}>Snowli Valley Ski Resort</div>
-            <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "6px 16px", textAlign: "left", fontSize: 14, margin: "0 auto 24px", width: "fit-content", opacity: 0.95 }}>
+      {/* diegetic main menu: glass top bar + bottom alpine command rail over the live world (also the start screen that unlocks Web Audio) */}
+      {menuOpen && !glError && (ready ? (
+        <MainMenu api={apiRef} started={started} ready={ready} tab={menuTab} tod={tod} weather={weather}
+          setTab={(t) => { menuRef.current.tab = t; setMenuTab(t); }}
+          setTodUi={(v) => { setTodS(v); apiRef.current.setTod && apiRef.current.setTod(v); }}
+          setWeatherUi={(v) => { setWeatherS(v); apiRef.current.setWeather && apiRef.current.setWeather(v); }}
+          onDrop={startRun} onResume={startRun} />
+      ) : (
+        <div className="mm-root"><style>{MM_CSS}</style><div className="mm-top mm-glass"><div className="mm-brand">SNOWLI VALLEY<small>SKI RESORT · WASATCH</small></div></div><div className="mm-rail mm-glass"><button className="mm-drop" disabled>BUILDING THE RESORT…</button></div></div>
+      ))}
+      {menuOpen && menuTab === "play" && !started && !glError && ready && (
+        <div className="mm-root" style={{ zIndex: 29 }}><div className="mm-panel mm-glass" style={{ right: 18, top: 112, width: 360, maxHeight: "calc(100vh - 250px)" }}>
+          <div style={{ color: "#e8c06a", fontWeight: 800, letterSpacing: 3, fontSize: 11, marginBottom: 10 }}>FIRST-PERSON SKI SIMULATOR · HOW TO PLAY</div>
+          <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "5px 14px", textAlign: "left", fontSize: 12.5, opacity: 0.95 }}>
               <b>A / D</b><span>Carve left / right</span>
               <b>W</b><span>Slow: skate forward with poles · fast: aero tuck</span>
               <b>S</b><span>Snowplow brake</span>
@@ -11121,13 +12691,9 @@ ${st === "error" && n.err ? `<div class="err">${mpEsc(n.err)}</div>` : ""}<div c
               <b>S / W</b><span>Backflip / frontflip (let go to spot the landing)</span>
               <b>A / D</b><span>Spin: 180s, 360s, corks with a flip</span>
               <b>E</b><span>Grab (Mute, Japan, Safety, Truck Driver…)</span>
-            </div>
-            <button onClick={startRun} disabled={!ready} style={{ padding: "12px 34px", fontSize: 16, fontWeight: 700, letterSpacing: 2, borderRadius: 10, border: "none", background: "#fff", color: "#0d1b2a", cursor: ready ? "pointer" : "wait", opacity: ready ? 1 : 0.6, fontFamily: hudFont }}>
-              {ready ? "DROP IN" : "BUILDING THE RESORT…"}
-            </button>
-            <div style={{ fontSize: 11, marginTop: 12, opacity: 0.7 }}>Sound on for wind audio</div>
-          </div>
-        </div>
+                      </div>
+          <div style={{ fontSize: 11, marginTop: 12, opacity: 0.7 }}>Sound on for wind audio · Esc opens this menu any time · H flips goggles · G chairlift emotes</div>
+        </div></div>
       )}
     </div>
   );
